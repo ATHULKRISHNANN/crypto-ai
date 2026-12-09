@@ -1,0 +1,314 @@
+"""Orchestration: scan the universe, gate every live signal on its own backtest, add news
+context, paper-trade it, alert verified signals to Telegram, and keep the permanent record."""
+import math
+import time
+
+import pandas as pd
+
+from .alerts import Alerter
+from .backtest import backtest_setups, passes_gate
+from .charts import plot_signal
+from .indicators import add_indicators, btc_regime
+from .news import fetch_news, news_adjust, news_for
+from .paper import PaperBook, account_for
+from .signals import _f, detect_signals
+from .storage import Store
+from .zones import current_zones
+
+
+def analyze(df_raw, cfg, btc_reg=None, is_btc=False):
+    df = add_indicators(df_raw, cfg["analysis"])
+    sigs = detect_signals(df, cfg, btc_reg, is_btc)
+    return df, sigs
+
+
+def trade_plan(sig, mode, cfg, mult=1, equity=None):
+    r, p = cfg["risk"], cfg.get("paper", {})
+    acct = equity or r["account_size"]
+    riskpct = (p.get("risk_per_trade_pct") or r["risk_per_trade_pct"]) / 100
+    entry, stop = sig.price * mult, sig.stop * mult
+    risk = abs(entry - stop)
+    stop_pct = risk / entry
+    qty = acct * riskpct / risk
+    notional = qty * entry
+    plan = {"entry": entry, "stop": stop, "tp1": sig.tp1 * mult, "tp2": sig.tp2 * mult,
+            "stop_pct": stop_pct, "qty": qty, "notional": notional, "risk_usd": acct * riskpct}
+    if mode == "futures":
+        mmr = r["maintenance_margin"]
+        lev = max(1, min(r["max_leverage"], math.floor(1 / (2 * stop_pct + mmr))))
+        liq = entry * (1 - 1 / lev + mmr) if sig.direction == "long" else entry * (1 + 1 / lev - mmr)
+        plan.update(leverage=lev, liq=liq, margin=notional / lev)
+    else:
+        plan["capped"] = notional > acct
+    return plan
+
+
+def tp1_r(sig):
+    return round(abs(sig.tp1 - sig.price) / sig.risk, 2) if sig.risk else "?"
+
+
+def format_signal(coin, tf, mode, sig, plan, st, verified, gate_msg, news_notes, funding=None,
+                  fut_symbol=None, mult=1, paper_line=None, source=None):
+    arrow = "🟢 LONG" if sig.direction == "long" else "🔴 SHORT"
+    kind = "SWING (spot)" if mode == "swing" else "FUTURES (perp)"
+    pf = "∞" if st.get("profit_factor") == float("inf") else f"{st.get('profit_factor', 0):.2f}"
+    lines = [
+        f"{arrow}  {coin['symbol']}/{coin.get('quote', 'USDT')}   [{kind} · {tf}]   rank #{coin.get('rank', '?')}",
+        f"Setup: {sig.name}",
+        f"Confluence score: {sig.score}/100 (a quality score, not a win probability)"
+        + ("" if verified else f"\n⚠️ UNVERIFIED - {gate_msg}"),
+        "",
+        f"Entry:  {_f(plan['entry'])}  (signal close; paper fill = next candle open)",
+        f"Stop:   {_f(plan['stop'])}  ({plan['stop_pct']:.2%} away)",
+        f"TP1:    {_f(plan['tp1'])}  ({tp1_r(sig)}R - take 50%, move stop to entry)",
+        f"TP2:    {_f(plan['tp2'])}  ({sig.tp2_note})",
+    ]
+    if mode == "futures":
+        if mult != 1:
+            lines.append(f"Contract: {fut_symbol} - prices above are x{mult} to match the contract")
+        lines.append(f"Leverage: up to {plan['leverage']}x (est. liquidation {_f(plan['liq'])}, kept ~2x beyond the stop)")
+        lines.append(f"Size at {plan['risk_usd']:,.0f} USD risk: {plan['qty']:.6g} units · notional ${plan['notional']:,.0f} · margin ${plan['margin']:,.0f}")
+        if funding is not None:
+            lines.append(f"Funding now: {funding:+.4%} per 8h")
+    else:
+        lines.append(f"Size at {plan['risk_usd']:,.0f} USD risk: {plan['qty']:.6g} units · ${plan['notional']:,.0f}"
+                     + ("  (bigger than the account - cap it)" if plan.get("capped") else ""))
+    lines += ["", "Why this trade:"] + [f"• {x}" for x in sig.reasons]
+    if not any(x.startswith("Market structure") for x in sig.reasons):
+        lines.append(f"• Swing structure: {sig.trend}")
+    if st.get("n"):
+        lines += ["", f"Backtest - {coin['symbol']} {tf}, same setup & direction, {mode} costs included:",
+                  f"  {st['n']} past trades · win {st['win_rate']:.0%} (worst-case est. {st['win_rate_lb']:.0%}) · "
+                  f"PF {pf} · avg {st['avg_r']:+.2f}R · total {st['total_r']:+.1f}R",
+                  f"  max drawdown {st['max_dd_r']:.1f}R · longest losing run {st['max_losing_streak']} · "
+                  f"avg hold {st['avg_bars']:.0f} candles · last 5: {' '.join(st['last5'])}"]
+    else:
+        lines += ["", "Backtest: no earlier occurrences of this setup on this coin/timeframe."]
+    lines += ["", "Buy areas: " + ("; ".join(z.describe(_f) for z in sig.supports) or "none nearby"),
+              "Sell areas: " + ("; ".join(z.describe(_f) for z in sig.resistances) or "none nearby")]
+    if news_notes:
+        lines += ["", "News:"] + [f"• {n}" for n in news_notes]
+    if paper_line:
+        lines += ["", paper_line]
+    lines += ["", f"Candle {sig.time:%Y-%m-%d %H:%M} UTC" + (f" · data {source}" if source else "")
+              + " · Not financial advice."]
+    return "\n".join(lines)
+
+
+class Scanner:
+    def __init__(self, cfg, md=None):
+        self.cfg = cfg
+        self.md = md
+        self.store = Store()
+        self.alert = Alerter(cfg)
+        self.paper = PaperBook(cfg, self.store)
+        self.frames = {}
+
+    # ------------------------------------------------------------------ helpers
+    def _btc_regime(self):
+        try:
+            sym = f"BTC/{self.md.spot_quote}" if self.md.spot else f"BTC/{self.md.fut_quote}:{self.md.fut_quote}"
+            d = self.md.ohlcv(sym, "1d", "spot" if self.md.spot else "futures")
+            return btc_regime(d) if len(d) > 200 else None
+        except Exception as e:
+            print(f"[scan] BTC regime unavailable: {e}")
+            return None
+
+    def _get_df(self, dsym, tf, src):
+        key = (dsym, tf)
+        if key not in self.frames:
+            self.frames[key] = self.md.ohlcv(dsym, tf, src)
+        return self.frames[key]
+
+    def _alert_news(self, news):
+        for n in news:
+            if n.impact >= self.cfg["news"]["min_alert_impact"] and self.store.once("news:" + n.key):
+                who = ", ".join(n.coins) if n.coins else "whole market"
+                self.alert.send(
+                    f"📰 NEWS [{n.direction.upper()} · impact {n.impact}/5 · {n.event}]\n{n.title}\n"
+                    f"Affects: {who}\nLikely effect: {n.explanation}\n"
+                    f"Source: {n.source} · {time.strftime('%d %b %H:%M UTC', time.gmtime(n.published))}\n{n.url}")
+
+    # ------------------------------------------------------------------ main pass
+    def scan_once(self, only=None):
+        from .universe import load_universe, new_listings
+        cfg, st = self.cfg, self.store
+        t0 = time.time()
+        budget = cfg["scan"].get("max_runtime_min", 40) * 60
+        first_run = not st.kv_get("initialized")
+
+        uni, new_top = load_universe(cfg, self.md, st)
+        if only:
+            uni = [c for c in uni if c["symbol"] in only]
+        uni.sort(key=lambda c: c.get("rank") or 9999)
+        for c in uni:
+            c["quote"] = self.md.spot_quote if c["spot"] else self.md.fut_quote
+        print(f"[scan] {len(uni)} coins · spot={self.md.spot_id} futures={self.md.fut_id}")
+
+        sources = f"{self.md.spot_id}/{self.md.fut_id}"
+        if first_run or st.kv_get("sources") != sources:
+            self.alert.send(f"✅ crypto-ai scanner {'online' if first_run else 'switched data source'}\n"
+                            f"Spot data: {self.md.spot_id or 'none'} · Futures data: {self.md.fut_id or 'none'}\n"
+                            f"Coins mapped: {len(uni)} of top {cfg['universe']['top_n']}\n"
+                            f"Paper accounts start at ${cfg['paper']['start_equity']:,.0f} each, "
+                            f"{cfg['paper']['risk_per_trade_pct']}% risk per trade.\n"
+                            + ("Skipped exchanges: " + "; ".join(self.md.notes) if self.md.notes else ""))
+            st.kv_set("sources", sources)
+
+        if not first_run:
+            for c in new_top:
+                if st.once(f"newtop:{c['symbol']}"):
+                    self.alert.send(f"🆕 NEW IN TOP {cfg['universe']['top_n']}: {c['name']} ({c['symbol']}) - rank #{c['rank']}.\n"
+                                    "New entrants are momentum-driven and volatile; with little history their "
+                                    "signals stay UNVERIFIED (paper-tested in the research account only).")
+        for which, ex_id, m in new_listings(self.md, st):
+            if not first_run and st.once(f"listing:{ex_id}:{m}"):
+                self.alert.send(f"🆕 NEW {which.upper()} MARKET on {ex_id}: {m}\n"
+                                "Fresh listings are usually very volatile at first (a pump then a retrace is common). "
+                                "No backtest is possible yet - treat any trade as speculative.")
+
+        news = fetch_news(cfg, uni)
+        if not first_run:
+            self._alert_news(news)
+        breg = self._btc_regime()
+
+        tfs = sorted(set(cfg["timeframes"]["swing"]) | set(cfg["timeframes"]["futures"]),
+                     key=lambda t: self.md.timeframe_ex.parse_timeframe(t))
+        sent = traded = scanned = 0
+        watch = []
+        for coin in uni:
+            if time.time() - t0 > budget:
+                print(f"[scan] time budget reached after {scanned} coins")
+                break
+            src = "spot" if coin["spot"] else "futures"
+            dsym = coin["spot"] or coin["futures"]
+            ex_id = self.md.spot_id if src == "spot" else self.md.fut_id
+            for tf in tfs:
+                try:
+                    raw = self._get_df(dsym, tf, src)
+                    if len(raw) < 300:
+                        continue
+                    df, sigs = analyze(raw, cfg, breg, coin["symbol"] == "BTC")
+                    self.frames[(dsym, tf)] = df
+                except Exception as e:
+                    print(f"[scan] {dsym} {tf}: {type(e).__name__} {e}")
+                    continue
+                last = len(df) - 1
+                lb_key = f"{ex_id}|{dsym}|{tf}"
+                prev = st.kv["last_bar"].get(lb_key)
+                if prev is None:
+                    new_idx = {last}
+                else:
+                    newer = [i for i in range(max(0, last - 2), last + 1) if df.index[i] > pd.Timestamp(prev)]
+                    new_idx = set(newer)
+                st.kv["last_bar"][lb_key] = str(df.index[last])
+                for mode in ("swing", "futures"):
+                    if tf not in cfg["timeframes"][mode] or (mode == "futures" and not coin["futures"]):
+                        continue
+                    for s in (x for x in sigs if x.idx in new_idx):
+                        if mode == "swing" and s.direction != "long":
+                            continue
+                        try:
+                            a, b = self._handle_signal(coin, tf, mode, s, df, sigs, news, src, dsym, ex_id)
+                            sent += a; traded += b
+                        except Exception as e:
+                            print(f"[scan] signal {coin['symbol']} {tf}: {type(e).__name__} {e}")
+                if tf in cfg["timeframes"]["swing"] and cfg["scan"]["zone_alerts"]:
+                    watch += self._zone_watch(coin, tf, df)
+            scanned += 1
+
+        events = self.paper.update(self._get_df)
+        for account, text in events:
+            print("[paper]", text)
+            if not account.endswith("_research") or cfg["paper"].get("notify_research"):
+                self.alert.send(text)
+        if watch and not first_run:
+            self.alert.send("👀 WATCHLIST - price entered a strong zone (not an entry; wait for a confirmed signal)\n"
+                            + "\n".join(watch[:cfg["scan"].get("max_watch_lines", 20)]))
+        st.kv_set("initialized", True)
+        st.kv_set("last_run", {"utc": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "coins": scanned,
+                               "sent": sent, "paper_opened": traded, "seconds": round(time.time() - t0)})
+        st.save()
+        self.paper.save()
+        print(f"[scan] done in {time.time() - t0:.0f}s - {scanned} coins, {sent} signals sent, "
+              f"{traded} paper trades opened, {len(self.paper.book['positions'])} open")
+
+    def _handle_signal(self, coin, tf, mode, s, df, sigs, news, src, dsym, ex_id):
+        cfg, st = self.cfg, self.store
+        # backtest uses ONLY history before this signal
+        prior = [x for x in sigs if x.setup == s.setup and x.direction == s.direction and x.idx < s.idx]
+        bt = backtest_setups(prior, df, cfg, mode, tf, min_score=cfg["scan"]["min_confluence"])
+        stt, trades = bt.get((s.setup, s.direction), ({"n": 0}, []))
+        ok, why = passes_gate(stt, cfg)
+        rel = news_for(coin["symbol"], news)
+        adj, notes = news_adjust(s.direction, rel)
+        funding = None
+        if mode == "futures" and coin["futures"]:
+            funding = self.md.funding_rate(coin["futures"])
+            if funding is not None:
+                if s.direction == "long" and funding > 0.0005:
+                    adj -= 5; notes.append(f"Funding {funding:+.4%}: longs are crowded - squeeze risk")
+                if s.direction == "short" and funding < -0.0005:
+                    adj -= 5; notes.append(f"Funding {funding:+.4%}: shorts are crowded - squeeze risk")
+        s.score = int(max(0, min(100, s.score + adj)))
+        if s.score < cfg["scan"]["min_confluence"]:
+            return 0, 0
+        sid = f"{coin['symbol']}-{tf}-{mode}-{s.setup}-{s.direction}-{s.time:%Y%m%d%H%M}"
+        if not st.once("sig:" + sid):
+            return 0, 0
+        account = account_for(mode, ok)
+        can, reason = self.paper.can_open(account, coin["symbol"])
+        pos = None
+        if can:
+            pos = self.paper.open(account, s, {
+                "symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf, "verified": int(ok),
+                "signal_id": sid, "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))})
+        to_tg = ok or cfg["backtest_gate"]["show_unverified"]
+        st.add_signal({"id": sid, "created_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
+                       "bar_time": str(s.time), "symbol": coin["symbol"], "data_symbol": dsym, "exchange": ex_id,
+                       "tf": tf, "mode": mode, "setup": s.setup, "direction": s.direction, "price": s.price,
+                       "stop": s.stop, "tp1": s.tp1, "tp2": s.tp2, "score": s.score, "verified": int(ok),
+                       "bt_n": stt.get("n", 0), "bt_win_rate": round(stt.get("win_rate", 0), 3),
+                       "bt_pf": round(min(stt.get("profit_factor", 0), 99), 2), "bt_avg_r": round(stt.get("avg_r", 0), 3),
+                       "sent_to_telegram": int(bool(to_tg))})
+        if not to_tg:
+            return 0, int(pos is not None)
+        mult = coin.get("fut_mult", 1) if (mode == "futures" and src == "spot") else 1
+        eq = self.paper.book["accounts"][account]["equity"]
+        plan = trade_plan(s, mode, cfg, mult, eq)
+        paper_line = (f"📝 Paper trade #{pos['id']} opened in the '{account}' account (fills at the next candle open)."
+                      if pos else f"📝 Not paper-traded: {reason}.")
+        msg = format_signal(coin, tf, mode, s, plan, stt, ok, why, notes, funding, coin.get("futures"), mult,
+                            paper_line, ex_id)
+        img = None
+        if cfg["scan"]["chart"]:
+            try:
+                img = plot_signal(df, f"{coin['symbol']} {tf} {mode.upper()} - {s.name} ({s.direction.upper()})",
+                                  f"{coin['symbol']}_{tf}_{mode}_{s.setup}", s.supports, s.resistances, s, trades)
+            except Exception as e:
+                print(f"[chart] {e}")
+        self.alert.send(msg, img)
+        return 1, int(pos is not None)
+
+    def _zone_watch(self, coin, tf, df):
+        _, _, trend, zones = current_zones(df, self.cfg["analysis"])
+        c, pc = df["close"].iloc[-1], df["close"].iloc[-2]
+        day = df.index[-1].strftime("%Y-%m-%d")
+        out = []
+        for z in zones:
+            if z.touches < self.cfg["scan"]["zone_alert_min_touches"] or not (z.low <= c <= z.high):
+                continue
+            side = "BUY" if pc > z.mid else "SELL"
+            if self.store.once(f"zone:{coin['symbol']}:{tf}:{round(z.mid, 8)}:{day}"):
+                out.append(f"• {coin['symbol']} {tf}: {side} zone {z.describe(_f)} · price {_f(c)} · {trend}")
+        return out
+
+    def run_forever(self):
+        iv = self.cfg["scan"]["interval_minutes"] * 60
+        while True:
+            t0 = time.time()
+            try:
+                self.scan_once()
+            except Exception as e:
+                print(f"[run] scan failed: {e}")
+            time.sleep(max(30, iv - (time.time() - t0)))

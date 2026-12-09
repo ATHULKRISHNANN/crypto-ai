@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest pip-audit
+      - name: Look-ahead, random-walk and paper-trading tests
+        run: python -m pytest -q tests
+      - name: Offline demo
+        run: python main.py demo > /dev/null
+      - name: Dependency vulnerability scan
+        run: pip-audit -r requirements.txt || echo "::warning::pip-audit reported issues"

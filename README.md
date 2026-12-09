@@ -1,0 +1,124 @@
+# crypto-ai
+
+An automated crypto signal scanner that **paper-trades every signal** so you can measure its real accuracy, and sends everything to **Telegram**. It runs free on GitHub Actions every 30 minutes.
+
+What it does each run:
+- **Scans the top 150 coins** (CoinGecko ranking; stablecoins and wrapped tokens excluded) on 1h, 4h and 1d candles.
+- **Finds buy/sell zones** and detects these setups:
+  - early breakouts and breakdowns
+  - breakout retests
+  - support bounces and resistance rejections
+  - liquidity sweeps
+- **Backtests every signal** on that same coin, timeframe, setup and direction, using only history before the signal, with fees included. Only setups that pass are sent as **verified** signals.
+- **Paper-trades every signal.** It enters at the first 15-minute candle after detection, takes 50% at TP1 and moves the stop to break-even, then exits at TP2, the stop, or a time limit. Fees, slippage and funding are included.
+- **Sends to Telegram:**
+  - verified signals, each with a chart, its reasons and its backtest stats
+  - paper-trade fills, TP1 hits and closes
+  - a watchlist of coins entering strong zones
+  - high-impact news, new top-150 coins and new exchange listings
+  - a **daily accuracy report** with an equity chart
+- **Keeps a permanent record** on the `state` branch: `signals.csv` (every signal), `trades.csv` (every closed paper trade, never edited) and `paper.json` (open positions and balances).
+
+> No tool makes every trade a winner. The paper-trading record shows how this one actually performs, so you can judge it on evidence. Not financial advice. The scanner never places real trades and needs no exchange API keys.
+
+---
+
+## Setup (about 10 minutes)
+
+### 1. Create a Telegram bot
+1. In Telegram, open **@BotFather**, send `/newbot` and follow the prompts. Copy the **bot token**.
+2. Open your new bot and send it any message (for example `hi`).
+3. Get your **chat ID**. Either message **@userinfobot**, or open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a browser and copy `"chat":{"id": ...}`.
+
+### 2. Add the secrets to this repo
+GitHub → this repo → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Name | Value | Required |
+| --- | --- | --- |
+| `TELEGRAM_BOT_TOKEN` | the token from BotFather | yes |
+| `TELEGRAM_CHAT_ID` | your chat ID | yes |
+| `ANTHROPIC_API_KEY` | lets Claude analyse news impact (otherwise keyword rules are used) | optional |
+| `COINGECKO_API_KEY` | free CoinGecko demo key, for fewer rate-limit errors | optional |
+
+Secrets stay hidden even though the repo is public.
+
+### 3. Start it
+1. Open the **Actions** tab and enable workflows if GitHub asks.
+2. Open **scan → Run workflow** to start the first run by hand.
+3. The first run downloads price history for 150 coins, which takes about 15–30 minutes. You'll get a "✅ crypto-ai scanner online" message saying which exchange it's using.
+4. After that it runs automatically every 30 minutes. The daily report arrives around 08:11 Adelaide time.
+
+---
+
+## Reading the results
+
+| Telegram message | Meaning |
+| --- | --- |
+| 🟢 LONG / 🔴 SHORT | Verified signal: passed its own backtest gate (≥15 past trades, profit factor ≥1.3, avg ≥ +0.15R, win rate ≥45%). A paper trade is opened. |
+| ▶️ / 🎯 / ✅ ❌ ➖ / ⚪ | Paper trade filled / TP1 hit / closed win, loss or break-even / cancelled because price ran away before entry |
+| 👀 WATCHLIST | Price is inside a strong zone. Not an entry; wait for a signal. |
+| 📰 NEWS | High-impact headline, with likely effect |
+| 🆕 | New top-150 coin or new exchange listing |
+| 📊 DAILY REPORT | Accuracy per account: win rate, average R, profit factor, drawdown, equity |
+
+**Four separate paper accounts** ($10,000 virtual each, 0.5% risk per trade):
+- `swing` and `futures` trade **verified** signals only. These are the accuracy numbers that matter.
+- `swing_research` and `futures_research` silently paper-trade signals that **didn't** pass the backtest gate. That measures whether the gate itself adds value.
+
+Risk limits per account: 6 open positions, 2% total open risk, 2% daily loss, a 24-hour pause after 4 losses in a row, and a freeze at 15% drawdown.
+
+**When to trust the numbers:** wait for about 30+ closed trades in an account. Before that, the win rate is mostly noise.
+
+---
+
+## Data sources and GitHub's US location
+
+GitHub's runners are in the US, where some exchange APIs are blocked. The scanner tries exchanges in the order set in `config.yaml` and uses the first that works:
+
+- **spot:** Binance's market-data host → OKX → KuCoin → Kraken
+- **futures:** Binance USD-M → Bybit → OKX → Kraken Futures
+
+The "online" message tells you which one was picked. If it falls back to Kraken, backtests are shorter, because Kraken only serves about 720 candles per timeframe.
+
+**Best option for full data:** run it on your own PC or a cheap VPS in Asia or Australia as a [self-hosted runner](https://docs.github.com/en/actions/hosting-your-own-runners). Add the runner in Settings → Actions → Runners, then change `runs-on: ubuntu-latest` to `runs-on: self-hosted` in `.github/workflows/scan.yml`.
+
+---
+
+## Run locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID
+python main.py demo             # offline test on synthetic data
+python main.py scan --only BTC ETH SOL
+python main.py daily-report
+python main.py zones SOL --tf 4h
+python main.py backtest SOL --tf 4h --mode futures
+python -m pytest -q tests       # look-ahead, random-walk and paper-trading tests
+```
+
+## How honest is the backtest?
+- **No look-ahead:** a swing point only exists after its confirmation candles close. A test re-runs on cut-off history and fails if any signal changes.
+- **Same code live and in backtest:** one detection function serves both.
+- **Conservative fills:** entries happen at the next open. If a candle touches both the stop and the target, the stop is assumed first.
+- **Tested on random prices:** every setup loses roughly its trading costs, which is what should happen with no real edge.
+
+## Files
+```
+main.py                    CLI (scan, daily-report, zones, backtest, demo, run)
+config.yaml                every setting: universe, exchanges, setups, risk, paper limits, gate
+engine/data.py             exchange fallback chain + candle cache
+engine/universe.py         top-150, symbol mapping, new listings
+engine/zones.py            swing points, zones, market structure
+engine/signals.py          setup detection, confluence score, stop/targets (no look-ahead)
+engine/backtest.py         trade simulation + statistics in R
+engine/paper.py            paper-trading accounts, fills, limits
+engine/report.py           daily accuracy report + equity chart
+engine/news.py             news impact (rules or Claude)
+engine/scanner.py          orchestration
+engine/charts.py, alerts.py, storage.py, indicators.py
+.github/workflows/         scan (every 30 min), daily-report, tests
+```
+
+The full platform design and roadmap (two engines, ICT/SMC strategy library, walk-forward validation, dashboard) is in the separate design document. This repo is the working foundation it builds on.

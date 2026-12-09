@@ -1,0 +1,63 @@
+name: scan
+
+# Every 30 minutes: scan the top 150, paper-trade new signals, update open paper trades,
+# and send results to Telegram. State (signals, paper trades) is committed to the `state` branch.
+on:
+  schedule:
+    - cron: "7,37 * * * *"        # :07 and :37 past each hour, UTC (GitHub may start runs a few minutes late)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-ai-state           # never let two runs write the state branch at once
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest         # change to `self-hosted` to run on your own PC/VPS (see README)
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out state branch
+        uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Restore price cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: ohlcv-${{ github.run_id }}
+          restore-keys: ohlcv-
+
+      - name: Scan and paper-trade
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          STATE_DIR: ${{ github.workspace }}/state
+        run: python main.py scan
+
+      - name: Save state
+        if: always()
+        working-directory: state
+        run: |
+          git config user.name "crypto-ai-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no state change"; exit 0; fi
+          git commit -q -m "state: scan run ${{ github.run_number }}"
+          git push -q origin HEAD:state

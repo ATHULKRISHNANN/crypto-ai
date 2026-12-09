@@ -1,0 +1,99 @@
+"""Top-N coins by market cap (CoinGecko), mapped to the symbols of whichever exchanges are in use."""
+import time
+
+import requests
+
+CG_URL = "https://api.coingecko.com/api/v3/coins/markets"
+NON_COIN_WORDS = ("wrapped", "staked", "bridged", "liquid staking", "restaked", " usd", "tokenized")
+
+
+def fetch_top(cfg):
+    u = cfg["universe"]
+    excl = {s.upper() for s in u["exclude_symbols"]}
+    headers = {"accept": "application/json"}
+    if cfg["secrets"].get("coingecko_key"):
+        headers["x-cg-demo-api-key"] = cfg["secrets"]["coingecko_key"]
+    coins = []
+    for page in (1, 2):
+        for attempt in range(3):
+            r = requests.get(CG_URL, params={"vs_currency": "usd", "order": "market_cap_desc",
+                                             "per_page": 250, "page": page}, headers=headers, timeout=30)
+            if r.status_code == 429:
+                time.sleep(20 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            break
+        for c in r.json():
+            sym = c["symbol"].upper()
+            name = c["name"]
+            if sym in excl or any(w in name.lower() for w in NON_COIN_WORDS):
+                continue
+            coins.append({"id": c["id"], "symbol": sym, "name": name,
+                          "rank": c.get("market_cap_rank"), "mcap": c.get("market_cap")})
+            if len(coins) >= u["top_n"]:
+                return coins
+        time.sleep(3)
+    return coins
+
+
+def map_markets(coins, md):
+    spot_mk, fut_mk = md.markets("spot"), md.markets("futures")
+    sq, fq = md.spot_quote, md.fut_quote
+    out = []
+    for c in coins:
+        s = c["symbol"]
+        spot = None
+        if sq and f"{s}/{sq}" in spot_mk and spot_mk[f"{s}/{sq}"].get("active", True) is not False:
+            spot = f"{s}/{sq}"
+        fut, mult = None, 1
+        if fq:
+            for pre, m in (("", 1), ("1000", 1000), ("1000000", 1000000)):
+                k = f"{pre}{s}/{fq}:{fq}"
+                if k in fut_mk and fut_mk[k].get("active", True) is not False:
+                    fut, mult = k, m
+                    break
+        if spot or fut:
+            out.append({**c, "spot": spot, "futures": fut, "fut_mult": mult})
+    return out
+
+
+def load_universe(cfg, md, store):
+    """Returns (universe, new_entries). The CoinGecko list is cached for refresh_hours;
+    the exchange mapping is redone every run (exchanges may differ between runs)."""
+    cached = store.kv_get("cg_top")
+    ts = float(store.kv_get("cg_top_ts") or 0)
+    new = []
+    if cached and (time.time() - ts) < cfg["universe"]["refresh_hours"] * 3600:
+        coins = cached
+    else:
+        try:
+            coins = fetch_top(cfg)
+            if cached:
+                old = {c["symbol"] for c in cached}
+                new = [c for c in coins if c["symbol"] not in old]
+            store.kv_set("cg_top", coins)
+            store.kv_set("cg_top_ts", time.time())
+        except Exception as e:
+            print(f"[universe] CoinGecko error: {e}")
+            coins = cached or []
+    uni = map_markets(coins, md)
+    new_syms = {c["symbol"] for c in new}
+    return uni, [c for c in uni if c["symbol"] in new_syms]
+
+
+def new_listings(md, store):
+    """Markets that appeared on the exchanges in use since the last run."""
+    found = []
+    for which, ex_id, q in (("spot", md.spot_id, md.spot_quote), ("futures", md.fut_id, md.fut_quote)):
+        mk = md.markets(which)
+        if not mk or not ex_id:
+            continue
+        cur = sorted(k for k, v in mk.items() if v.get("quote") == q and v.get("active", True) is not False
+                     and ((which == "spot" and v.get("spot")) or (which == "futures" and v.get("swap"))))
+        key = f"markets_{ex_id}_{which}"
+        prev = store.kv_get(key)
+        if prev:
+            old = set(prev)
+            found += [(which, ex_id, m) for m in cur if m not in old]
+        store.kv_set(key, cur)
+    return found
