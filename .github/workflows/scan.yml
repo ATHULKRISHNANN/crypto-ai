@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "7,37 * * * *"        # :07 and :37 past each hour, UTC (GitHub may start runs a few minutes late)
   workflow_dispatch:
+    inputs:
+      test_only:
+        description: "Test run: comma-free list of coins (e.g. BTC ETH SOL). Nothing is saved to the state branch."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -48,11 +53,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
-          STATE_DIR: ${{ github.workspace }}/state
-        run: python main.py scan
+          STATE_DIR: ${{ inputs.test_only && format('{0}/test-state', runner.temp) || format('{0}/state', github.workspace) }}
+          TEST_ONLY: ${{ inputs.test_only }}
+        run: |
+          if [ -n "$TEST_ONLY" ]; then python main.py scan --only $TEST_ONLY; else python main.py scan; fi
 
       - name: Save state
-        if: always()
+        if: always() && !inputs.test_only
         working-directory: state
         run: |
           git config user.name "crypto-ai-bot"
