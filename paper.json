@@ -85,7 +85,29 @@
    "signal_id": "BCH-1h-futures-breakdown-short-202612091300",
    "entry": 192.4,
    "entry_time": "2026-12-09 15:00:00"
+  },
+  {
+   "id": 7,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 49.79,
+   "signal_bar": "2026-12-09 19:00:00",
+   "detected_utc": "2026-12-09 20:59:13",
+   "setup": "breakdown_retest",
+   "direction": "short",
+   "price": 0.04879,
+   "stop": 0.049635644618143036,
+   "tp1": 0.047944355381856964,
+   "tp2": 0.04456177690928482,
+   "score": 60,
+   "symbol": "DOGE",
+   "data_symbol": "DOGE/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612091900"
   }
  ],
- "next_id": 7
+ "next_id": 8
 }
