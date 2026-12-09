@@ -89,8 +89,8 @@
   {
    "id": 6,
    "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
+   "status": "open",
+   "tp1_notified": true,
    "risk_usd": 49.7,
    "signal_bar": "2026-12-09 15:00:00",
    "detected_utc": "2026-12-09 16:58:43",
@@ -106,7 +106,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ZEC-1h-futures-breakdown-short-202612091500"
+   "signal_id": "ZEC-1h-futures-breakdown-short-202612091500",
+   "entry": 765.8,
+   "entry_time": "2026-12-09 17:00:00"
   }
  ],
  "next_id": 7
