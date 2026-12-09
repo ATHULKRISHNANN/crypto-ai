@@ -28,40 +28,16 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 9957.54,
+   "equity": 9900.09,
    "start": 10000.0,
    "peak": 10000.0,
    "day": "2026-12-09",
    "day_start": 10000.0,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 0
   }
  },
  "positions": [
-  {
-   "id": 3,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 50.0,
-   "signal_bar": "2026-12-09 08:00:00",
-   "detected_utc": "2026-12-09 13:31:50",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 80.97,
-   "stop": 83.27904136865621,
-   "tp1": 78.66095863134379,
-   "tp2": 69.42479315671895,
-   "score": 70,
-   "symbol": "OKB",
-   "data_symbol": "OKB/USDT",
-   "source": "spot2",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "OKB-4h-futures-resistance_reject-short-202612090800",
-   "entry": 82.12,
-   "entry_time": "2026-12-09 13:45:00"
-  },
   {
    "id": 4,
    "account": "futures_research",
