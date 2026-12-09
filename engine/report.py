@@ -104,3 +104,135 @@ def equity_chart(trades, book):
     fig.savefig(path, dpi=110, facecolor=fig.get_facecolor())
     plt.close(fig)
     return path
+
+
+# ---------------------------------------------------------------------------- futures daily update
+def _live_prices(positions, store, cfg):
+    """Latest price for each open position, from the exchange its signal used. Never raises."""
+    out = {}
+    if not positions:
+        return out
+    try:
+        from .data import _build
+    except Exception:
+        return out
+    ex_of = {s["id"]: s.get("exchange") for s in store.signals()}
+    chain = {e["id"]: e for e in cfg["exchanges"]["spot"] + (cfg["exchanges"].get("futures") or [])}
+    cache = {}
+    for p in positions:
+        ex_id = ex_of.get(p.get("signal_id"))
+        if not ex_id or ex_id not in chain:
+            continue
+        try:
+            if ex_id not in cache:
+                cache[ex_id] = _build(chain[ex_id], "spot")
+            out[p["id"]] = float(cache[ex_id].fetch_ticker(p["data_symbol"])["last"])
+        except Exception as e:
+            print(f"[report] price for {p['symbol']}: {type(e).__name__}")
+    return out
+
+
+def _open_r(p, price):
+    long = p["direction"] == "long"
+    entry, stop = float(p["entry"]), float(p["stop"])
+    risk = (entry - stop) if long else (stop - entry)
+    if risk <= 0:
+        return 0.0
+    move = ((price - entry) if long else (entry - price)) / risk
+    if p.get("tp1_notified"):                       # half already banked at TP1
+        tp1_r = abs(float(p["tp1"]) - entry) / risk
+        return 0.5 * tp1_r + 0.5 * move
+    return move
+
+
+def futures_update(store, book, cfg):
+    """Telegram HTML message focused on the futures paper account."""
+    from html import escape as e
+    from .signals import _f
+    focus = [x.upper() for x in cfg["universe"].get("futures_focus", [])]
+    acct = book["accounts"]["futures"]
+    trades = [t for t in store.trades() if t["mode"] == "futures" and t["exit_reason"] != "cancelled"]
+    for t in trades:
+        t["r"], t["pnl_usd"] = float(t["r"]), float(t["pnl_usd"])
+    now = pd.Timestamp.now(tz="UTC").tz_localize(None)
+    recent = [t for t in trades if pd.Timestamp(t["exit_time"]) >= now - pd.Timedelta(hours=24)]
+    openp = [p for p in book["positions"] if p["account"] == "futures"]
+    prices = _live_prices([p for p in openp if p["status"] == "open"], store, cfg)
+
+    ret = (acct["equity"] / acct["start"] - 1) * 100
+    dd = (acct["peak"] - acct["equity"]) / acct["peak"] * 100
+    L = [f"📈 <b>FUTURES PAPER UPDATE</b> · {time.strftime('%d %b %Y', time.gmtime())}", "",
+         f"💰 <b>Account</b> ${acct['equity']:,.2f} ({ret:+.2f}%) · drawdown from peak {dd:.1f}%"]
+    if time.time() < acct.get("paused_until", 0):
+        L.append("⏸ Paused after a losing streak - resumes within 24h")
+
+    L += ["", f"<b>🕐 Last 24 hours</b>"]
+    if recent:
+        s = _stats([t["r"] for t in recent])
+        L.append(f"{s['n']} closed · {s['wins']}W / {s['losses']}L · {s['total']:+.2f}R "
+                 f"(${sum(t['pnl_usd'] for t in recent):+,.2f})")
+        for t in sorted(recent, key=lambda t: t["exit_time"]):
+            icon = "✅" if t["r"] > 0 else ("➖" if abs(t["r"]) < 0.05 else "❌")
+            star = "⭐" if t["symbol"] in focus else ""
+            L.append(f"{icon} {star}{e(t['symbol'])} {t['direction'].upper()} · {e(t['setup'].replace('_', ' '))} {t['tf']} · "
+                     f"{t['exit_reason']} {t['r']:+.2f}R (${t['pnl_usd']:+,.2f})")
+    else:
+        L.append("No futures trades closed.")
+
+    L += ["", f"<b>📂 Open positions ({len(openp)})</b>"]
+    if not openp:
+        L.append("None right now.")
+    unreal = 0.0
+    for p in openp:
+        star = "⭐" if p["symbol"] in focus else ""
+        head = f"{'🟢' if p['direction'] == 'long' else '🔴'} {star}{e(p['symbol'])} {p['direction'].upper()} {p['tf']}"
+        if p["status"] != "open":
+            L.append(f"⏳ {head} · waiting for entry fill")
+            continue
+        price = prices.get(p["id"])
+        if price is None:
+            L.append(f"{head} · entry {_f(float(p['entry']))} · live price unavailable")
+            continue
+        r = _open_r(p, price)
+        usd = r * float(p["risk_usd"])
+        unreal += usd
+        L.append(f"{head} · entry {_f(float(p['entry']))} → now {_f(price)} · {r:+.2f}R (${usd:+,.2f})"
+                 + (" · TP1 ✔" if p.get("tp1_notified") else "")
+                 + f"\n     stop {_f(float(p['stop']))} · TP2 {_f(float(p['tp2']))}")
+    if any(p["status"] == "open" for p in openp):
+        L.append(f"Unrealised total: ${unreal:+,.2f}")
+
+    L += ["", "<b>📊 All-time accuracy (verified futures)</b>"]
+    s = _stats([t["r"] for t in trades])
+    if s:
+        pf = "∞" if s["pf"] == float("inf") else f"{s['pf']:.2f}"
+        longs = [t["r"] for t in trades if t["direction"] == "long"]
+        shorts = [t["r"] for t in trades if t["direction"] == "short"]
+        L.append(f"{s['n']} trades · win {s['wr']:.0%} · avg {s['avg']:+.2f}R · total {s['total']:+.1f}R · PF {pf} · max DD {s['dd']:.1f}R")
+        if longs:
+            L.append(f"Longs: {len(longs)} · win {np.mean(np.array(longs) > 0):.0%} · {sum(longs):+.1f}R")
+        if shorts:
+            L.append(f"Shorts: {len(shorts)} · win {np.mean(np.array(shorts) > 0):.0%} · {sum(shorts):+.1f}R")
+        if s["n"] < 30:
+            L.append(f"<i>Only {s['n']} trades so far - accuracy becomes meaningful after ~30.</i>")
+    else:
+        L.append("No closed futures trades yet. Signals only fire on verified setups, so quiet days are normal.")
+
+    if focus:
+        L += ["", f"<b>⭐ {' · '.join(focus)}</b>"]
+        for sym in focus:
+            rs = [t["r"] for t in trades if t["symbol"] == sym]
+            if rs:
+                ss = _stats(rs)
+                L.append(f"{sym}: {ss['n']} trades · win {ss['wr']:.0%} · {ss['total']:+.1f}R")
+            else:
+                L.append(f"{sym}: no trades yet")
+
+    res = [float(t["r"]) for t in store.trades() if t["mode"] == "futures_research" and t["exit_reason"] != "cancelled"]
+    rs_ = _stats(res)
+    L += ["", "<b>🔬 Research account</b> (futures signals that failed the backtest check)",
+          (f"{rs_['n']} trades · win {rs_['wr']:.0%} · {rs_['total']:+.1f}R - "
+           + ("the filter is helping" if s and rs_["avg"] < s["avg"] else "compare with the verified account above"))
+          if rs_ else "No closed trades yet."]
+    L += ["", "<i>Paper trading only - no real money. Not financial advice.</i>"]
+    return "\n".join(L)

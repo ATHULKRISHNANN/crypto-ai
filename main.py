@@ -79,15 +79,18 @@ def cmd_scan(cfg, a):
 def cmd_daily(cfg, a):
     from engine.alerts import Alerter
     from engine.paper import PaperBook
-    from engine.report import build_report
+    from engine.report import build_report, futures_update
     from engine.storage import Store
     st = Store()
     book = PaperBook(cfg, st).book
-    text, img = build_report(st, book, cfg)
-    last = st.kv_get("last_run")
-    if last:
-        text += f"\nLast scan: {last['utc']} UTC · {last['coins']} coins · {last['seconds']}s"
-    Alerter(cfg).send(text, img)
+    alert = Alerter(cfg)
+    if a.only != "futures":
+        text, img = build_report(st, book, cfg)
+        last = st.kv_get("last_run")
+        if last:
+            text += f"\nLast scan: {last['utc']} UTC · {last['coins']} coins · {last['seconds']}s"
+        alert.send(text, img)
+    alert.send(futures_update(st, book, cfg), html=True)
     return 0
 
 
@@ -177,7 +180,8 @@ def main():
     ap.add_argument("--config", default=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("scan"); s.add_argument("--only", nargs="*")
-    sub.add_parser("daily-report")
+    dr = sub.add_parser("daily-report")
+    dr.add_argument("--only", choices=["futures"], default=None, help="send only the futures paper update")
     sub.add_parser("run")
     z = sub.add_parser("zones"); z.add_argument("symbol"); z.add_argument("--tf", default="4h")
     b = sub.add_parser("backtest"); b.add_argument("symbol"); b.add_argument("--tf", default="4h")

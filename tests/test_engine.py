@@ -137,6 +137,19 @@ def test_paper_trading_end_to_end(cfg, monkeypatch):
     text, _ = build_report(sc2.store, sc2.paper.book, cfg)
     assert "DAILY PAPER-TRADING REPORT" in text
 
+    from engine.report import futures_update
+    fu = futures_update(sc2.store, sc2.paper.book, cfg)
+    assert "FUTURES PAPER UPDATE" in fu and "SOL" in fu
+    print(fu)
+
+
+def test_open_r_with_tp1_banked():
+    from engine.report import _open_r
+    p = {"direction": "long", "entry": 100, "stop": 98, "tp1": 102, "tp1_notified": True}
+    assert abs(_open_r(p, 101) - (0.5 * 1 + 0.5 * 0.5)) < 1e-9
+    p = {"direction": "short", "entry": 100, "stop": 102, "tp1": 98, "tp1_notified": False}
+    assert abs(_open_r(p, 101) + 0.5) < 1e-9
+
 
 def test_backup_spot_mapping():
     from engine.universe import map_markets
