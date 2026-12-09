@@ -31,14 +31,20 @@ class Alerter:
 
     def _post(self, method, data, files=None):
         url = f"https://api.telegram.org/bot{self.token}/{method}"
-        for _ in range(3):
+        for _ in range(4):
             wait = 1.1 - (time.time() - self._last)          # stay under Telegram's per-chat limit
             if wait > 0:
                 time.sleep(wait)
             if files:
                 for f in files.values():
                     f.seek(0)
-            r = requests.post(url, data=data, files=files, timeout=30)
+            try:
+                r = requests.post(url, data=data, files=files, timeout=30)
+            except requests.RequestException as e:          # network blip: wait and retry
+                print(f"[alerts] Telegram {method}: {type(e).__name__}, retrying")
+                self._last = time.time()
+                time.sleep(3)
+                continue
             self._last = time.time()
             if r.status_code == 429:
                 time.sleep(int(r.json().get("parameters", {}).get("retry_after", 5)) + 1)
