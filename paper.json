@@ -85,7 +85,29 @@
    "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612091900",
    "entry": 0.04902,
    "entry_time": "2026-12-09 21:00:00"
+  },
+  {
+   "id": 8,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 49.5,
+   "signal_bar": "2026-12-09 22:00:00",
+   "detected_utc": "2026-12-09 23:58:48",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 35.77,
+   "stop": 36.28729234661124,
+   "tp1": 35.25270765338877,
+   "tp2": 34.42505490189383,
+   "score": 70,
+   "symbol": "LTC",
+   "data_symbol": "LTC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "LTC-1h-futures-resistance_reject-short-202612092200"
   }
  ],
- "next_id": 8
+ "next_id": 9
 }
