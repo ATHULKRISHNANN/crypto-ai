@@ -3,7 +3,7 @@
 An automated crypto signal scanner that **paper-trades every signal** so you can measure its real accuracy, and sends everything to **Telegram**. It runs free on GitHub Actions every 30 minutes.
 
 What it does each run:
-- **Scans the top 150 coins** (CoinGecko ranking; stablecoins and wrapped tokens excluded) on 1h, 4h and 1d candles.
+- **Scans the top 100 coins** for swing / long-term trades (4h and 1d candles) and the **top 30** for futures (1h and 4h). BTC, ETH and SOL are marked ⭐ as preferred futures coins. Rankings come from CoinGecko, with stablecoins and wrapped tokens excluded.
 - **Finds buy/sell zones** and detects these setups:
   - early breakouts and breakdowns
   - breakout retests
@@ -15,7 +15,7 @@ What it does each run:
   - verified signals, each with a chart, its reasons and its backtest stats
   - paper-trade fills, TP1 hits and closes
   - a watchlist of coins entering strong zones
-  - high-impact news, new top-150 coins and new exchange listings
+  - high-impact news, new top-100 coins and new exchange listings
   - a **daily accuracy report** with an equity chart
 - **Keeps a permanent record** on the `state` branch: `signals.csv` (every signal), `trades.csv` (every closed paper trade, never edited) and `paper.json` (open positions and balances).
 
@@ -45,10 +45,21 @@ Secrets stay hidden even though the repo is public.
 ### 3. Start it
 1. Open the **Actions** tab and enable workflows if GitHub asks.
 2. Open **scan → Run workflow** to start the first run by hand.
-3. The first run downloads price history for 150 coins, which takes about 15–30 minutes. You'll get a "✅ crypto-ai scanner online" message saying which exchange it's using.
+3. The first run downloads price history for 100 coins, which takes about 10–20 minutes. You'll get a "✅ crypto-ai scanner online" message saying which exchange it's using.
 4. After that it runs automatically every 30 minutes. The daily report arrives around 08:11 Adelaide time.
 
 ---
+
+## Choosing coins
+
+In `config.yaml` under `universe`:
+
+```yaml
+top_n: 100                  # swing / long-term universe
+futures_top_n: 30           # futures universe
+futures_focus: [BTC, ETH, SOL]
+futures_focus_only: false   # set true for futures signals on BTC, ETH and SOL only
+```
 
 ## Reading the results
 
@@ -76,7 +87,7 @@ To see the format right away, open **Actions → preview-format → Run workflow
 | ▶️ / 🎯 / ✅ ❌ ➖ / ⚪ | Paper trade filled / TP1 hit / closed win, loss or break-even / cancelled because price ran away before entry |
 | 👀 WATCHLIST | Price is inside a strong zone. Not an entry; wait for a signal. |
 | 📰 NEWS | High-impact headline, with likely effect |
-| 🆕 | New top-150 coin or new exchange listing |
+| 🆕 | New top-100 coin or new exchange listing |
 | 📊 DAILY REPORT | Accuracy per account: win rate, average R, profit factor, drawdown, equity |
 
 **Four separate paper accounts** ($10,000 virtual each, 0.5% risk per trade):
@@ -127,7 +138,7 @@ python -m pytest -q tests       # look-ahead, random-walk and paper-trading test
 main.py                    CLI (scan, daily-report, zones, backtest, demo, run)
 config.yaml                every setting: universe, exchanges, setups, risk, paper limits, gate
 engine/data.py             exchange fallback chain + candle cache
-engine/universe.py         top-150, symbol mapping, new listings
+engine/universe.py         top-100 universe, symbol mapping, new listings
 engine/zones.py            swing points, zones, market structure
 engine/signals.py          setup detection, confluence score, stop/targets (no look-ahead)
 engine/backtest.py         trade simulation + statistics in R

@@ -69,7 +69,7 @@ def format_signal(coin, tf, mode, sig, plan, st, verified, gate_msg, news_notes,
     verdict = "✅ <b>Verified</b> by this coin's backtest" if verified else f"⚠️ <b>Unverified</b> - {_e(gate_msg)}"
     rr2 = abs(sig.tp2 - sig.price) / risk if risk else 0
     lines = [
-        f"{head} · <b>{_e(pair)}</b> · {kind} {tf}",
+        f"{head} · <b>{_e(pair)}</b> · {kind} {tf}" + ("  ⭐ preferred" if coin.get("focus") and mode == "futures" else ""),
         f"<b>{_e(sig.name)}</b>",
         f"{verdict}",
         f"Score {sig.score}/100 · Reward:risk 1:{rr2:.1f}",
@@ -182,15 +182,25 @@ class Scanner:
         if only:
             uni = [c for c in uni if c["symbol"] in only]
         uni.sort(key=lambda c: c.get("rank") or 9999)
-        for c in uni:
+        u = cfg["universe"]
+        focus = {x.upper() for x in u.get("futures_focus", [])}
+        for pos, c in enumerate(uni, 1):
             c["quote"] = self.md.spot_quote if c["spot"] else self.md.fut_quote
+            c["focus"] = c["symbol"] in focus
+            in_top = pos <= u.get("futures_top_n", 30)
+            if u.get("futures_focus_only"):
+                in_top = c["focus"]
+            c["futures_ok"] = bool(c["futures"]) and in_top
         print(f"[scan] {len(uni)} coins · spot={self.md.spot_id} futures={self.md.fut_id}")
 
         sources = f"{self.md.spot_id}/{self.md.fut_id}"
         if first_run or st.kv_get("sources") != sources:
             self.alert.send(f"✅ crypto-ai scanner {'online' if first_run else 'switched data source'}\n"
                             f"Spot data: {self.md.spot_id or 'none'} · Futures data: {self.md.fut_id or 'none'}\n"
-                            f"Coins mapped: {len(uni)} of top {cfg['universe']['top_n']}\n"
+                            f"Swing / long-term: {len(uni)} of the top {u['top_n']} coins\n"
+                            f"Futures: {sum(c['futures_ok'] for c in uni)} coins "
+                            f"({'focus only: ' if u.get('futures_focus_only') else 'top ' + str(u.get('futures_top_n', 30)) + ', preferred: '}"
+                            f"{', '.join(sorted(focus))})\n"
                             f"Paper accounts start at ${cfg['paper']['start_equity']:,.0f} each, "
                             f"{cfg['paper']['risk_per_trade_pct']}% risk per trade.\n"
                             + ("Skipped exchanges: " + "; ".join(self.md.notes) if self.md.notes else ""))
@@ -224,7 +234,9 @@ class Scanner:
             src = "spot" if coin["spot"] else "futures"
             dsym = coin["spot"] or coin["futures"]
             ex_id = self.md.spot_id if src == "spot" else self.md.fut_id
-            for tf in tfs:
+            coin_tfs = [t for t in tfs if t in cfg["timeframes"]["swing"]
+                        or (coin["futures_ok"] and t in cfg["timeframes"]["futures"])]
+            for tf in coin_tfs:
                 try:
                     raw = self._get_df(dsym, tf, src)
                     if len(raw) < 300:
@@ -244,7 +256,7 @@ class Scanner:
                     new_idx = set(newer)
                 st.kv["last_bar"][lb_key] = str(df.index[last])
                 for mode in ("swing", "futures"):
-                    if tf not in cfg["timeframes"][mode] or (mode == "futures" and not coin["futures"]):
+                    if tf not in cfg["timeframes"][mode] or (mode == "futures" and not coin["futures_ok"]):
                         continue
                     for s in (x for x in sigs if x.idx in new_idx):
                         if mode == "swing" and s.direction != "long":

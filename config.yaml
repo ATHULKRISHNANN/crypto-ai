@@ -5,9 +5,12 @@
 # ============================================================
 
 universe:
-  top_n: 150                 # coins by market cap (CoinGecko)
+  top_n: 100                 # swing / long-term: top 100 coins by market cap (CoinGecko)
+  futures_top_n: 30          # futures: only the top 30 of those
+  futures_focus: [BTC, ETH, SOL]   # preferred futures coins - marked with a star in alerts
+  futures_focus_only: false  # true = futures signals ONLY for the focus coins above
   quote: USDT
-  refresh_hours: 12          # how often to refresh the top-150 list
+  refresh_hours: 12          # how often to refresh the top-100 list
   exclude_symbols: [USDT, USDC, DAI, FDUSD, TUSD, USDE, USDD, PYUSD, USDS, BUSD, USD1, RLUSD,
                     USDX, USDB, FRAX, LUSD, GUSD, USDP, EURC, EURS, XAUT, PAXG, SUSDE, USDY,
                     USYC, BUIDL, USDTB, USDF, USDG, USD0, WBTC, WETH, STETH, WSTETH, WEETH,

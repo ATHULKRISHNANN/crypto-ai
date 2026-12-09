@@ -76,6 +76,7 @@ def load_universe(cfg, md, store):
         except Exception as e:
             print(f"[universe] CoinGecko error: {e}")
             coins = cached or []
+    coins = coins[:cfg["universe"]["top_n"]]         # a cached list may be longer than the current setting
     uni = map_markets(coins, md)
     new_syms = {c["symbol"] for c in new}
     return uni, [c for c in uni if c["symbol"] in new_syms]
