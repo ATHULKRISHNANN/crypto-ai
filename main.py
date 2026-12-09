@@ -144,8 +144,12 @@ def synthetic(seed, n=3000, start=100.0, freq="4h"):
 
 
 def cmd_demo(cfg, a):
-    from engine.scanner import analyze, format_signal, trade_plan
+    from engine.alerts import Alerter, strip_html
+    from engine.scanner import analyze, chart_subtitle, format_signal, trade_plan
     print("OFFLINE DEMO on synthetic prices - the numbers mean nothing, it only proves the pipeline works.\n")
+    if not a.telegram:
+        cfg["alerts"]["telegram"] = False
+    alert = Alerter(cfg)
     for k, (sym, seed) in enumerate((("DEMOA", 1), ("DEMOB", 7), ("DEMOC", 42))):
         df, sigs = analyze(synthetic(seed), cfg)
         bt = backtest_setups(sigs, df, cfg, "futures", "4h", min_score=cfg["scan"]["min_confluence"])
@@ -159,8 +163,12 @@ def cmd_demo(cfg, a):
         st, trades = backtest_setups([x for x in sigs if x.idx < s.idx and x.setup == s.setup], cut, cfg, "futures", "4h",
                                      min_score=cfg["scan"]["min_confluence"]).get((s.setup, s.direction), ({"n": 0}, []))
         ok, why = passes_gate(st, cfg)
-        print(format_signal({"symbol": sym, "rank": k + 1}, "4h", "futures", s, trade_plan(s, "futures", cfg), st, ok, why, []))
-        print("chart:", plot_signal(cut, f"{sym} 4h FUTURES - {s.name}", f"demo_{sym}", s.supports, s.resistances, s, trades), "\n")
+        caption, details = format_signal({"symbol": sym, "rank": k + 1}, "4h", "futures", s,
+                                          trade_plan(s, "futures", cfg), st, ok, why, [],
+                                          paper_line="DEMO - synthetic prices, not a real signal.")
+        img = plot_signal(cut, f"{sym}/USDT · 4h · FUTURES {s.direction.upper()} (DEMO DATA)", f"demo_{sym}",
+                          s.supports, s.resistances, s, trades, subtitle=chart_subtitle(s, st, ok))
+        alert.send(details, img, caption="🧪 <b>DEMO - synthetic data</b>\n" + caption, html=True)
 
 
 def main():
@@ -173,7 +181,8 @@ def main():
     z = sub.add_parser("zones"); z.add_argument("symbol"); z.add_argument("--tf", default="4h")
     b = sub.add_parser("backtest"); b.add_argument("symbol"); b.add_argument("--tf", default="4h")
     b.add_argument("--mode", default="futures", choices=["swing", "futures"])
-    sub.add_parser("demo")
+    dm = sub.add_parser("demo")
+    dm.add_argument("--telegram", action="store_true", help="also send the demo signals to Telegram (preview the format)")
     a = ap.parse_args()
     cfg = load_config(a.config)
     fn = {"scan": cmd_scan, "daily-report": cmd_daily, "run": cmd_run, "zones": cmd_zones,

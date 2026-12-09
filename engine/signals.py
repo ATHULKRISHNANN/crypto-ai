@@ -49,6 +49,9 @@ class Signal:
     resistances: list = field(default_factory=list)
     trend: str = ""
     btc_regime: int = 0
+    against: list = field(default_factory=list)
+    level: float = None       # the key price: broken level, swept level or zone edge
+    volr: float = 1.0         # signal candle volume vs 20-bar average
 
     @property
     def risk(self):
@@ -135,7 +138,7 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                 sc = 0
                 if np.isfinite(bbp[i - 1]) and bbp[i - 1] <= 0.2:
                     ex.append("Broke out of a volatility squeeze (Bollinger width in bottom 20%)"); sc += 10
-                cands.append(("breakout", "long", min(l[i], z.mid) - buf * A, z, ex, sc))
+                cands.append(("breakout", "long", min(l[i], z.mid) - buf * A, z, ex, sc, z.high))
             if pc >= z.low > c[i] and z.low - c[i] <= a["breakout_max_extension_atr"] * A \
                     and volr >= a["breakout_volume_mult"] and body >= 0.5 * rng and c[i] < o[i]:
                 ex = [f"Closed below support {_f(z.low)}-{_f(z.high)} ({z.touches} touches) on {volr:.1f}x volume",
@@ -143,18 +146,18 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                 sc = 0
                 if np.isfinite(bbp[i - 1]) and bbp[i - 1] <= 0.2:
                     ex.append("Broke down out of a volatility squeeze"); sc += 10
-                cands.append(("breakdown", "short", max(h[i], z.mid) + buf * A, z, ex, sc))
+                cands.append(("breakdown", "short", max(h[i], z.mid) + buf * A, z, ex, sc, z.low))
             # --- bounce / rejection ---
             if z.low - 0.5 * A <= l[i] <= z.high and c[i] > z.high and pc >= z.mid \
                     and lower_wick >= a["rejection_wick_ratio"]:
                 ex = [f"Tested support {_f(z.low)}-{_f(z.high)} ({z.touches} touches) and closed back above it",
                       f"Long lower wick ({lower_wick:.0%} of the candle) = buyers defended the zone"]
-                cands.append(("support_bounce", "long", min(l[i], z.low) - buf * A, z, ex, 0))
+                cands.append(("support_bounce", "long", min(l[i], z.low) - buf * A, z, ex, 0, z.high))
             if z.low <= h[i] <= z.high + 0.5 * A and c[i] < z.low and pc <= z.mid \
                     and upper_wick >= a["rejection_wick_ratio"]:
                 ex = [f"Tested resistance {_f(z.low)}-{_f(z.high)} ({z.touches} touches) and closed back below",
                       f"Long upper wick ({upper_wick:.0%} of the candle) = sellers defended the zone"]
-                cands.append(("resistance_reject", "short", max(h[i], z.high) + buf * A, z, ex, 0))
+                cands.append(("resistance_reject", "short", max(h[i], z.high) + buf * A, z, ex, 0, z.low))
 
         # --- retests of recent breakouts ---
         keep = []
@@ -167,14 +170,14 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                     continue      # failed breakout -> drop
                 if age >= 2 and l[i] <= z.high + 0.2 * A and l[i] >= z.low - 0.3 * A and c[i] > z.high and c[i] > o[i]:
                     ex = [f"Retested the broken resistance {_f(z.low)}-{_f(z.high)} {age} bars after the breakout and held it as support"]
-                    cands.append(("breakout_retest", "long", min(l[i], z.low) - buf * A, z, ex, 0))
+                    cands.append(("breakout_retest", "long", min(l[i], z.low) - buf * A, z, ex, 0, z.high))
                     continue
             else:
                 if c[i] > z.high:
                     continue
                 if age >= 2 and h[i] >= z.low - 0.2 * A and h[i] <= z.high + 0.3 * A and c[i] < z.low and c[i] < o[i]:
                     ex = [f"Retested the broken support {_f(z.low)}-{_f(z.high)} {age} bars after the breakdown and it held as resistance"]
-                    cands.append(("breakdown_retest", "short", max(h[i], z.high) + buf * A, z, ex, 0))
+                    cands.append(("breakdown_retest", "short", max(h[i], z.high) + buf * A, z, ex, 0, z.low))
                     continue
             keep.append((bi, z, d))
         breakouts = keep
@@ -196,7 +199,7 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                     ex.append(f"Level was an equal-lows cluster ({len(eq) + 1} lows) - a common liquidity pool"); sc += 10
                 if volr >= 1.3:
                     ex.append(f"Sweep candle volume {volr:.1f}x average - stops were triggered and absorbed"); sc += 5
-                cands.append(("bull_sweep", "long", l[i] - buf * A * 0.5, None, ex, sc))
+                cands.append(("bull_sweep", "long", l[i] - buf * A * 0.5, None, ex, sc, p.price))
         taken = [p for p in highs if h[i] > p.price]
         for q in taken:
             q.swept = True
@@ -211,7 +214,7 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                     ex.append(f"Level was an equal-highs cluster ({len(eq) + 1} highs)"); sc += 10
                 if volr >= 1.3:
                     ex.append(f"Sweep candle volume {volr:.1f}x average"); sc += 5
-                cands.append(("bear_sweep", "short", h[i] + buf * A * 0.5, None, ex, sc))
+                cands.append(("bear_sweep", "short", h[i] + buf * A * 0.5, None, ex, sc, p.price))
 
         if not cands:
             continue
@@ -219,7 +222,7 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
         # --- score, plan and keep the best candidate per direction ---
         sup, res = split_zones(zones, c[i], a["max_zones_each_side"])
         best = {}
-        for setup, d, stop, z, ex, sc in cands:
+        for setup, d, stop, z, ex, sc, lvl in cands:
             key = (setup, d)
             if i - last_fire.get(key, -999) < a["cooldown_bars"]:
                 continue
@@ -228,14 +231,14 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                 continue
             risk = max(risk, 0.3 * A)
             stop = c[i] - risk if d == "long" else c[i] + risk
-            reasons = list(ex)
+            reasons, against = list(ex), []
             score = BASE_SCORE[setup] + sc
             up_trend = e50[i] > e200[i] and c[i] > e200[i]
             dn_trend = e50[i] < e200[i] and c[i] < e200[i]
             if (d == "long" and up_trend) or (d == "short" and dn_trend):
                 score += 15; reasons.append("Trend aligned: EMA50 " + (">" if d == "long" else "<") + " EMA200 and price on the right side of EMA200")
             elif (d == "long" and dn_trend) or (d == "short" and up_trend):
-                score -= 10; reasons.append("Counter-trend trade (against EMA50/EMA200) - lower conviction")
+                score -= 10; against.append("Counter-trend: the bigger trend (EMA50/EMA200) points the other way")
             if (d == "long" and trend == "uptrend") or (d == "short" and trend == "downtrend"):
                 score += 10; reasons.append(f"Market structure: {'higher highs + higher lows' if d == 'long' else 'lower highs + lower lows'}")
             if volr >= 2:
@@ -244,10 +247,10 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                 score += 5
             if setup in ("breakout", "breakout_retest"):
                 if 55 <= rs[i] <= 75: score += 5; reasons.append(f"RSI {rs[i]:.0f}: strong momentum, not yet overbought")
-                if rs[i] > 80: score -= 10; reasons.append(f"RSI {rs[i]:.0f}: overbought - chase risk")
+                if rs[i] > 80: score -= 10; against.append(f"RSI {rs[i]:.0f} is overbought - risk of chasing the move")
             if setup in ("breakdown", "breakdown_retest"):
                 if 25 <= rs[i] <= 45: score += 5; reasons.append(f"RSI {rs[i]:.0f}: bearish momentum, not yet oversold")
-                if rs[i] < 20: score -= 10; reasons.append(f"RSI {rs[i]:.0f}: oversold - squeeze risk")
+                if rs[i] < 20: score -= 10; against.append(f"RSI {rs[i]:.0f} is oversold - risk of a sharp bounce against the short")
             if setup in ("support_bounce", "bull_sweep") and rs[i] < 40:
                 score += 5; reasons.append(f"RSI {rs[i]:.0f}: oversold area supports a bounce")
             if setup in ("resistance_reject", "bear_sweep") and rs[i] > 60:
@@ -258,7 +261,7 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                 if (d == "long" and reg[i] == 1) or (d == "short" and reg[i] == -1):
                     score += 10; reasons.append("BTC market regime agrees (" + ("bullish" if reg[i] == 1 else "bearish") + ")")
                 else:
-                    score -= 15; reasons.append("BTC market regime is against this trade (" + ("bullish" if reg[i] == 1 else "bearish") + ")")
+                    score -= 15; against.append("Bitcoin's trend is against this trade (BTC is " + ("bullish" if reg[i] == 1 else "bearish") + ")")
 
             # targets
             tp1 = c[i] + r["tp1_r"] * risk if d == "long" else c[i] - r["tp1_r"] * risk
@@ -267,8 +270,8 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
             if r["use_zone_targets"]:
                 opp = res if d == "long" else sup
                 for oz in opp:
-                    lvl = oz.low if d == "long" else oz.high
-                    dist = (lvl - c[i]) if d == "long" else (c[i] - lvl)
+                    tgt = oz.low if d == "long" else oz.high
+                    dist = (tgt - c[i]) if d == "long" else (c[i] - tgt)
                     if dist >= 1.5 * risk:
                         dist = min(dist, r["max_target_r"] * risk)
                         tp2 = c[i] + dist if d == "long" else c[i] - dist
@@ -277,7 +280,7 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
             s = Signal(idx=i, time=times[i], setup=setup, direction=d, price=c[i], stop=stop, tp1=tp1, tp2=tp2,
                        tp2_note=note, atr=A, score=int(max(0, min(100, score))), reasons=reasons,
                        zone=(z.low, z.high) if z is not None else None, supports=sup, resistances=res,
-                       trend=trend, btc_regime=int(reg[i]))
+                       trend=trend, btc_regime=int(reg[i]), against=against, level=float(lvl), volr=float(volr))
             if d not in best or s.score > best[d].score:
                 best[d] = s
         for d, s in best.items():
@@ -288,3 +291,26 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
                 if zz:
                     breakouts.append((i, zz[0], d))
     return out
+
+
+def plain_story(sig):
+    """One or two plain-English sentences: what happened and why it matters."""
+    lv = _f(sig.level) if sig.level is not None else "the level"
+    zone = f"{_f(sig.zone[0])}-{_f(sig.zone[1])}" if sig.zone else lv
+    vol = f"{sig.volr:.1f}x" if sig.volr else "higher"
+    t = {
+        "breakout": f"Price just broke above resistance at {lv} with {vol} normal volume. It is still close to the level, so this is the start of the breakout, not a late chase.",
+        "breakdown": f"Price just broke below support at {lv} with {vol} normal volume. It is still close to the level, so this is the start of the breakdown, not a late chase.",
+        "breakout_retest": f"Price broke above {zone}, pulled back to test it, and the old resistance held as new support. A successful retest is a lower-risk way to join a breakout.",
+        "breakdown_retest": f"Price broke below {zone}, bounced back up to test it, and the old support held as new resistance. A failed retest often leads to the next leg down.",
+        "support_bounce": f"Price dropped into the support zone {zone} and buyers pushed it straight back up, leaving a long lower wick. This zone has stopped price before.",
+        "resistance_reject": f"Price rose into the resistance zone {zone} and sellers pushed it straight back down, leaving a long upper wick. This zone has capped price before.",
+        "bull_sweep": f"Price dipped below the swing low at {lv}, where many traders keep their stop-losses, then closed right back above it. This stop-hunt-and-reclaim pattern often comes before a move up.",
+        "bear_sweep": f"Price spiked above the swing high at {lv}, where many traders keep their stop-losses, then closed right back below it. This stop-hunt-and-reject pattern often comes before a move down.",
+    }
+    return t[sig.setup]
+
+
+def invalidation(sig):
+    word = "below" if sig.direction == "long" else "above"
+    return f"Trade is wrong if price trades {word} {_f(sig.stop)} (the stop)."

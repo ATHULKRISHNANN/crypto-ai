@@ -52,6 +52,24 @@ Secrets stay hidden even though the repo is public.
 
 ## Reading the results
 
+Each trade signal arrives as **one chart photo** with a short card under it, and the full reasoning as a reply:
+- **Chart:**
+  - the key level that triggered the trade (amber)
+  - the nearest buy zones (green) and sell zones (red)
+  - a risk/reward box with price tags for entry, stop, TP1 and TP2
+  - the signal candle labelled with the setup name
+  - earlier occurrences of the same setup on that coin (green ▲ = won, red = lost)
+- **Card:** direction, pair, setup, verified or not, the entry/stop/target table with % and R, and a one-line plain-English reason. It also shows that coin's past results for this setup and the last 5 outcomes as 🟩/🟥.
+- **Reply:**
+  - 🧠 why take it (measured evidence)
+  - ⚠️ what could go wrong
+  - ⛔ invalidation
+  - 📐 position size and leverage
+  - 📊 backtest detail
+  - 🗺 zones and 📰 news
+
+To see the format right away, open **Actions → preview-format → Run workflow**. It sends 3 clearly labelled DEMO signals made from synthetic data.
+
 | Telegram message | Meaning |
 | --- | --- |
 | 🟢 LONG / 🔴 SHORT | Verified signal: passed its own backtest gate (≥15 past trades, profit factor ≥1.3, avg ≥ +0.15R, win rate ≥45%). A paper trade is opened. |

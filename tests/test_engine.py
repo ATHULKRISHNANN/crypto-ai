@@ -17,7 +17,7 @@ def cfg():
     c["news"]["enabled"] = False
     c["alerts"]["telegram"] = False
     c["alerts"]["console"] = False
-    c["scan"]["chart"] = False
+    c["scan"]["chart"] = True
     return c
 
 

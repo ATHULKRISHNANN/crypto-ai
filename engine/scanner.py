@@ -1,5 +1,6 @@
 """Orchestration: scan the universe, gate every live signal on its own backtest, add news
 context, paper-trade it, alert verified signals to Telegram, and keep the permanent record."""
+import html
 import math
 import time
 
@@ -11,7 +12,7 @@ from .charts import plot_signal
 from .indicators import add_indicators, btc_regime
 from .news import fetch_news, news_adjust, news_for
 from .paper import PaperBook, account_for
-from .signals import _f, detect_signals
+from .signals import _f, detect_signals, invalidation, plain_story
 from .storage import Store
 from .zones import current_zones
 
@@ -47,52 +48,92 @@ def tp1_r(sig):
     return round(abs(sig.tp1 - sig.price) / sig.risk, 2) if sig.risk else "?"
 
 
+def _e(x):
+    return html.escape(str(x), quote=False)
+
+
 def format_signal(coin, tf, mode, sig, plan, st, verified, gate_msg, news_notes, funding=None,
                   fut_symbol=None, mult=1, paper_line=None, source=None):
-    arrow = "🟢 LONG" if sig.direction == "long" else "🔴 SHORT"
-    kind = "SWING (spot)" if mode == "swing" else "FUTURES (perp)"
-    pf = "∞" if st.get("profit_factor") == float("inf") else f"{st.get('profit_factor', 0):.2f}"
+    """Returns (caption, details): a short card for the chart photo + the full reasoning (Telegram HTML)."""
+    long = sig.direction == "long"
+    head = "🟢 <b>LONG</b>" if long else "🔴 <b>SHORT</b>"
+    kind = "SWING · spot" if mode == "swing" else "FUTURES · perp"
+    pair = f"{coin['symbol']}/{coin.get('quote', 'USDT')}"
+    risk = abs(sig.price - sig.stop)
+
+    def row(name, v, show_r=False):
+        pct = (v / sig.price - 1) * 100
+        rr = f"  {abs(v - sig.price) / risk:.1f}R" if show_r and risk else ""
+        return f"{name:<6}{_f(v * mult):>12}  {pct:+5.1f}%{rr}"
+
+    verdict = "✅ <b>Verified</b> by this coin's backtest" if verified else f"⚠️ <b>Unverified</b> - {_e(gate_msg)}"
+    rr2 = abs(sig.tp2 - sig.price) / risk if risk else 0
     lines = [
-        f"{arrow}  {coin['symbol']}/{coin.get('quote', 'USDT')}   [{kind} · {tf}]   rank #{coin.get('rank', '?')}",
-        f"Setup: {sig.name}",
-        f"Confluence score: {sig.score}/100 (a quality score, not a win probability)"
-        + ("" if verified else f"\n⚠️ UNVERIFIED - {gate_msg}"),
+        f"{head} · <b>{_e(pair)}</b> · {kind} {tf}",
+        f"<b>{_e(sig.name)}</b>",
+        f"{verdict}",
+        f"Score {sig.score}/100 · Reward:risk 1:{rr2:.1f}",
         "",
-        f"Entry:  {_f(plan['entry'])}  (signal close; paper fill = next candle open)",
-        f"Stop:   {_f(plan['stop'])}  ({plan['stop_pct']:.2%} away)",
-        f"TP1:    {_f(plan['tp1'])}  ({tp1_r(sig)}R - take 50%, move stop to entry)",
-        f"TP2:    {_f(plan['tp2'])}  ({sig.tp2_note})",
+        "<pre>" + "\n".join([f"{'Entry':<6}{_f(sig.price * mult):>12}", row("Stop", sig.stop),
+                              row("TP1", sig.tp1, True), row("TP2", sig.tp2, True)]) + "</pre>",
     ]
     if mode == "futures":
-        if mult != 1:
-            lines.append(f"Contract: {fut_symbol} - prices above are x{mult} to match the contract")
-        lines.append(f"Leverage: up to {plan['leverage']}x (est. liquidation {_f(plan['liq'])}, kept ~2x beyond the stop)")
-        lines.append(f"Size at {plan['risk_usd']:,.0f} USD risk: {plan['qty']:.6g} units · notional ${plan['notional']:,.0f} · margin ${plan['margin']:,.0f}")
-        if funding is not None:
-            lines.append(f"Funding now: {funding:+.4%} per 8h")
+        lines.append(f"⚖️ Leverage ≤{plan['leverage']}x · risk ${plan['risk_usd']:,.0f}")
     else:
-        lines.append(f"Size at {plan['risk_usd']:,.0f} USD risk: {plan['qty']:.6g} units · ${plan['notional']:,.0f}"
-                     + ("  (bigger than the account - cap it)" if plan.get("capped") else ""))
-    lines += ["", "Why this trade:"] + [f"• {x}" for x in sig.reasons]
-    if not any(x.startswith("Market structure") for x in sig.reasons):
-        lines.append(f"• Swing structure: {sig.trend}")
+        lines.append(f"⚖️ Spot buy · risk ${plan['risk_usd']:,.0f}")
+    lines += ["", f"💡 <i>{_e(plain_story(sig))}</i>"]
     if st.get("n"):
-        lines += ["", f"Backtest - {coin['symbol']} {tf}, same setup & direction, {mode} costs included:",
-                  f"  {st['n']} past trades · win {st['win_rate']:.0%} (worst-case est. {st['win_rate_lb']:.0%}) · "
-                  f"PF {pf} · avg {st['avg_r']:+.2f}R · total {st['total_r']:+.1f}R",
-                  f"  max drawdown {st['max_dd_r']:.1f}R · longest losing run {st['max_losing_streak']} · "
-                  f"avg hold {st['avg_bars']:.0f} candles · last 5: {' '.join(st['last5'])}"]
+        boxes = "".join("🟩" if c == "W" else "🟥" for c in st["last5"])
+        lines += ["", f"📊 Past {_e(coin['symbol'])} {tf} trades of this setup: <b>{st['n']}</b> · "
+                      f"win <b>{st['win_rate']:.0%}</b> · avg <b>{st['avg_r']:+.2f}R</b>", f"Last 5: {boxes}"]
+    caption = "\n".join(lines)
+
+    pf = "∞" if st.get("profit_factor") == float("inf") else f"{st.get('profit_factor', 0):.2f}"
+    d = [f"<b>🧠 Why take this trade</b>"]
+    d += [f"✔️ {_e(x)}" for x in sig.reasons]
+    against = list(sig.against)
+    if not any(x.startswith("Market structure") for x in sig.reasons):
+        if (long and sig.trend == "downtrend") or (not long and sig.trend == "uptrend"):
+            against.append(f"Recent swings are in a {sig.trend} - this trade goes against them")
+    against += [n for n in news_notes if "CONFLICTS" in n or "crowded" in n or "volatility" in n.lower()]
+    support_news = [n for n in news_notes if n not in against]
+    d += ["", "<b>⚠️ What could go wrong</b>"]
+    d += [f"• {_e(x)}" for x in against] or ["• Nothing major flagged - but any setup can fail."]
+    d += ["", f"<b>⛔ Invalidation</b>", _e(invalidation(sig)),
+          f"Cancelled automatically if price reaches TP1 before the entry fills."]
+    d += ["", "<b>📐 Position</b>"]
+    if mode == "futures":
+        if mult != 1:
+            d.append(f"Contract {_e(fut_symbol)} - prices shown x{mult}")
+        d.append(f"Size {plan['qty']:.6g} units · notional ${plan['notional']:,.0f} · margin ${plan['margin']:,.0f}")
+        d.append(f"Leverage up to {plan['leverage']}x · est. liquidation {_f(plan['liq'])} (well beyond the stop)")
+        if funding is not None:
+            d.append(f"Funding now {funding:+.4%} per 8h")
     else:
-        lines += ["", "Backtest: no earlier occurrences of this setup on this coin/timeframe."]
-    lines += ["", "Buy areas: " + ("; ".join(z.describe(_f) for z in sig.supports) or "none nearby"),
-              "Sell areas: " + ("; ".join(z.describe(_f) for z in sig.resistances) or "none nearby")]
-    if news_notes:
-        lines += ["", "News:"] + [f"• {n}" for n in news_notes]
+        d.append(f"Buy {plan['qty']:.6g} units (${plan['notional']:,.0f})"
+                 + (" - capped by account size" if plan.get("capped") else ""))
+    d.append("Plan: take 50% at TP1 and move the stop to entry; rest at TP2.")
+    if st.get("n"):
+        d += ["", "<b>📊 Backtest detail</b> (fees included)",
+              f"Profit factor {pf} · worst-case win rate {st['win_rate_lb']:.0%} · total {st['total_r']:+.1f}R",
+              f"Max drawdown {st['max_dd_r']:.1f}R · longest losing run {st['max_losing_streak']} · "
+              f"avg hold {st['avg_bars']:.0f} candles"]
+    d += ["", "<b>🗺 Zones</b>",
+          "Buy areas: " + (_e("; ".join(z.describe(_f) for z in sig.supports[:3])) or "none nearby"),
+          "Sell areas: " + (_e("; ".join(z.describe(_f) for z in sig.resistances[:3])) or "none nearby")]
+    if support_news:
+        d += ["", "<b>📰 News</b>"] + [f"• {_e(n)}" for n in support_news]
     if paper_line:
-        lines += ["", paper_line]
-    lines += ["", f"Candle {sig.time:%Y-%m-%d %H:%M} UTC" + (f" · data {source}" if source else "")
-              + " · Not financial advice."]
-    return "\n".join(lines)
+        d += ["", _e(paper_line)]
+    d += ["", f"<i>Candle {sig.time:%d %b %H:%M} UTC" + (f" · data {_e(source)}" if source else "")
+          + " · not financial advice</i>"]
+    return caption, "\n".join(d)
+
+
+def chart_subtitle(sig, st, verified):
+    bt = (f"Backtest: {st['n']} trades, {st['win_rate']:.0%} win, {st['avg_r']:+.2f}R avg"
+          if st.get("n") else "No earlier occurrences")
+    return f"{sig.name} · score {sig.score}/100 · {'verified' if verified else 'UNVERIFIED'} · {bt}"
 
 
 class Scanner:
@@ -278,16 +319,21 @@ class Scanner:
         plan = trade_plan(s, mode, cfg, mult, eq)
         paper_line = (f"📝 Paper trade #{pos['id']} opened in the '{account}' account (fills at the next candle open)."
                       if pos else f"📝 Not paper-traded: {reason}.")
-        msg = format_signal(coin, tf, mode, s, plan, stt, ok, why, notes, funding, coin.get("futures"), mult,
-                            paper_line, ex_id)
+        caption, details = format_signal(coin, tf, mode, s, plan, stt, ok, why, notes, funding, coin.get("futures"),
+                                         mult, paper_line, ex_id)
         img = None
         if cfg["scan"]["chart"]:
             try:
-                img = plot_signal(df, f"{coin['symbol']} {tf} {mode.upper()} - {s.name} ({s.direction.upper()})",
-                                  f"{coin['symbol']}_{tf}_{mode}_{s.setup}", s.supports, s.resistances, s, trades)
+                arrow = "LONG" if s.direction == "long" else "SHORT"
+                img = plot_signal(df, f"{coin['symbol']}/{coin.get('quote', 'USDT')} · {tf} · {mode.upper()} {arrow}",
+                                  f"{coin['symbol']}_{tf}_{mode}_{s.setup}", s.supports, s.resistances, s, trades,
+                                  subtitle=chart_subtitle(s, stt, ok))
             except Exception as e:
-                print(f"[chart] {e}")
-        self.alert.send(msg, img)
+                print(f"[chart] {type(e).__name__} {e}")
+        if img:
+            self.alert.send(details, img, caption=caption, html=True)
+        else:
+            self.alert.send(caption + "\n\n" + details, html=True)
         return 1, int(pos is not None)
 
     def _zone_watch(self, coin, tf, df):
