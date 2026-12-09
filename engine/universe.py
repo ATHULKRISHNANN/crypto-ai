@@ -4,7 +4,8 @@ import time
 import requests
 
 CG_URL = "https://api.coingecko.com/api/v3/coins/markets"
-NON_COIN_WORDS = ("wrapped", "staked", "bridged", "liquid staking", "restaked", " usd", "tokenized")
+NON_COIN_WORDS = ("wrapped", "staked", "bridged", "liquid staking", "restaked", " usd", "tokenized",
+                  "treasury", "fund", "bond", "heloc", "money market", "t-bill", "gold", "yield")
 
 
 def fetch_top(cfg):
@@ -30,7 +31,7 @@ def fetch_top(cfg):
                 continue
             coins.append({"id": c["id"], "symbol": sym, "name": name,
                           "rank": c.get("market_cap_rank"), "mcap": c.get("market_cap")})
-            if len(coins) >= u["top_n"]:
+            if len(coins) >= int(u["top_n"] * 1.4):      # extra, so coins no exchange lists can be replaced
                 return coins
         time.sleep(3)
     return coins
@@ -68,7 +69,12 @@ def load_universe(cfg, md, store):
     cached = store.kv_get("cg_top")
     ts = float(store.kv_get("cg_top_ts") or 0)
     new = []
-    if cached and (time.time() - ts) < cfg["universe"]["refresh_hours"] * 3600:
+    want = int(cfg["universe"]["top_n"] * 1.4)
+    if cached and len(cached) < want * 0.9:          # cached list made under older, smaller settings
+        cached_ok = False
+    else:
+        cached_ok = bool(cached)
+    if cached_ok and (time.time() - ts) < cfg["universe"]["refresh_hours"] * 3600:
         coins = cached
     else:
         try:
@@ -81,12 +87,15 @@ def load_universe(cfg, md, store):
         except Exception as e:
             print(f"[universe] CoinGecko error: {e}")
             coins = cached or []
-    coins = coins[:cfg["universe"]["top_n"]]         # a cached list may be longer than the current setting
-    uni = map_markets(coins, md)
+    excl = {x.upper() for x in cfg["universe"]["exclude_symbols"]}
+    coins = [c for c in coins if c["symbol"] not in excl and not any(w in c["name"].lower() for w in NON_COIN_WORDS)]
+    top_n = cfg["universe"]["top_n"]
+    uni = map_markets(coins, md)[:top_n]             # the top N coins that can actually be traded
     mapped = {c["symbol"] for c in uni}
-    missing = [c["symbol"] for c in coins if c["symbol"] not in mapped]
+    cutoff = uni[-1]["rank"] if uni else 0
+    missing = [c["symbol"] for c in coins if c["symbol"] not in mapped and (c.get("rank") or 0) <= cutoff]
     if missing:
-        print(f"[universe] not listed on any reachable exchange ({len(missing)}): {', '.join(missing)}")
+        print(f"[universe] skipped, not listed on any reachable exchange ({len(missing)}): {', '.join(missing)}")
     new_syms = {c["symbol"] for c in new}
     return uni, [c for c in uni if c["symbol"] in new_syms]
 

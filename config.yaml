@@ -13,7 +13,8 @@ universe:
   refresh_hours: 12          # how often to refresh the top-100 list
   exclude_symbols: [USDT, USDC, DAI, FDUSD, TUSD, USDE, USDD, PYUSD, USDS, BUSD, USD1, RLUSD,
                     USDX, USDB, FRAX, LUSD, GUSD, USDP, EURC, EURS, XAUT, PAXG, SUSDE, USDY,
-                    USYC, BUIDL, USDTB, USDF, USDG, USD0, WBTC, WETH, STETH, WSTETH, WEETH,
+                    USYC, BUIDL, USDTB, USDF, USDG, USD0, USTB, OUSG, JAAA, EUTBL, KAU, KAG, FIGR_HELOC,
+                    EURSAFO, SAFO, SOFID, REUSD, BENJI, WBTC, WETH, STETH, WSTETH, WEETH,
                     CBBTC, RETH, METH, EZETH, RSETH, JITOSOL, MSOL, BNSOL, WBETH, CLBTC,
                     LBTC, SOLVBTC, TBTC, BTCB, WBNB, WTRX, WHYPE, STHYPE, LSETH, OSETH]
 
