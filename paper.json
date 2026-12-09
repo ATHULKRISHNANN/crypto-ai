@@ -89,7 +89,7 @@
   {
    "id": 7,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.79,
    "signal_bar": "2026-12-09 19:00:00",
@@ -106,7 +106,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612091900"
+   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612091900",
+   "entry": 0.04902,
+   "entry_time": "2026-12-09 21:00:00"
   }
  ],
  "next_id": 8
