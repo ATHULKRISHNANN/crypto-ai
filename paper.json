@@ -81,7 +81,29 @@
    "tf": "4h",
    "verified": 0,
    "signal_id": "SHIB-4h-futures-resistance_reject-short-202612090800"
+  },
+  {
+   "id": 3,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-09 08:00:00",
+   "detected_utc": "2026-12-09 13:31:50",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 80.97,
+   "stop": 83.27904136865621,
+   "tp1": 78.66095863134379,
+   "tp2": 69.42479315671895,
+   "score": 70,
+   "symbol": "OKB",
+   "data_symbol": "OKB/USDT",
+   "source": "spot2",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "OKB-4h-futures-resistance_reject-short-202612090800"
   }
  ],
- "next_id": 3
+ "next_id": 4
 }
