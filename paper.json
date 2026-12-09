@@ -1,0 +1,87 @@
+{
+ "accounts": {
+  "swing": {
+   "equity": 10000.0,
+   "start": 10000.0,
+   "peak": 10000.0,
+   "day": "",
+   "day_start": 10000.0,
+   "consec_losses": 0,
+   "paused_until": 0
+  },
+  "futures": {
+   "equity": 10000.0,
+   "start": 10000.0,
+   "peak": 10000.0,
+   "day": "",
+   "day_start": 10000.0,
+   "consec_losses": 0,
+   "paused_until": 0
+  },
+  "swing_research": {
+   "equity": 10000.0,
+   "start": 10000.0,
+   "peak": 10000.0,
+   "day": "",
+   "day_start": 10000.0,
+   "consec_losses": 0,
+   "paused_until": 0
+  },
+  "futures_research": {
+   "equity": 10000.0,
+   "start": 10000.0,
+   "peak": 10000.0,
+   "day": "2026-12-09",
+   "day_start": 10000.0,
+   "consec_losses": 0,
+   "paused_until": 0
+  }
+ },
+ "positions": [
+  {
+   "id": 1,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-09 08:00:00",
+   "detected_utc": "2026-12-09 13:18:06",
+   "setup": "bear_sweep",
+   "direction": "short",
+   "price": 48582.57,
+   "stop": 49429.88241554177,
+   "tp1": 47735.25758445823,
+   "tp2": 44346.00792229116,
+   "score": 55,
+   "symbol": "BTC",
+   "data_symbol": "BTC/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "BTC-4h-futures-bear_sweep-short-202612090800"
+  },
+  {
+   "id": 2,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-09 08:00:00",
+   "detected_utc": "2026-12-09 13:18:36",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 3.3e-06,
+   "stop": 3.381069302758686e-06,
+   "tp1": 3.2189306972413143e-06,
+   "tp2": 2.8946534862065706e-06,
+   "score": 70,
+   "symbol": "SHIB",
+   "data_symbol": "SHIB/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "SHIB-4h-futures-resistance_reject-short-202612090800"
+  }
+ ],
+ "next_id": 3
+}
