@@ -10,6 +10,13 @@ import numpy as np
 import pandas as pd
 
 from .config import CHART_DIR
+
+
+def _today(cfg):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    tz = cfg.get("alerts", {}).get("timezone", "UTC")
+    return datetime.now(ZoneInfo(tz)).strftime("%d %b %Y")
 from .paper import ACCOUNTS
 
 LABEL = {"swing": "SWING (verified)", "futures": "FUTURES (verified)",
@@ -42,7 +49,7 @@ def build_report(store, book, cfg):
     for t in trades:
         t["r"] = float(t["r"])
     day_ago = pd.Timestamp.now(tz="UTC").tz_localize(None) - pd.Timedelta(hours=24)
-    lines = [f"📊 DAILY PAPER-TRADING REPORT · {time.strftime('%d %b %Y', time.gmtime())}", ""]
+    lines = [f"📊 DAILY PAPER-TRADING REPORT · {_today(cfg)}", ""]
     for a in ACCOUNTS:
         acct = book["accounts"][a]
         mine = [t for t in trades if t["mode"] == a]
@@ -161,7 +168,7 @@ def futures_update(store, book, cfg):
 
     ret = (acct["equity"] / acct["start"] - 1) * 100
     dd = (acct["peak"] - acct["equity"]) / acct["peak"] * 100
-    L = [f"📈 <b>FUTURES PAPER UPDATE</b> · {time.strftime('%d %b %Y', time.gmtime())}", "",
+    L = [f"📈 <b>FUTURES PAPER UPDATE</b> · {_today(cfg)}", "",
          f"💰 <b>Account</b> ${acct['equity']:,.2f} ({ret:+.2f}%) · drawdown from peak {dd:.1f}%"]
     if time.time() < acct.get("paused_until", 0):
         L.append("⏸ Paused after a losing streak - resumes within 24h")

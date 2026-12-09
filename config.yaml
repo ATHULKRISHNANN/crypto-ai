@@ -124,5 +124,6 @@ news:
   min_alert_impact: 3        # 1-5; news at or above this is alerted on its own
 
 alerts:
+  timezone: Australia/Adelaide   # dates in the daily reports
   telegram: true             # needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env
   console: true
