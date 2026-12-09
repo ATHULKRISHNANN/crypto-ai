@@ -185,18 +185,23 @@ class Scanner:
         u = cfg["universe"]
         focus = {x.upper() for x in u.get("futures_focus", [])}
         for pos, c in enumerate(uni, 1):
-            c["quote"] = self.md.spot_quote if c["spot"] else self.md.fut_quote
+            c["src"] = c["spot_src"] if c["spot"] else "futures"
+            c["quote"] = self.md.quote(c["src"])
             c["focus"] = c["symbol"] in focus
             in_top = pos <= u.get("futures_top_n", 30)
             if u.get("futures_focus_only"):
                 in_top = c["focus"]
             c["futures_ok"] = bool(c["futures"]) and in_top
-        print(f"[scan] {len(uni)} coins · spot={self.md.spot_id} futures={self.md.fut_id}")
+        by_src = {}
+        for c in uni:
+            by_src[self.md.ex_id(c["src"])] = by_src.get(self.md.ex_id(c["src"]), 0) + 1
+        src_text = ", ".join(f"{k} {v}" for k, v in sorted(by_src.items(), key=lambda kv: -kv[1]))
+        print(f"[scan] {len(uni)} coins · price data from: {src_text} · futures={self.md.fut_id}")
 
-        sources = f"{self.md.spot_id}/{self.md.fut_id}"
+        sources = "/".join(self.md.ex_id(k) for k in self.md.spot_sources()) + f"/{self.md.fut_id}"
         if first_run or st.kv_get("sources") != sources:
             self.alert.send(f"✅ crypto-ai scanner {'online' if first_run else 'switched data source'}\n"
-                            f"Spot data: {self.md.spot_id or 'none'} · Futures data: {self.md.fut_id or 'none'}\n"
+                            f"Price data: {src_text} coins · Futures data: {self.md.fut_id or 'none'}\n"
                             f"Swing / long-term: {len(uni)} of the top {u['top_n']} coins\n"
                             f"Futures: {sum(c['futures_ok'] for c in uni)} coins "
                             f"({'focus only: ' if u.get('futures_focus_only') else 'top ' + str(u.get('futures_top_n', 30)) + ', preferred: '}"
@@ -231,9 +236,9 @@ class Scanner:
             if time.time() - t0 > budget:
                 print(f"[scan] time budget reached after {scanned} coins")
                 break
-            src = "spot" if coin["spot"] else "futures"
+            src = coin["src"]
             dsym = coin["spot"] or coin["futures"]
-            ex_id = self.md.spot_id if src == "spot" else self.md.fut_id
+            ex_id = self.md.ex_id(src)
             coin_tfs = [t for t in tfs if t in cfg["timeframes"]["swing"]
                         or (coin["futures_ok"] and t in cfg["timeframes"]["futures"])]
             for tf in coin_tfs:
@@ -326,7 +331,7 @@ class Scanner:
                        "sent_to_telegram": int(bool(to_tg))})
         if not to_tg:
             return 0, int(pos is not None)
-        mult = coin.get("fut_mult", 1) if (mode == "futures" and src == "spot") else 1
+        mult = coin.get("fut_mult", 1) if (mode == "futures" and src != "futures") else 1
         eq = self.paper.book["accounts"][account]["equity"]
         plan = trade_plan(s, mode, cfg, mult, eq)
         paper_line = (f"📝 Paper trade #{pos['id']} opened in the '{account}' account (fills at the next candle open)."

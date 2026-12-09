@@ -37,14 +37,19 @@ def fetch_top(cfg):
 
 
 def map_markets(coins, md):
-    spot_mk, fut_mk = md.markets("spot"), md.markets("futures")
-    sq, fq = md.spot_quote, md.fut_quote
+    """Each coin gets the first spot source that lists it (primary exchange first, then backups),
+    plus a perpetual contract on the futures exchange if one exists."""
+    fut_mk, fq = md.markets("futures"), md.fut_quote
+    srcs = [(k, md.markets(k), md.quote(k)) for k in md.spot_sources()]
     out = []
     for c in coins:
         s = c["symbol"]
-        spot = None
-        if sq and f"{s}/{sq}" in spot_mk and spot_mk[f"{s}/{sq}"].get("active", True) is not False:
-            spot = f"{s}/{sq}"
+        spot, spot_src = None, None
+        for key, mk, q in srcs:
+            sym = f"{s}/{q}"
+            if sym in mk and mk[sym].get("active", True) is not False:
+                spot, spot_src = sym, key
+                break
         fut, mult = None, 1
         if fq:
             for pre, m in (("", 1), ("1000", 1000), ("1000000", 1000000)):
@@ -53,7 +58,7 @@ def map_markets(coins, md):
                     fut, mult = k, m
                     break
         if spot or fut:
-            out.append({**c, "spot": spot, "futures": fut, "fut_mult": mult})
+            out.append({**c, "spot": spot, "spot_src": spot_src, "futures": fut, "fut_mult": mult})
     return out
 
 

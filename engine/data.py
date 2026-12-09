@@ -35,17 +35,39 @@ class MarketData:
         self.history = cfg["history_bars"]
         self._markets = {}
         self.notes = []
-        self.spot, self.spot_quote, self.spot_id = self._pick(cfg["exchanges"]["spot"], "spot")
+        self.ex = {}       # source key -> (exchange, quote, id); keys: spot, spot2, spot3..., futures
+        chain = cfg["exchanges"]["spot"]
+        self.spot, self.spot_quote, self.spot_id = self._pick(chain, "spot")
+        if self.spot:
+            self.ex["spot"] = (self.spot, self.spot_quote, self.spot_id)
+            # backup spot sources for coins the primary exchange does not list
+            rest = chain[[e["id"] for e in chain].index(self.spot_id) + 1:]
+            for k, entry in enumerate(rest[: cfg["exchanges"].get("max_backup_spot", 2)], 2):
+                ex, q, ex_id = self._pick([entry], f"spot{k}")
+                if ex:
+                    self.ex[f"spot{k}"] = (ex, q, ex_id)
         self.fut, self.fut_quote, self.fut_id = self._pick(cfg["exchanges"].get("futures") or [], "futures")
-        if self.spot is None and self.fut is None:
+        if self.fut:
+            self.ex["futures"] = (self.fut, self.fut_quote, self.fut_id)
+        if not self.ex:
             raise RuntimeError("No exchange reachable. Tried: " + "; ".join(self.notes))
+
+    def spot_sources(self):
+        """Spot source keys in priority order: primary first, then backups."""
+        return sorted((k for k in self.ex if k.startswith("spot")), key=lambda k: (len(k), k))
+
+    def ex_id(self, src):
+        return self.ex[src][2] if src in self.ex else None
+
+    def quote(self, src):
+        return self.ex[src][1] if src in self.ex else None
 
     def _pick(self, chain, role):
         for entry in chain:
             q = entry["quote"]
-            test = f"BTC/{q}" if role == "spot" else f"BTC/{q}:{q}"
+            test = f"BTC/{q}" if role.startswith("spot") else f"BTC/{q}:{q}"
             try:
-                ex = _build(entry, role)
+                ex = _build(entry, "spot" if role.startswith("spot") else role)
                 mk = ex.load_markets()
                 if test not in mk:
                     self.notes.append(f"{entry['id']}: no {test} market")
@@ -74,10 +96,9 @@ class MarketData:
         return CACHE_DIR / f"{ex_id}_{safe}_{tf}.csv"
 
     def ohlcv(self, symbol, tf, which="spot") -> pd.DataFrame:
-        exch = self.spot if which == "spot" else self.fut
-        ex_id = self.spot_id if which == "spot" else self.fut_id
-        if exch is None:
+        if which not in self.ex:
             return pd.DataFrame()
+        exch, _, ex_id = self.ex[which]
         tf_ms = exch.parse_timeframe(tf) * 1000
         now = exch.milliseconds()
         path = self._path(ex_id, symbol, tf)

@@ -29,8 +29,9 @@ def _md(cfg):
 
 def _load(md, sym):
     def get(tf):
-        if md.spot and f"{sym}/{md.spot_quote}" in md.markets("spot"):
-            return md.ohlcv(f"{sym}/{md.spot_quote}", tf, "spot")
+        for key in md.spot_sources():
+            if f"{sym}/{md.quote(key)}" in md.markets(key):
+                return md.ohlcv(f"{sym}/{md.quote(key)}", tf, key)
         return md.ohlcv(f"{sym}/{md.fut_quote}:{md.fut_quote}", tf, "futures")
     return get
 

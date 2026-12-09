@@ -69,10 +69,21 @@ class FakeMD:
     def markets(self, which):
         if which == "spot":
             return {"BTC/USDT": {"quote": "USDT", "spot": True}, "SOL/USDT": {"quote": "USDT", "spot": True}}
+        if which == "spot2":                    # backup exchange lists a coin the primary does not
+            return {"HYPE/USDT": {"quote": "USDT", "spot": True}}
         return {"SOL/USDT:USDT": {"quote": "USDT", "swap": True}}
 
     def ohlcv(self, sym, tf, which="spot"):
         return self.data(sym, tf)
+
+    def spot_sources(self):
+        return ["spot", "spot2"]
+
+    def ex_id(self, src):
+        return {"spot": "fake", "spot2": "fake2", "futures": "fakefut"}[src]
+
+    def quote(self, src):
+        return "USDT"
 
     def funding_rate(self, sym):
         return 0.0001
@@ -125,3 +136,13 @@ def test_paper_trading_end_to_end(cfg, monkeypatch):
     from engine.report import build_report
     text, _ = build_report(sc2.store, sc2.paper.book, cfg)
     assert "DAILY PAPER-TRADING REPORT" in text
+
+
+def test_backup_spot_mapping():
+    from engine.universe import map_markets
+    md = FakeMD(lambda *a: None)
+    coins = [{"symbol": "BTC"}, {"symbol": "HYPE"}, {"symbol": "NOPE"}]
+    out = {c["symbol"]: c for c in map_markets(coins, md)}
+    assert out["BTC"]["spot_src"] == "spot"
+    assert out["HYPE"]["spot_src"] == "spot2"
+    assert "NOPE" not in out
