@@ -23,6 +23,11 @@ class Alerter:
         self._last = 0.0
         if cfg["alerts"].get("telegram", True) and not self.tg:
             print("[alerts] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set - console only")
+        elif self.tg:
+            from .config import token_check
+            chat_ok = self.chat.lstrip("-").isdigit()
+            print(f"[alerts] Telegram token: {token_check(self.token)} · chat id: {'format OK' if chat_ok else 'format looks wrong'}")
+            self._checked = False
 
     def _post(self, method, data, files=None):
         url = f"https://api.telegram.org/bot{self.token}/{method}"
@@ -46,7 +51,11 @@ class Alerter:
                         data[k] = strip_html(data[k])
                 continue
             if not r.ok:
-                print(f"[alerts] Telegram {method} failed: {r.status_code} {r.text[:200]}")
+                hint = {404: "Telegram does not recognise the bot token - re-copy it from @BotFather into the TELEGRAM_BOT_TOKEN secret",
+                        401: "bot token rejected - revoked? get a fresh one from @BotFather",
+                        403: "the bot is blocked or you never pressed Start in the bot's chat",
+                        400: "check TELEGRAM_CHAT_ID (your numeric id) and that you pressed Start in the bot's chat"}.get(r.status_code, "")
+                print(f"[alerts] Telegram {method} failed: {r.status_code} {r.text[:160]}" + (f" -> {hint}" if hint else ""))
             return r
         return None
 
