@@ -83,6 +83,10 @@ def load_universe(cfg, md, store):
             coins = cached or []
     coins = coins[:cfg["universe"]["top_n"]]         # a cached list may be longer than the current setting
     uni = map_markets(coins, md)
+    mapped = {c["symbol"] for c in uni}
+    missing = [c["symbol"] for c in coins if c["symbol"] not in mapped]
+    if missing:
+        print(f"[universe] not listed on any reachable exchange ({len(missing)}): {', '.join(missing)}")
     new_syms = {c["symbol"] for c in new}
     return uni, [c for c in uni if c["symbol"] in new_syms]
 

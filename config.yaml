@@ -24,8 +24,11 @@ exchanges:
     - {id: binance, quote: USDT, data_api: true}   # Binance market-data-only host
     - {id: okx, quote: USDT}
     - {id: kucoin, quote: USDT}
+    - {id: gate, quote: USDT}
+    - {id: bitget, quote: USDT}
+    - {id: mexc, quote: USDT}
     - {id: kraken, quote: USD}                     # works from the US; only ~720 candles of history
-  max_backup_spot: 2         # after the primary, also use the next 2 working spot exchanges for coins it doesn't list
+  max_backup_spot: 5         # after the primary, also use the next 5 working spot exchanges for coins it doesn't list
   futures:
     - {id: binanceusdm, quote: USDT}
     - {id: bybit, quote: USDT}
