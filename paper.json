@@ -138,7 +138,7 @@
    "id": 16,
    "account": "futures",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-10 15:00:00",
    "detected_utc": "2026-12-10 16:58:48",
@@ -233,8 +233,8 @@
   {
    "id": 21,
    "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
+   "status": "open",
+   "tp1_notified": true,
    "risk_usd": 51.88,
    "signal_bar": "2026-12-10 20:00:00",
    "detected_utc": "2026-12-10 21:58:43",
@@ -250,7 +250,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612102000"
+   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612102000",
+   "entry": 0.04763,
+   "entry_time": "2026-12-10 22:00:00"
   }
  ],
  "next_id": 22
