@@ -22,7 +22,7 @@
    "equity": 10000.0,
    "start": 10000.0,
    "peak": 10000.0,
-   "day": "",
+   "day": "2026-12-10",
    "day_start": 10000.0,
    "consec_losses": 0,
    "paused_until": 0
@@ -109,7 +109,29 @@
    "signal_id": "LTC-1h-futures-resistance_reject-short-202612092200",
    "entry": 35.91,
    "entry_time": "2026-12-10 00:00:00"
+  },
+  {
+   "id": 9,
+   "account": "swing_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-10 00:00:00",
+   "detected_utc": "2026-12-10 04:59:08",
+   "setup": "breakout",
+   "direction": "long",
+   "price": 1.0006,
+   "stop": 1.000066596633677,
+   "tp1": 1.0011334033663228,
+   "tp2": 1.0015,
+   "score": 55,
+   "symbol": "U",
+   "data_symbol": "U/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "U-4h-swing-breakout-long-202612100000"
   }
  ],
- "next_id": 9
+ "next_id": 10
 }
