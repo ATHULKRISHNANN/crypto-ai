@@ -114,7 +114,7 @@
    "id": 12,
    "account": "futures_research",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 51.87,
    "signal_bar": "2026-12-10 13:00:00",
    "detected_utc": "2026-12-10 14:59:01",
@@ -161,7 +161,7 @@
   {
    "id": 16,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-10 15:00:00",
@@ -178,12 +178,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "DOGE-1h-futures-breakdown-short-202612101500"
+   "signal_id": "DOGE-1h-futures-breakdown-short-202612101500",
+   "entry": 0.04802,
+   "entry_time": "2026-12-10 17:00:00"
   },
   {
    "id": 17,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-10 12:00:00",
@@ -200,7 +202,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612101200"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612101200",
+   "entry": 0.1193,
+   "entry_time": "2026-12-10 17:00:00"
   }
  ],
  "next_id": 18
