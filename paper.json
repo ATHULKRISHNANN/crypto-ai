@@ -205,7 +205,51 @@
    "signal_id": "XLM-4h-futures-breakdown-short-202612101200",
    "entry": 0.1193,
    "entry_time": "2026-12-10 17:00:00"
+  },
+  {
+   "id": 18,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-10 17:00:00",
+   "detected_utc": "2026-12-10 18:58:40",
+   "setup": "breakdown",
+   "direction": "short",
+   "price": 61.5,
+   "stop": 63.37856756241745,
+   "tp1": 59.62143243758255,
+   "tp2": 57.21,
+   "score": 80,
+   "symbol": "HYPE",
+   "data_symbol": "HYPE/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "HYPE-1h-futures-breakdown-short-202612101700"
+  },
+  {
+   "id": 19,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.87,
+   "signal_bar": "2026-12-10 17:00:00",
+   "detected_utc": "2026-12-10 18:58:45",
+   "setup": "breakdown_retest",
+   "direction": "short",
+   "price": 754.54,
+   "stop": 771.3138451511846,
+   "tp1": 737.7661548488153,
+   "tp2": 728.25,
+   "score": 95,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "ZEC-1h-futures-breakdown_retest-short-202612101700"
   }
  ],
- "next_id": 18
+ "next_id": 20
 }
