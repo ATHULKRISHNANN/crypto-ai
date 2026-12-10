@@ -90,7 +90,7 @@
    "id": 8,
    "account": "futures_research",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 49.5,
    "signal_bar": "2026-12-09 22:00:00",
    "detected_utc": "2026-12-09 23:58:48",
