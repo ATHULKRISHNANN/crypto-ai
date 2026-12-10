@@ -28,9 +28,9 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10374.82,
+   "equity": 10431.77,
    "start": 10000.0,
-   "peak": 10374.82,
+   "peak": 10431.77,
    "day": "2026-12-10",
    "day_start": 9900.09,
    "consec_losses": 0,
@@ -111,30 +111,6 @@
    "entry_time": "2026-12-10 15:00:00"
   },
   {
-   "id": 12,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 51.87,
-   "signal_bar": "2026-12-10 13:00:00",
-   "detected_utc": "2026-12-10 14:59:01",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 63.58,
-   "stop": 65.22661510373686,
-   "tp1": 61.933384896263135,
-   "tp2": 60.93,
-   "score": 60,
-   "symbol": "HYPE",
-   "data_symbol": "HYPE/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "HYPE-1h-futures-resistance_reject-short-202612101300",
-   "entry": 63.48,
-   "entry_time": "2026-12-10 15:00:00"
-  },
-  {
    "id": 14,
    "account": "futures",
    "status": "open",
@@ -209,7 +185,7 @@
   {
    "id": 18,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-10 17:00:00",
@@ -226,12 +202,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "HYPE-1h-futures-breakdown-short-202612101700"
+   "signal_id": "HYPE-1h-futures-breakdown-short-202612101700",
+   "entry": 61.33,
+   "entry_time": "2026-12-10 19:00:00"
   },
   {
    "id": 19,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.87,
    "signal_bar": "2026-12-10 17:00:00",
@@ -248,7 +226,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ZEC-1h-futures-breakdown_retest-short-202612101700"
+   "signal_id": "ZEC-1h-futures-breakdown_retest-short-202612101700",
+   "entry": 755.01,
+   "entry_time": "2026-12-10 19:00:00"
   }
  ],
  "next_id": 20
