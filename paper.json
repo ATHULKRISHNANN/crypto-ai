@@ -209,8 +209,8 @@
   {
    "id": 20,
    "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
+   "status": "open",
+   "tp1_notified": true,
    "risk_usd": 52.16,
    "signal_bar": "2026-12-10 19:00:00",
    "detected_utc": "2026-12-10 20:59:01",
@@ -226,8 +226,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "NEAR-1h-futures-resistance_reject-short-202612101900"
+   "signal_id": "NEAR-1h-futures-resistance_reject-short-202612101900",
+   "entry": 2.661,
+   "entry_time": "2026-12-10 21:00:00"
+  },
+  {
+   "id": 21,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.88,
+   "signal_bar": "2026-12-10 20:00:00",
+   "detected_utc": "2026-12-10 21:58:43",
+   "setup": "breakdown_retest",
+   "direction": "short",
+   "price": 0.04753,
+   "stop": 0.04820262340363343,
+   "tp1": 0.04685737659636657,
+   "tp2": 0.044166882981832856,
+   "score": 70,
+   "symbol": "DOGE",
+   "data_symbol": "DOGE/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612102000"
   }
  ],
- "next_id": 21
+ "next_id": 22
 }
