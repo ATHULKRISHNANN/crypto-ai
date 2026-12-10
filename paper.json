@@ -109,7 +109,29 @@
    "signal_id": "U-4h-swing-breakout-long-202612100000",
    "entry": 1.0005,
    "entry_time": "2026-12-10 05:00:00"
+  },
+  {
+   "id": 10,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 49.67,
+   "signal_bar": "2026-12-10 05:00:00",
+   "detected_utc": "2026-12-10 06:59:00",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 0.598,
+   "stop": 0.605635119984715,
+   "tp1": 0.590364880015285,
+   "tp2": 0.5823,
+   "score": 60,
+   "symbol": "SUI",
+   "data_symbol": "SUI/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "SUI-1h-futures-resistance_reject-short-202612100500"
   }
  ],
- "next_id": 10
+ "next_id": 11
 }
