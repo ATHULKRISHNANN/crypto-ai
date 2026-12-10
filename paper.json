@@ -89,7 +89,7 @@
   {
    "id": 11,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.87,
    "signal_bar": "2026-12-10 13:00:00",
@@ -106,12 +106,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-bear_sweep-short-202612101300"
+   "signal_id": "ETH-1h-futures-bear_sweep-short-202612101300",
+   "entry": 1463.42,
+   "entry_time": "2026-12-10 15:00:00"
   },
   {
    "id": 12,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.87,
    "signal_bar": "2026-12-10 13:00:00",
@@ -128,13 +130,15 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "HYPE-1h-futures-resistance_reject-short-202612101300"
+   "signal_id": "HYPE-1h-futures-resistance_reject-short-202612101300",
+   "entry": 63.48,
+   "entry_time": "2026-12-10 15:00:00"
   },
   {
    "id": 13,
    "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
+   "status": "open",
+   "tp1_notified": true,
    "risk_usd": 51.87,
    "signal_bar": "2026-12-10 13:00:00",
    "detected_utc": "2026-12-10 14:59:05",
@@ -150,12 +154,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-bear_sweep-short-202612101300"
+   "signal_id": "LINK-1h-futures-bear_sweep-short-202612101300",
+   "entry": 7.33,
+   "entry_time": "2026-12-10 15:00:00"
   },
   {
    "id": 14,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-10 13:00:00",
@@ -172,8 +178,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-resistance_reject-short-202612101300"
+   "signal_id": "UNI-1h-futures-resistance_reject-short-202612101300",
+   "entry": 3.887,
+   "entry_time": "2026-12-10 15:00:00"
+  },
+  {
+   "id": 15,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-10 14:00:00",
+   "detected_utc": "2026-12-10 15:58:37",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 785.43,
+   "stop": 803.3997947095856,
+   "tp1": 767.4602052904143,
+   "tp2": 746.3012671712431,
+   "score": 80,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "ZEC-1h-futures-resistance_reject-short-202612101400"
   }
  ],
- "next_id": 15
+ "next_id": 16
 }
