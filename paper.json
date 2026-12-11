@@ -31,8 +31,8 @@
    "equity": 10382.42,
    "start": 10000.0,
    "peak": 10431.77,
-   "day": "2026-12-10",
-   "day_start": 9900.09,
+   "day": "2026-12-11",
+   "day_start": 10382.42,
    "consec_losses": 1,
    "paused_until": 0
   }
@@ -205,7 +205,29 @@
    "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612102000",
    "entry": 0.04763,
    "entry_time": "2026-12-10 22:00:00"
+  },
+  {
+   "id": 22,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.91,
+   "signal_bar": "2026-12-11 00:00:00",
+   "detected_utc": "2026-12-11 03:59:45",
+   "setup": "breakout",
+   "direction": "long",
+   "price": 3.72e-06,
+   "stop": 3.625480896877111e-06,
+   "tp1": 3.814519103122889e-06,
+   "tp2": 3.956297757807222e-06,
+   "score": 70,
+   "symbol": "PEPE",
+   "data_symbol": "PEPE/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "PEPE-1h-futures-breakout-long-202612110000"
   }
  ],
- "next_id": 22
+ "next_id": 23
 }
