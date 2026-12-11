@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10349.75,
+   "equity": 10264.36,
    "start": 10000.0,
    "peak": 10431.77,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 0
   }
  },
@@ -205,28 +205,6 @@
    "signal_id": "XRP-1h-futures-breakdown-short-202612110700",
    "entry": 0.7771,
    "entry_time": "2026-12-11 09:00:00"
-  },
-  {
-   "id": 26,
-   "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 51.75,
-   "signal_bar": "2026-12-11 08:00:00",
-   "detected_utc": "2026-12-11 09:53:47",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 46515.2,
-   "stop": 47009.39560645045,
-   "tp1": 46021.00439354954,
-   "tp2": 45568.56200724491,
-   "score": 60,
-   "symbol": "BTC",
-   "data_symbol": "BTC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BTC-1h-futures-resistance_reject-short-202612110800"
   }
  ],
  "next_id": 27
