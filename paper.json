@@ -186,7 +186,7 @@
    "id": 33,
    "account": "futures_research",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 51.81,
    "signal_bar": "2026-12-11 17:00:00",
    "detected_utc": "2026-12-11 18:59:08",
