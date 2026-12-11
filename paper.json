@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10264.36,
+   "equity": 10208.68,
    "start": 10000.0,
    "peak": 10431.77,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 1,
+   "consec_losses": 2,
    "paused_until": 0
   }
  },
@@ -157,30 +157,6 @@
    "signal_id": "HYPE-1h-futures-breakdown-short-202612101700",
    "entry": 61.33,
    "entry_time": "2026-12-10 19:00:00"
-  },
-  {
-   "id": 23,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 51.91,
-   "signal_bar": "2026-12-11 00:00:00",
-   "detected_utc": "2026-12-11 04:59:59",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 113.91,
-   "stop": 117.1869564015544,
-   "tp1": 110.6330435984456,
-   "tp2": 107.54257735398105,
-   "score": 65,
-   "symbol": "QNT",
-   "data_symbol": "QNT/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "QNT-4h-futures-resistance_reject-short-202612110000",
-   "entry": 113.93,
-   "entry_time": "2026-12-11 05:00:00"
   },
   {
    "id": 25,
