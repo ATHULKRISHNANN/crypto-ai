@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10361.31,
+   "equity": 10301.92,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 2,
+   "consec_losses": 3,
    "paused_until": 0
   }
  },
@@ -157,30 +157,6 @@
    "signal_id": "XRP-1h-futures-breakdown-short-202612110700",
    "entry": 0.7771,
    "entry_time": "2026-12-11 09:00:00"
-  },
-  {
-   "id": 32,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 52.13,
-   "signal_bar": "2026-12-11 16:00:00",
-   "detected_utc": "2026-12-11 17:58:46",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 83.38,
-   "stop": 84.5937085379553,
-   "tp1": 82.1662914620447,
-   "tp2": 79.97,
-   "score": 75,
-   "symbol": "OKB",
-   "data_symbol": "OKB/USDT",
-   "source": "spot2",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "OKB-1h-futures-resistance_reject-short-202612111600",
-   "entry": 83.37,
-   "entry_time": "2026-12-11 18:00:00"
   },
   {
    "id": 33,
