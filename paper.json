@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10426.74,
+   "equity": 10361.31,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 1,
+   "consec_losses": 2,
    "paused_until": 0
   }
  },
@@ -159,29 +159,27 @@
    "entry_time": "2026-12-11 09:00:00"
   },
   {
-   "id": 31,
+   "id": 32,
    "account": "futures_research",
-   "status": "open",
+   "status": "pending",
    "tp1_notified": false,
-   "risk_usd": 52.59,
-   "signal_bar": "2026-12-11 14:00:00",
-   "detected_utc": "2026-12-11 15:58:33",
-   "setup": "breakdown",
+   "risk_usd": 52.13,
+   "signal_bar": "2026-12-11 16:00:00",
+   "detected_utc": "2026-12-11 17:58:46",
+   "setup": "resistance_reject",
    "direction": "short",
-   "price": 1414.84,
-   "stop": 1451.581687536228,
-   "tp1": 1378.098312463772,
-   "tp2": 1245.6020618595292,
-   "score": 100,
-   "symbol": "ETH",
-   "data_symbol": "ETH/USDT",
-   "source": "spot",
+   "price": 83.38,
+   "stop": 84.5937085379553,
+   "tp1": 82.1662914620447,
+   "tp2": 79.97,
+   "score": 75,
+   "symbol": "OKB",
+   "data_symbol": "OKB/USDT",
+   "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-breakdown-short-202612111400",
-   "entry": 1439.7,
-   "entry_time": "2026-12-11 16:00:00"
+   "signal_id": "OKB-1h-futures-resistance_reject-short-202612111600"
   }
  ],
- "next_id": 32
+ "next_id": 33
 }
