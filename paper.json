@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10517.81,
+   "equity": 10426.74,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 0
   }
  },
@@ -159,31 +159,9 @@
    "entry_time": "2026-12-11 09:00:00"
   },
   {
-   "id": 30,
-   "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 52.59,
-   "signal_bar": "2026-12-11 14:00:00",
-   "detected_utc": "2026-12-11 15:58:32",
-   "setup": "breakdown",
-   "direction": "short",
-   "price": 45721.52,
-   "stop": 46835.99226843832,
-   "tp1": 44607.04773156167,
-   "tp2": 40906.87950158786,
-   "score": 100,
-   "symbol": "BTC",
-   "data_symbol": "BTC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BTC-1h-futures-breakdown-short-202612111400"
-  },
-  {
    "id": 31,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 52.59,
    "signal_bar": "2026-12-11 14:00:00",
@@ -200,7 +178,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-breakdown-short-202612111400"
+   "signal_id": "ETH-1h-futures-breakdown-short-202612111400",
+   "entry": 1439.7,
+   "entry_time": "2026-12-11 16:00:00"
   }
  ],
  "next_id": 32
