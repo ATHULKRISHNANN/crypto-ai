@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10301.92,
+   "equity": 10339.76,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 3,
+   "consec_losses": 0,
    "paused_until": 0
   }
  },
@@ -159,29 +159,27 @@
    "entry_time": "2026-12-11 09:00:00"
   },
   {
-   "id": 33,
+   "id": 34,
    "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 51.81,
-   "signal_bar": "2026-12-11 17:00:00",
-   "detected_utc": "2026-12-11 18:59:08",
-   "setup": "bear_sweep",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.51,
+   "signal_bar": "2026-12-11 21:00:00",
+   "detected_utc": "2026-12-11 22:58:42",
+   "setup": "resistance_reject",
    "direction": "short",
-   "price": 3.24e-06,
-   "stop": 3.2645293450522813e-06,
-   "tp1": 3.2154706549477185e-06,
-   "tp2": 3.2002763843752555e-06,
-   "score": 95,
-   "symbol": "SHIB",
-   "data_symbol": "SHIB/USDT",
+   "price": 0.1253,
+   "stop": 0.12694093272597515,
+   "tp1": 0.12365906727402484,
+   "tp2": 0.11709533637012423,
+   "score": 70,
+   "symbol": "ADA",
+   "data_symbol": "ADA/USDT",
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-bear_sweep-short-202612111700",
-   "entry": 3.25e-06,
-   "entry_time": "2026-12-11 19:00:00"
+   "signal_id": "ADA-1h-futures-resistance_reject-short-202612112100"
   }
  ],
- "next_id": 34
+ "next_id": 35
 }
