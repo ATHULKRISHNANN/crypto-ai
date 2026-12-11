@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10408.45,
+   "equity": 10349.43,
    "start": 10000.0,
    "peak": 10431.77,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 0
   }
  },
@@ -159,30 +159,6 @@
    "entry_time": "2026-12-10 19:00:00"
   },
   {
-   "id": 22,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 51.91,
-   "signal_bar": "2026-12-11 00:00:00",
-   "detected_utc": "2026-12-11 03:59:45",
-   "setup": "breakout",
-   "direction": "long",
-   "price": 3.72e-06,
-   "stop": 3.625480896877111e-06,
-   "tp1": 3.814519103122889e-06,
-   "tp2": 3.956297757807222e-06,
-   "score": 70,
-   "symbol": "PEPE",
-   "data_symbol": "PEPE/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "PEPE-1h-futures-breakout-long-202612110000",
-   "entry": 3.68e-06,
-   "entry_time": "2026-12-11 04:00:00"
-  },
-  {
    "id": 23,
    "account": "futures_research",
    "status": "open",
@@ -209,7 +185,7 @@
   {
    "id": 24,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 52.04,
    "signal_bar": "2026-12-11 04:00:00",
@@ -226,7 +202,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-resistance_reject-short-202612110400"
+   "signal_id": "BNB-1h-futures-resistance_reject-short-202612110400",
+   "entry": 439.43,
+   "entry_time": "2026-12-11 06:15:00"
   }
  ],
  "next_id": 25
