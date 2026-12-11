@@ -28,40 +28,16 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10206.45,
+   "equity": 10517.81,
    "start": 10000.0,
-   "peak": 10431.77,
+   "peak": 10517.81,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 3,
+   "consec_losses": 0,
    "paused_until": 0
   }
  },
  "positions": [
-  {
-   "id": 4,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 50.0,
-   "signal_bar": "2026-12-09 13:00:00",
-   "detected_utc": "2026-12-09 14:58:46",
-   "setup": "breakdown",
-   "direction": "short",
-   "price": 189.4,
-   "stop": 194.12931762507645,
-   "tp1": 184.67068237492356,
-   "tp2": 165.75341187461777,
-   "score": 65,
-   "symbol": "BCH",
-   "data_symbol": "BCH/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202612091300",
-   "entry": 192.4,
-   "entry_time": "2026-12-09 15:00:00"
-  },
   {
    "id": 9,
    "account": "swing_research",
@@ -162,7 +138,7 @@
    "id": 25,
    "account": "futures_research",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 51.75,
    "signal_bar": "2026-12-11 07:00:00",
    "detected_utc": "2026-12-11 08:58:46",
@@ -183,29 +159,27 @@
    "entry_time": "2026-12-11 09:00:00"
   },
   {
-   "id": 27,
+   "id": 29,
    "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 51.04,
-   "signal_bar": "2026-12-11 11:00:00",
-   "detected_utc": "2026-12-11 12:58:24",
-   "setup": "resistance_reject",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.03,
+   "signal_bar": "2026-12-11 13:00:00",
+   "detected_utc": "2026-12-11 14:59:16",
+   "setup": "breakdown_retest",
    "direction": "short",
-   "price": 1459.47,
-   "stop": 1472.264746172944,
-   "tp1": 1446.6752538270562,
-   "tp2": 1424.1,
-   "score": 85,
-   "symbol": "ETH",
-   "data_symbol": "ETH/USDT",
+   "price": 713.32,
+   "stop": 731.7567051109158,
+   "tp1": 694.8832948890843,
+   "tp2": 677.8802556101303,
+   "score": 100,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-resistance_reject-short-202612111100",
-   "entry": 1453.06,
-   "entry_time": "2026-12-11 13:00:00"
+   "signal_id": "ZEC-1h-futures-breakdown_retest-short-202612111300"
   }
  ],
- "next_id": 29
+ "next_id": 30
 }
