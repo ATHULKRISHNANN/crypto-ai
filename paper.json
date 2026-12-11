@@ -161,7 +161,7 @@
   {
    "id": 34,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.51,
    "signal_bar": "2026-12-11 21:00:00",
@@ -178,7 +178,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ADA-1h-futures-resistance_reject-short-202612112100"
+   "signal_id": "ADA-1h-futures-resistance_reject-short-202612112100",
+   "entry": 0.1248,
+   "entry_time": "2026-12-11 23:00:00"
   }
  ],
  "next_id": 35
