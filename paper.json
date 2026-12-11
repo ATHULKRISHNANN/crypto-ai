@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10208.68,
+   "equity": 10206.45,
    "start": 10000.0,
    "peak": 10431.77,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 2,
+   "consec_losses": 3,
    "paused_until": 0
   }
  },
@@ -185,8 +185,8 @@
   {
    "id": 27,
    "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
+   "status": "open",
+   "tp1_notified": true,
    "risk_usd": 51.04,
    "signal_bar": "2026-12-11 11:00:00",
    "detected_utc": "2026-12-11 12:58:24",
@@ -202,29 +202,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-resistance_reject-short-202612111100"
-  },
-  {
-   "id": 28,
-   "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 51.04,
-   "signal_bar": "2026-12-11 11:00:00",
-   "detected_utc": "2026-12-11 12:58:25",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 443.22,
-   "stop": 446.7599873851272,
-   "tp1": 439.68001261487285,
-   "tp2": 437.41,
-   "score": 100,
-   "symbol": "BNB",
-   "data_symbol": "BNB/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BNB-1h-futures-resistance_reject-short-202612111100"
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612111100",
+   "entry": 1453.06,
+   "entry_time": "2026-12-11 13:00:00"
   }
  ],
  "next_id": 29
