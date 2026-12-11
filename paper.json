@@ -10,12 +10,12 @@
    "paused_until": 0
   },
   "futures": {
-   "equity": 10000.0,
+   "equity": 9943.97,
    "start": 10000.0,
    "peak": 10000.0,
    "day": "2026-12-11",
    "day_start": 10000.0,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 0
   },
   "swing_research": {
@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10382.42,
+   "equity": 10408.45,
    "start": 10000.0,
    "peak": 10431.77,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 1,
+   "consec_losses": 0,
    "paused_until": 0
   }
  },
@@ -135,30 +135,6 @@
    "entry_time": "2026-12-10 17:00:00"
   },
   {
-   "id": 17,
-   "account": "futures",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 50.0,
-   "signal_bar": "2026-12-10 12:00:00",
-   "detected_utc": "2026-12-10 16:58:56",
-   "setup": "breakdown",
-   "direction": "short",
-   "price": 0.1181,
-   "stop": 0.12141829887127362,
-   "tp1": 0.11478170112872638,
-   "tp2": 0.1015085056436319,
-   "score": 100,
-   "symbol": "XLM",
-   "data_symbol": "XLM/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612101200",
-   "entry": 0.1193,
-   "entry_time": "2026-12-10 17:00:00"
-  },
-  {
    "id": 18,
    "account": "futures",
    "status": "open",
@@ -183,33 +159,9 @@
    "entry_time": "2026-12-10 19:00:00"
   },
   {
-   "id": 21,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 51.88,
-   "signal_bar": "2026-12-10 20:00:00",
-   "detected_utc": "2026-12-10 21:58:43",
-   "setup": "breakdown_retest",
-   "direction": "short",
-   "price": 0.04753,
-   "stop": 0.04820262340363343,
-   "tp1": 0.04685737659636657,
-   "tp2": 0.044166882981832856,
-   "score": 70,
-   "symbol": "DOGE",
-   "data_symbol": "DOGE/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "DOGE-1h-futures-breakdown_retest-short-202612102000",
-   "entry": 0.04763,
-   "entry_time": "2026-12-10 22:00:00"
-  },
-  {
    "id": 22,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.91,
    "signal_bar": "2026-12-11 00:00:00",
@@ -226,8 +178,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "PEPE-1h-futures-breakout-long-202612110000"
+   "signal_id": "PEPE-1h-futures-breakout-long-202612110000",
+   "entry": 3.68e-06,
+   "entry_time": "2026-12-11 04:00:00"
+  },
+  {
+   "id": 23,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.91,
+   "signal_bar": "2026-12-11 00:00:00",
+   "detected_utc": "2026-12-11 04:59:59",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 113.91,
+   "stop": 117.1869564015544,
+   "tp1": 110.6330435984456,
+   "tp2": 107.54257735398105,
+   "score": 65,
+   "symbol": "QNT",
+   "data_symbol": "QNT/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "QNT-4h-futures-resistance_reject-short-202612110000"
   }
  ],
- "next_id": 23
+ "next_id": 24
 }
