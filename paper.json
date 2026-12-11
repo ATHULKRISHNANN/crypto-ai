@@ -185,7 +185,7 @@
   {
    "id": 33,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.81,
    "signal_bar": "2026-12-11 17:00:00",
@@ -202,7 +202,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-bear_sweep-short-202612111700"
+   "signal_id": "SHIB-1h-futures-bear_sweep-short-202612111700",
+   "entry": 3.25e-06,
+   "entry_time": "2026-12-11 19:00:00"
   }
  ],
  "next_id": 34
