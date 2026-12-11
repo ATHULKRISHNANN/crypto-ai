@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10349.43,
+   "equity": 10349.75,
    "start": 10000.0,
    "peak": 10431.77,
    "day": "2026-12-11",
    "day_start": 10382.42,
-   "consec_losses": 1,
+   "consec_losses": 0,
    "paused_until": 0
   }
  },
@@ -183,29 +183,27 @@
    "entry_time": "2026-12-11 05:00:00"
   },
   {
-   "id": 24,
+   "id": 25,
    "account": "futures_research",
-   "status": "open",
+   "status": "pending",
    "tp1_notified": false,
-   "risk_usd": 52.04,
-   "signal_bar": "2026-12-11 04:00:00",
-   "detected_utc": "2026-12-11 06:00:09",
-   "setup": "resistance_reject",
+   "risk_usd": 51.75,
+   "signal_bar": "2026-12-11 07:00:00",
+   "detected_utc": "2026-12-11 08:58:46",
+   "setup": "breakdown",
    "direction": "short",
-   "price": 442.18,
-   "stop": 446.8041529691778,
-   "tp1": 437.55584703082224,
-   "tp2": 419.05923515411115,
-   "score": 100,
-   "symbol": "BNB",
-   "data_symbol": "BNB/USDT",
+   "price": 0.7748,
+   "stop": 0.7855175147729837,
+   "tp1": 0.7640824852270164,
+   "tp2": 0.7212124261350817,
+   "score": 65,
+   "symbol": "XRP",
+   "data_symbol": "XRP/USDT",
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-resistance_reject-short-202612110400",
-   "entry": 439.43,
-   "entry_time": "2026-12-11 06:15:00"
+   "signal_id": "XRP-1h-futures-breakdown-short-202612110700"
   }
  ],
- "next_id": 25
+ "next_id": 26
 }
