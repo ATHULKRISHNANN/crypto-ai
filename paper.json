@@ -209,7 +209,7 @@
   {
    "id": 39,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.31,
    "signal_bar": "2026-12-12 05:00:00",
@@ -226,7 +226,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-resistance_reject-short-202612120500"
+   "signal_id": "BCH-1h-futures-resistance_reject-short-202612120500",
+   "entry": 187.3,
+   "entry_time": "2026-12-12 07:00:00"
   }
  ],
  "next_id": 40
