@@ -161,7 +161,7 @@
   {
    "id": 35,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.7,
    "signal_bar": "2026-12-11 23:00:00",
@@ -178,12 +178,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "HYPE-1h-futures-resistance_reject-short-202612112300"
+   "signal_id": "HYPE-1h-futures-resistance_reject-short-202612112300",
+   "entry": 59.78,
+   "entry_time": "2026-12-12 01:00:00"
   },
   {
    "id": 36,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.7,
    "signal_bar": "2026-12-11 23:00:00",
@@ -200,8 +202,32 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-resistance_reject-short-202612112300"
+   "signal_id": "OKB-1h-futures-resistance_reject-short-202612112300",
+   "entry": 83.61,
+   "entry_time": "2026-12-12 01:00:00"
+  },
+  {
+   "id": 37,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.85,
+   "signal_bar": "2026-12-12 00:00:00",
+   "detected_utc": "2026-12-12 01:58:57",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 7.208,
+   "stop": 7.2943875245896725,
+   "tp1": 7.121612475410328,
+   "tp2": 6.971,
+   "score": 85,
+   "symbol": "LINK",
+   "data_symbol": "LINK/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612120000"
   }
  ],
- "next_id": 37
+ "next_id": 38
 }
