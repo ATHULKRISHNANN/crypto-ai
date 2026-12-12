@@ -133,7 +133,29 @@
    "signal_id": "ZEC-1h-futures-resistance_reject-short-202612121900",
    "entry": 725.04,
    "entry_time": "2026-12-12 21:00:00"
+  },
+  {
+   "id": 43,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.32,
+   "signal_bar": "2026-12-12 21:00:00",
+   "detected_utc": "2026-12-12 22:58:55",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 3.823,
+   "stop": 3.859162479071288,
+   "tp1": 3.786837520928712,
+   "tp2": 3.64218760464356,
+   "score": 75,
+   "symbol": "UNI",
+   "data_symbol": "UNI/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "UNI-1h-futures-resistance_reject-short-202612122100"
   }
  ],
- "next_id": 43
+ "next_id": 44
 }
