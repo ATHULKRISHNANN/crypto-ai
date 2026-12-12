@@ -229,7 +229,29 @@
    "signal_id": "BCH-1h-futures-resistance_reject-short-202612120500",
    "entry": 187.3,
    "entry_time": "2026-12-12 07:00:00"
+  },
+  {
+   "id": 40,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 49.72,
+   "signal_bar": "2026-12-12 04:00:00",
+   "detected_utc": "2026-12-12 08:59:04",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 0.1237,
+   "stop": 0.12738816660164315,
+   "tp1": 0.12001183339835686,
+   "tp2": 0.10525916699178428,
+   "score": 80,
+   "symbol": "XLM",
+   "data_symbol": "XLM/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 1,
+   "signal_id": "XLM-4h-futures-resistance_reject-short-202612120400"
   }
  ],
- "next_id": 40
+ "next_id": 41
 }
