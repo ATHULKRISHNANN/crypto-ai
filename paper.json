@@ -185,7 +185,7 @@
   {
    "id": 38,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.56,
    "signal_bar": "2026-12-12 04:00:00",
@@ -202,8 +202,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-resistance_reject-short-202612120400"
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612120400",
+   "entry": 1458.69,
+   "entry_time": "2026-12-12 06:00:00"
+  },
+  {
+   "id": 39,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.31,
+   "signal_bar": "2026-12-12 05:00:00",
+   "detected_utc": "2026-12-12 06:59:07",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 186.2,
+   "stop": 188.15254576420597,
+   "tp1": 184.247454235794,
+   "tp2": 182.7008543305954,
+   "score": 70,
+   "symbol": "BCH",
+   "data_symbol": "BCH/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "BCH-1h-futures-resistance_reject-short-202612120500"
   }
  ],
- "next_id": 39
+ "next_id": 40
 }
