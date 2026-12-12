@@ -114,7 +114,7 @@
    "id": 42,
    "account": "futures",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 50.32,
    "signal_bar": "2026-12-12 19:00:00",
    "detected_utc": "2026-12-12 20:58:42",
@@ -137,8 +137,8 @@
   {
    "id": 43,
    "account": "futures",
-   "status": "pending",
-   "tp1_notified": false,
+   "status": "open",
+   "tp1_notified": true,
    "risk_usd": 50.32,
    "signal_bar": "2026-12-12 21:00:00",
    "detected_utc": "2026-12-12 22:58:55",
@@ -154,7 +154,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-resistance_reject-short-202612122100"
+   "signal_id": "UNI-1h-futures-resistance_reject-short-202612122100",
+   "entry": 3.816,
+   "entry_time": "2026-12-12 23:00:00"
   }
  ],
  "next_id": 44
