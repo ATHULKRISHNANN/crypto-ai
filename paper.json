@@ -10,9 +10,9 @@
    "paused_until": 0
   },
   "futures": {
-   "equity": 9974.05,
+   "equity": 10018.77,
    "start": 10000.0,
-   "peak": 10000.0,
+   "peak": 10018.77,
    "day": "2026-12-12",
    "day_start": 9943.97,
    "consec_losses": 0,
@@ -61,30 +61,6 @@
    "signal_id": "U-4h-swing-breakout-long-202612100000",
    "entry": 1.0005,
    "entry_time": "2026-12-10 05:00:00"
-  },
-  {
-   "id": 14,
-   "account": "futures",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 50.0,
-   "signal_bar": "2026-12-10 13:00:00",
-   "detected_utc": "2026-12-10 14:59:13",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 3.899,
-   "stop": 3.9823973592484707,
-   "tp1": 3.8156026407515293,
-   "tp2": 3.4820132037576466,
-   "score": 80,
-   "symbol": "UNI",
-   "data_symbol": "UNI/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 1,
-   "signal_id": "UNI-1h-futures-resistance_reject-short-202612101300",
-   "entry": 3.887,
-   "entry_time": "2026-12-10 15:00:00"
   },
   {
    "id": 18,
@@ -205,7 +181,29 @@
    "signal_id": "XLM-4h-futures-resistance_reject-short-202612120400",
    "entry": 0.1229,
    "entry_time": "2026-12-12 09:00:00"
+  },
+  {
+   "id": 41,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.96,
+   "signal_bar": "2026-12-12 14:00:00",
+   "detected_utc": "2026-12-12 15:58:43",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 452.06,
+   "stop": 455.54978204035825,
+   "tp1": 448.57021795964175,
+   "tp2": 446.13263982830483,
+   "score": 65,
+   "symbol": "BNB",
+   "data_symbol": "BNB/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "BNB-1h-futures-resistance_reject-short-202612121400"
   }
  ],
- "next_id": 41
+ "next_id": 42
 }
