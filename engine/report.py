@@ -142,7 +142,7 @@ def _live_prices(positions, store, cfg):
 def _open_r(p, price):
     long = p["direction"] == "long"
     entry, stop = float(p["entry"]), float(p["stop"])
-    risk = (entry - stop) if long else (stop - entry)
+    risk = abs(float(p.get("price", entry)) - stop)          # planned risk, same basis as closed trades
     if risk <= 0:
         return 0.0
     move = ((price - entry) if long else (entry - price)) / risk

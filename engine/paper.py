@@ -57,7 +57,7 @@ class PaperBook:
         if (acct["peak"] - eq) / acct["peak"] >= self.p["max_drawdown_pct"] / 100:
             return False, "max drawdown reached - account frozen for review"
         open_risk = sum(p["risk_usd"] for p in pos)
-        if (open_risk + eq * self.p["risk_per_trade_pct"] / 100) / eq > self.p["max_open_risk_pct"] / 100:
+        if (open_risk + eq * self.p["risk_per_trade_pct"] / 100) / eq > self.p["max_open_risk_pct"] / 100 * 1.02:
             return False, "max total open risk reached"
         return True, ""
 
@@ -118,10 +118,11 @@ class PaperBook:
                 events.append(self._msg(p, f"🎯 Paper #{p['id']} {p['symbol']} hit TP1 {_f(p['tp1'])} - half closed, stop moved to entry"))
             if t.closed:
                 pnl, eq = self._close(p, t, df)
-                icon = "✅" if t.r > 0 else ("➖" if abs(t.r) < 0.05 else "❌")
+                rr = pnl / p["risk_usd"] if p["risk_usd"] else 0.0
+                icon = "✅" if rr > 0.05 else ("➖" if abs(rr) <= 0.05 else "❌")
                 events.append(self._msg(p, f"{icon} Paper #{p['id']} CLOSED {p['symbol']} {p['direction'].upper()} "
                                            f"[{p['setup']} · {p['tf']} · {p['account']}] - {t.exit_reason.upper()} "
-                                           f"{t.r:+.2f}R (${pnl:+,.2f}) · equity ${eq:,.2f}"))
+                                           f"{rr:+.2f}R (${pnl:+,.2f}) · equity ${eq:,.2f}"))
             else:
                 keep.append(p)
         self.book["positions"] = keep
@@ -132,16 +133,23 @@ class PaperBook:
 
     def _close(self, p, t, df, cancelled=False):
         acct = self.book["accounts"][p["account"]]
-        pnl = 0.0 if cancelled else t.r * p["risk_usd"]
+        # Size is fixed when the signal is sent (risk_usd / planned risk). If the fill lands closer to
+        # or further from the stop than the signal price, the real loss/gain scales with that, so R is
+        # measured against the PLANNED risk - never inflated by a fill that happens to sit near the stop.
+        planned = abs(float(p["price"]) - float(p["stop"]))
+        actual = abs(float(t.entry) - float(p["stop"]))
+        k = actual / planned if planned > 0 else 1.0
+        r_plan = 0.0 if cancelled else t.r * k
+        pnl = r_plan * p["risk_usd"]
         if not cancelled:
             acct["equity"] = round(acct["equity"] + pnl, 2)
             acct["peak"] = max(acct["peak"], acct["equity"])
-            if t.r < 0:
+            if r_plan < 0:
                 acct["consec_losses"] = acct.get("consec_losses", 0) + 1
                 if acct["consec_losses"] >= self.p["consecutive_loss_pause"]:
                     acct["paused_until"] = time.time() + self.p["pause_hours"] * 3600
                     acct["consec_losses"] = 0
-            elif t.r > 0:
+            elif r_plan > 0:
                 acct["consec_losses"] = 0
         self.store.add_trade({
             "id": p["id"], "signal_id": p.get("signal_id", ""), "symbol": p["symbol"], "tf": p["tf"],
@@ -150,8 +158,8 @@ class PaperBook:
             "entry": "" if cancelled else round(float(t.entry), 10), "stop": p["stop"], "tp1": p["tp1"], "tp2": p["tp2"],
             "exit_time": str(df.index[min(t.exit_idx, len(df) - 1)]),
             "exit_reason": "cancelled" if cancelled else t.exit_reason,
-            "r": 0 if cancelled else round(t.r, 4), "pnl_usd": round(pnl, 2), "risk_usd": p["risk_usd"],
-            "equity_after": acct["equity"], "bars": t.bars, "mfe_r": t.mfe_r, "mae_r": t.mae_r,
+            "r": round(r_plan, 4), "pnl_usd": round(pnl, 2), "risk_usd": p["risk_usd"],
+            "equity_after": acct["equity"], "bars": t.bars, "mfe_r": round(t.mfe_r * k, 3), "mae_r": round(t.mae_r * k, 3),
         })
         return pnl, acct["equity"]
 

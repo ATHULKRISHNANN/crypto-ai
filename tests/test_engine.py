@@ -145,9 +145,9 @@ def test_paper_trading_end_to_end(cfg, monkeypatch):
 
 def test_open_r_with_tp1_banked():
     from engine.report import _open_r
-    p = {"direction": "long", "entry": 100, "stop": 98, "tp1": 102, "tp1_notified": True}
+    p = {"direction": "long", "price": 100, "entry": 100, "stop": 98, "tp1": 102, "tp1_notified": True}
     assert abs(_open_r(p, 101) - (0.5 * 1 + 0.5 * 0.5)) < 1e-9
-    p = {"direction": "short", "entry": 100, "stop": 102, "tp1": 98, "tp1_notified": False}
+    p = {"direction": "short", "price": 100, "entry": 100, "stop": 102, "tp1": 98, "tp1_notified": False}
     assert abs(_open_r(p, 101) + 0.5) < 1e-9
 
 
