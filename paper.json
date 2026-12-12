@@ -13,8 +13,8 @@
    "equity": 9943.97,
    "start": 10000.0,
    "peak": 10000.0,
-   "day": "2026-12-11",
-   "day_start": 10000.0,
+   "day": "2026-12-12",
+   "day_start": 9943.97,
    "consec_losses": 1,
    "paused_until": 0
   },
@@ -209,7 +209,7 @@
   {
    "id": 37,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 51.85,
    "signal_bar": "2026-12-12 00:00:00",
@@ -226,7 +226,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612120000"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612120000",
+   "entry": 7.226,
+   "entry_time": "2026-12-12 02:00:00"
   }
  ],
  "next_id": 38
