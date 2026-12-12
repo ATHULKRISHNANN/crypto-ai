@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10312.24,
+   "equity": 10262.36,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-12",
    "day_start": 10339.76,
-   "consec_losses": 1,
+   "consec_losses": 2,
    "paused_until": 0
   }
  },
@@ -183,29 +183,27 @@
    "entry_time": "2026-12-12 01:00:00"
   },
   {
-   "id": 37,
+   "id": 38,
    "account": "futures_research",
-   "status": "open",
+   "status": "pending",
    "tp1_notified": false,
-   "risk_usd": 51.85,
-   "signal_bar": "2026-12-12 00:00:00",
-   "detected_utc": "2026-12-12 01:58:57",
+   "risk_usd": 51.56,
+   "signal_bar": "2026-12-12 04:00:00",
+   "detected_utc": "2026-12-12 05:58:44",
    "setup": "resistance_reject",
    "direction": "short",
-   "price": 7.208,
-   "stop": 7.2943875245896725,
-   "tp1": 7.121612475410328,
-   "tp2": 6.971,
-   "score": 85,
-   "symbol": "LINK",
-   "data_symbol": "LINK/USDT",
+   "price": 1459.85,
+   "stop": 1471.0957244260032,
+   "tp1": 1448.6042755739966,
+   "tp2": 1439.5804688809974,
+   "score": 90,
+   "symbol": "ETH",
+   "data_symbol": "ETH/USDT",
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612120000",
-   "entry": 7.226,
-   "entry_time": "2026-12-12 02:00:00"
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612120400"
   }
  ],
- "next_id": 38
+ "next_id": 39
 }
