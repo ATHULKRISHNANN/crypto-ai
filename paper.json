@@ -157,7 +157,29 @@
    "signal_id": "BNB-1h-futures-resistance_reject-short-202612121400",
    "entry": 452.24,
    "entry_time": "2026-12-12 16:00:00"
+  },
+  {
+   "id": 42,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.32,
+   "signal_bar": "2026-12-12 19:00:00",
+   "detected_utc": "2026-12-12 20:58:42",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 725.33,
+   "stop": 732.9263835206594,
+   "tp1": 717.7336164793406,
+   "tp2": 711.78,
+   "score": 85,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "ZEC-1h-futures-resistance_reject-short-202612121900"
   }
  ],
- "next_id": 42
+ "next_id": 43
 }
