@@ -233,7 +233,7 @@
   {
    "id": 40,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.72,
    "signal_bar": "2026-12-12 04:00:00",
@@ -250,7 +250,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-resistance_reject-short-202612120400"
+   "signal_id": "XLM-4h-futures-resistance_reject-short-202612120400",
+   "entry": 0.1229,
+   "entry_time": "2026-12-12 09:00:00"
   }
  ],
  "next_id": 41
