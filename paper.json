@@ -28,11 +28,11 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10339.76,
+   "equity": 10369.31,
    "start": 10000.0,
    "peak": 10517.81,
-   "day": "2026-12-11",
-   "day_start": 10382.42,
+   "day": "2026-12-12",
+   "day_start": 10339.76,
    "consec_losses": 0,
    "paused_until": 0
   }
@@ -135,30 +135,6 @@
    "entry_time": "2026-12-10 19:00:00"
   },
   {
-   "id": 25,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 51.75,
-   "signal_bar": "2026-12-11 07:00:00",
-   "detected_utc": "2026-12-11 08:58:46",
-   "setup": "breakdown",
-   "direction": "short",
-   "price": 0.7748,
-   "stop": 0.7855175147729837,
-   "tp1": 0.7640824852270164,
-   "tp2": 0.7212124261350817,
-   "score": 65,
-   "symbol": "XRP",
-   "data_symbol": "XRP/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "XRP-1h-futures-breakdown-short-202612110700",
-   "entry": 0.7771,
-   "entry_time": "2026-12-11 09:00:00"
-  },
-  {
    "id": 34,
    "account": "futures_research",
    "status": "open",
@@ -181,7 +157,51 @@
    "signal_id": "ADA-1h-futures-resistance_reject-short-202612112100",
    "entry": 0.1248,
    "entry_time": "2026-12-11 23:00:00"
+  },
+  {
+   "id": 35,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.7,
+   "signal_bar": "2026-12-11 23:00:00",
+   "detected_utc": "2026-12-12 00:58:42",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 59.82,
+   "stop": 60.96997255432697,
+   "tp1": 58.67002744567303,
+   "tp2": 57.764717075320014,
+   "score": 90,
+   "symbol": "HYPE",
+   "data_symbol": "HYPE/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "HYPE-1h-futures-resistance_reject-short-202612112300"
+  },
+  {
+   "id": 36,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 51.7,
+   "signal_bar": "2026-12-11 23:00:00",
+   "detected_utc": "2026-12-12 00:58:55",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 84.14,
+   "stop": 85.25181954937784,
+   "tp1": 83.02818045062216,
+   "tp2": 82.21,
+   "score": 70,
+   "symbol": "OKB",
+   "data_symbol": "OKB/USDT",
+   "source": "spot2",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "OKB-1h-futures-resistance_reject-short-202612112300"
   }
  ],
- "next_id": 35
+ "next_id": 37
 }
