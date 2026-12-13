@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10110.63,
+   "equity": 10066.58,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-13",
    "day_start": 10180.7,
-   "consec_losses": 2,
+   "consec_losses": 3,
    "paused_until": 1797181157.9218676
   }
  },
@@ -159,33 +159,9 @@
    "entry_time": "2026-12-13 18:00:00"
   },
   {
-   "id": 52,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 50.6,
-   "signal_bar": "2026-12-13 17:00:00",
-   "detected_utc": "2026-12-13 18:59:15",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 3.25e-06,
-   "stop": 3.2764093128691024e-06,
-   "tp1": 3.2235906871308972e-06,
-   "tp2": 3.2e-06,
-   "score": 75,
-   "symbol": "SHIB",
-   "data_symbol": "SHIB/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612131700",
-   "entry": 3.26e-06,
-   "entry_time": "2026-12-13 19:00:00"
-  },
-  {
    "id": 53,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.6,
    "signal_bar": "2026-12-13 18:00:00",
@@ -202,8 +178,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-resistance_reject-short-202612131800"
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612131800",
+   "entry": 1477.28,
+   "entry_time": "2026-12-13 20:00:00"
+  },
+  {
+   "id": 54,
+   "account": "swing_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.29,
+   "signal_bar": "2026-12-13 16:00:00",
+   "detected_utc": "2026-12-13 20:59:10",
+   "setup": "breakout_retest",
+   "direction": "long",
+   "price": 0.0946,
+   "stop": 0.09020208617415823,
+   "tp1": 0.09899791382584178,
+   "tp2": 0.1054,
+   "score": 55,
+   "symbol": "ALGO",
+   "data_symbol": "ALGO/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "ALGO-4h-swing-breakout_retest-long-202612131600"
   }
  ],
- "next_id": 54
+ "next_id": 55
 }
