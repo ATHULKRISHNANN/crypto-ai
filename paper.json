@@ -89,7 +89,7 @@
   {
    "id": 48,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.04,
    "signal_bar": "2026-12-13 12:00:00",
@@ -106,12 +106,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-resistance_reject-short-202612131200"
+   "signal_id": "XLM-4h-futures-resistance_reject-short-202612131200",
+   "entry": 0.1229,
+   "entry_time": "2026-12-13 17:00:00"
   },
   {
    "id": 49,
    "account": "swing",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-13 12:00:00",
@@ -128,8 +130,54 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "\u5e01\u5b89\u4eba\u751f-4h-swing-support_bounce-long-202612131200"
+   "signal_id": "\u5e01\u5b89\u4eba\u751f-4h-swing-support_bounce-long-202612131200",
+   "entry": 0.4743,
+   "entry_time": "2026-12-13 17:00:00"
+  },
+  {
+   "id": 50,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.6,
+   "signal_bar": "2026-12-13 16:00:00",
+   "detected_utc": "2026-12-13 17:58:49",
+   "setup": "breakdown",
+   "direction": "short",
+   "price": 720.23,
+   "stop": 732.1335229226372,
+   "tp1": 708.3264770773628,
+   "tp2": 690.8551137535824,
+   "score": 95,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "ZEC-1h-futures-breakdown-short-202612131600"
+  },
+  {
+   "id": 51,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.6,
+   "signal_bar": "2026-12-13 16:00:00",
+   "detected_utc": "2026-12-13 17:59:10",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 3.65e-06,
+   "stop": 3.7018304748643176e-06,
+   "tp1": 3.598169525135683e-06,
+   "tp2": 3.56e-06,
+   "score": 55,
+   "symbol": "PEPE",
+   "data_symbol": "PEPE/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "PEPE-1h-futures-resistance_reject-short-202612131600"
   }
  ],
- "next_id": 50
+ "next_id": 52
 }
