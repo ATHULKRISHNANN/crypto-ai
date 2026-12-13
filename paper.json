@@ -4,7 +4,7 @@
    "equity": 10000.0,
    "start": 10000.0,
    "peak": 10000.0,
-   "day": "",
+   "day": "2026-12-13",
    "day_start": 10000.0,
    "consec_losses": 0,
    "paused_until": 0
@@ -85,7 +85,51 @@
    "signal_id": "CAKE-4h-swing-breakout-long-202612130000",
    "entry": 1.424,
    "entry_time": "2026-12-13 05:00:00"
+  },
+  {
+   "id": 48,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.04,
+   "signal_bar": "2026-12-13 12:00:00",
+   "detected_utc": "2026-12-13 16:58:34",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 0.1234,
+   "stop": 0.12723336637875263,
+   "tp1": 0.11956663362124736,
+   "tp2": 0.10423316810623684,
+   "score": 75,
+   "symbol": "XLM",
+   "data_symbol": "XLM/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 1,
+   "signal_id": "XLM-4h-futures-resistance_reject-short-202612131200"
+  },
+  {
+   "id": 49,
+   "account": "swing",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-13 12:00:00",
+   "detected_utc": "2026-12-13 16:59:10",
+   "setup": "support_bounce",
+   "direction": "long",
+   "price": 0.4704,
+   "stop": 0.45594107430997505,
+   "tp1": 0.4848589256900249,
+   "tp2": 0.4991,
+   "score": 55,
+   "symbol": "\u5e01\u5b89\u4eba\u751f",
+   "data_symbol": "\u5e01\u5b89\u4eba\u751f/USDT",
+   "source": "spot",
+   "tf": "4h",
+   "verified": 1,
+   "signal_id": "\u5e01\u5b89\u4eba\u751f-4h-swing-support_bounce-long-202612131200"
   }
  ],
- "next_id": 48
+ "next_id": 50
 }
