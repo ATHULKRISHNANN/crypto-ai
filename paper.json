@@ -10,12 +10,12 @@
    "paused_until": 0
   },
   "futures": {
-   "equity": 10069.48,
+   "equity": 10005.18,
    "start": 10000.0,
    "peak": 10088.57,
    "day": "2026-12-13",
    "day_start": 10064.68,
-   "consec_losses": 1,
+   "consec_losses": 2,
    "paused_until": 0
   },
   "swing_research": {
@@ -63,30 +63,6 @@
    "entry_time": "2026-12-10 05:00:00"
   },
   {
-   "id": 40,
-   "account": "futures",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 49.72,
-   "signal_bar": "2026-12-12 04:00:00",
-   "detected_utc": "2026-12-12 08:59:04",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.1237,
-   "stop": 0.12738816660164315,
-   "tp1": 0.12001183339835686,
-   "tp2": 0.10525916699178428,
-   "score": 80,
-   "symbol": "XLM",
-   "data_symbol": "XLM/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 1,
-   "signal_id": "XLM-4h-futures-resistance_reject-short-202612120400",
-   "entry": 0.1229,
-   "entry_time": "2026-12-12 09:00:00"
-  },
-  {
    "id": 45,
    "account": "swing_research",
    "status": "open",
@@ -109,7 +85,51 @@
    "signal_id": "CAKE-4h-swing-breakout-long-202612130000",
    "entry": 1.424,
    "entry_time": "2026-12-13 05:00:00"
+  },
+  {
+   "id": 46,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.35,
+   "signal_bar": "2026-12-13 07:00:00",
+   "detected_utc": "2026-12-13 08:58:42",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 733.03,
+   "stop": 741.6911471671397,
+   "tp1": 724.3688528328603,
+   "tp2": 711.78,
+   "score": 65,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "ZEC-1h-futures-resistance_reject-short-202612130700"
+  },
+  {
+   "id": 47,
+   "account": "swing_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.0,
+   "signal_bar": "2026-12-13 04:00:00",
+   "detected_utc": "2026-12-13 08:59:17",
+   "setup": "breakout",
+   "direction": "long",
+   "price": 0.05667,
+   "stop": 0.05320997749764626,
+   "tp1": 0.06013002250235373,
+   "tp2": 0.062005937004279296,
+   "score": 60,
+   "symbol": "PI",
+   "data_symbol": "PI/USDT",
+   "source": "spot2",
+   "tf": "4h",
+   "verified": 0,
+   "signal_id": "PI-4h-swing-breakout-long-202612130400"
   }
  ],
- "next_id": 46
+ "next_id": 48
 }
