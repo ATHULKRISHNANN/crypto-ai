@@ -28,12 +28,12 @@
    "paused_until": 0
   },
   "futures_research": {
-   "equity": 10120.89,
+   "equity": 10110.63,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-13",
    "day_start": 10180.7,
-   "consec_losses": 1,
+   "consec_losses": 2,
    "paused_until": 1797181157.9218676
   }
  },
@@ -135,30 +135,6 @@
    "entry_time": "2026-12-13 17:00:00"
   },
   {
-   "id": 50,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 50.6,
-   "signal_bar": "2026-12-13 16:00:00",
-   "detected_utc": "2026-12-13 17:58:49",
-   "setup": "breakdown",
-   "direction": "short",
-   "price": 720.23,
-   "stop": 732.1335229226372,
-   "tp1": 708.3264770773628,
-   "tp2": 690.8551137535824,
-   "score": 95,
-   "symbol": "ZEC",
-   "data_symbol": "ZEC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "ZEC-1h-futures-breakdown-short-202612131600",
-   "entry": 731.2,
-   "entry_time": "2026-12-13 18:00:00"
-  },
-  {
    "id": 51,
    "account": "futures_research",
    "status": "open",
@@ -185,7 +161,7 @@
   {
    "id": 52,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.6,
    "signal_bar": "2026-12-13 17:00:00",
@@ -202,8 +178,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612131700"
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612131700",
+   "entry": 3.26e-06,
+   "entry_time": "2026-12-13 19:00:00"
+  },
+  {
+   "id": 53,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.6,
+   "signal_bar": "2026-12-13 18:00:00",
+   "detected_utc": "2026-12-13 19:58:53",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 1477.67,
+   "stop": 1483.7156712713418,
+   "tp1": 1471.6243287286584,
+   "tp2": 1467.44,
+   "score": 65,
+   "symbol": "ETH",
+   "data_symbol": "ETH/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612131800"
   }
  ],
- "next_id": 53
+ "next_id": 54
 }
