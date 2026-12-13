@@ -185,7 +185,7 @@
   {
    "id": 54,
    "account": "swing_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.29,
    "signal_bar": "2026-12-13 16:00:00",
@@ -202,8 +202,54 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "ALGO-4h-swing-breakout_retest-long-202612131600"
+   "signal_id": "ALGO-4h-swing-breakout_retest-long-202612131600",
+   "entry": 0.0938,
+   "entry_time": "2026-12-13 21:00:00"
+  },
+  {
+   "id": 55,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.33,
+   "signal_bar": "2026-12-13 20:00:00",
+   "detected_utc": "2026-12-13 21:58:41",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 0.1244,
+   "stop": 0.12512713894433614,
+   "tp1": 0.12367286105566386,
+   "tp2": 0.12248948397504884,
+   "score": 85,
+   "symbol": "ADA",
+   "data_symbol": "ADA/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "ADA-1h-futures-resistance_reject-short-202612132000"
+  },
+  {
+   "id": 56,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.33,
+   "signal_bar": "2026-12-13 20:00:00",
+   "detected_utc": "2026-12-13 21:58:47",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 0.5836,
+   "stop": 0.5891530435451683,
+   "tp1": 0.5780469564548317,
+   "tp2": 0.5723231617414906,
+   "score": 75,
+   "symbol": "SUI",
+   "data_symbol": "SUI/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "SUI-1h-futures-resistance_reject-short-202612132000"
   }
  ],
- "next_id": 55
+ "next_id": 57
 }
