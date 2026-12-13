@@ -89,7 +89,7 @@
   {
    "id": 45,
    "account": "swing_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-13 00:00:00",
@@ -106,7 +106,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "CAKE-4h-swing-breakout-long-202612130000"
+   "signal_id": "CAKE-4h-swing-breakout-long-202612130000",
+   "entry": 1.424,
+   "entry_time": "2026-12-13 05:00:00"
   }
  ],
  "next_id": 46
