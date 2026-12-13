@@ -19,9 +19,9 @@
    "paused_until": 0
   },
   "swing_research": {
-   "equity": 10000.0,
+   "equity": 10057.18,
    "start": 10000.0,
-   "peak": 10000.0,
+   "peak": 10057.18,
    "day": "2026-12-13",
    "day_start": 10000.0,
    "consec_losses": 0,
@@ -85,30 +85,6 @@
    "signal_id": "CAKE-4h-swing-breakout-long-202612130000",
    "entry": 1.424,
    "entry_time": "2026-12-13 05:00:00"
-  },
-  {
-   "id": 47,
-   "account": "swing_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 50.0,
-   "signal_bar": "2026-12-13 04:00:00",
-   "detected_utc": "2026-12-13 08:59:17",
-   "setup": "breakout",
-   "direction": "long",
-   "price": 0.05667,
-   "stop": 0.05320997749764626,
-   "tp1": 0.06013002250235373,
-   "tp2": 0.062005937004279296,
-   "score": 60,
-   "symbol": "PI",
-   "data_symbol": "PI/USDT",
-   "source": "spot2",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "PI-4h-swing-breakout-long-202612130400",
-   "entry": 0.05694,
-   "entry_time": "2026-12-13 09:00:00"
   }
  ],
  "next_id": 48
