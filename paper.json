@@ -10,12 +10,12 @@
    "paused_until": 0
   },
   "futures": {
-   "equity": 10005.18,
+   "equity": 10008.53,
    "start": 10000.0,
    "peak": 10088.57,
    "day": "2026-12-13",
    "day_start": 10064.68,
-   "consec_losses": 2,
+   "consec_losses": 0,
    "paused_until": 0
   },
   "swing_research": {
@@ -87,34 +87,10 @@
    "entry_time": "2026-12-13 05:00:00"
   },
   {
-   "id": 46,
-   "account": "futures",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 50.35,
-   "signal_bar": "2026-12-13 07:00:00",
-   "detected_utc": "2026-12-13 08:58:42",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 733.03,
-   "stop": 741.6911471671397,
-   "tp1": 724.3688528328603,
-   "tp2": 711.78,
-   "score": 65,
-   "symbol": "ZEC",
-   "data_symbol": "ZEC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 1,
-   "signal_id": "ZEC-1h-futures-resistance_reject-short-202612130700",
-   "entry": 728.53,
-   "entry_time": "2026-12-13 09:00:00"
-  },
-  {
    "id": 47,
    "account": "swing_research",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 50.0,
    "signal_bar": "2026-12-13 04:00:00",
    "detected_utc": "2026-12-13 08:59:17",
