@@ -137,7 +137,7 @@
   {
    "id": 50,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.6,
    "signal_bar": "2026-12-13 16:00:00",
@@ -154,12 +154,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ZEC-1h-futures-breakdown-short-202612131600"
+   "signal_id": "ZEC-1h-futures-breakdown-short-202612131600",
+   "entry": 731.2,
+   "entry_time": "2026-12-13 18:00:00"
   },
   {
    "id": 51,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.6,
    "signal_bar": "2026-12-13 16:00:00",
@@ -176,8 +178,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "PEPE-1h-futures-resistance_reject-short-202612131600"
+   "signal_id": "PEPE-1h-futures-resistance_reject-short-202612131600",
+   "entry": 3.65e-06,
+   "entry_time": "2026-12-13 18:00:00"
+  },
+  {
+   "id": 52,
+   "account": "futures_research",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.6,
+   "signal_bar": "2026-12-13 17:00:00",
+   "detected_utc": "2026-12-13 18:59:15",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 3.25e-06,
+   "stop": 3.2764093128691024e-06,
+   "tp1": 3.2235906871308972e-06,
+   "tp2": 3.2e-06,
+   "score": 75,
+   "symbol": "SHIB",
+   "data_symbol": "SHIB/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 0,
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612131700"
   }
  ],
- "next_id": 52
+ "next_id": 53
 }
