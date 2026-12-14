@@ -177,6 +177,18 @@ def analyse(rows, cfg):
     model = fit_score(rows, live)
     if model:
         out["score"]["learned"] = _terciles(test, lambda r: _learned_score(model, r), live)
+    # direction split and score thresholds, held-out, live exit plan
+    out["direction"], out["thresholds"] = {}, {}
+    for mode in ("futures", "swing"):
+        for d in ("long", "short"):
+            sel = [r[f"r_{live}"] for r in test if r["mode"] == mode and r["dir"] == d and r["score"] >= min_score
+                   and r.get(f"r_{live}") is not None]
+            out["direction"].setdefault(mode, {})[d] = _st(sel)
+        base = [r for r in test if r["mode"] == mode and r.get(f"r_{live}") is not None]
+        for kind, fn in (("classic", lambda r: r["score"]),) + ((("learned", lambda r: _learned_score(model, r)),) if model else ()):
+            for th in (50, 55, 60, 65, 70):
+                sel = [r[f"r_{live}"] for r in base if fn(r) >= th]
+                out["thresholds"].setdefault(mode, {}).setdefault(kind, {})[th] = _st(sel)
     return out, model
 
 
@@ -259,6 +271,20 @@ def telegram_report(res, recs, cfg):
                      f"{l_['high'].get('avg', 0):+.2f}R (rank corr {l_['rank_corr']:+.2f})")
             L.append("✅ The learned score ranks trades better on unseen data." if recs["learned_score"]["adopt"]
                      else "The learned score is not clearly better - keeping the current score.")
+        L.append("")
+    if res.get("direction"):
+        L.append("<b>Longs vs shorts (held-out, live plan)</b>")
+        for mode in ("futures", "swing"):
+            dd = res["direction"].get(mode, {})
+            L.append(f"{mode.title()}: longs {_fmt_st(dd.get('long'))} · shorts {_fmt_st(dd.get('short'))}")
+        L.append("")
+    th = res.get("thresholds", {}).get("futures", {})
+    if th.get("learned"):
+        L.append("<b>Futures: taking only higher-scored trades (held-out)</b>")
+        L.append("<pre>" + "\n".join([f"{'min score':<10}{'classic':>20}{'learned':>20}"] + [
+            f"{t:<10}{_fmt_st(th['classic'].get(t)):>20}{_fmt_st(th['learned'].get(t)):>20}" for t in (50, 55, 60, 65, 70)])
+            + "</pre>")
+        L.append("<i>(trades · win · avg R)</i>")
         L.append("")
     fx = []
     for f, d in res["factors"].items():
