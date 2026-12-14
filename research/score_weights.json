@@ -1,0 +1,33 @@
+{
+ "intercept": 50.0,
+ "setup": {
+  "bear_sweep": -35.7,
+  "breakdown": -12.6,
+  "breakdown_retest": -11.2,
+  "breakout": -22.9,
+  "breakout_retest": -22.7,
+  "bull_sweep": -41.3,
+  "resistance_reject": -12.7,
+  "support_bounce": -29.2
+ },
+ "weights": {
+  "trend_align": -1.4,
+  "counter_trend": 3.4,
+  "structure_align": 2.7,
+  "vol_2x": 6.0,
+  "vol_1_5x": 3.8,
+  "rsi_momentum": -0.8,
+  "rsi_extreme": 9.5,
+  "rsi_supportive": 4.9,
+  "squeeze": -3.0,
+  "zone_strong": -6.0,
+  "btc_align": 5.8,
+  "btc_against": -5.1,
+  "equal_levels": -12.0,
+  "sweep_volume": 14.7,
+  "extended": 13.6,
+  "big_prior_move": 4.6
+ },
+ "fitted_on": 32575,
+ "target": "R under exit profile 'current' (x100 + 50 = score)"
+}
