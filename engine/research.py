@@ -90,6 +90,7 @@ def collect(cfg, md, uni, breg, analyze, log=print, budget_s=40 * 60):
                     if s.score >= min_score and r_live is not None:
                         history[key].append((x_live, r_live))
                     row = {"coin": coin["symbol"], "tf": tf, "mode": mode, "setup": s.setup, "dir": s.direction,
+                           "idx": s.idx, "xidx": x_live,
                            "score": s.score_classic, "f": dict(s.features), "verified": bool(verified),
                            "period": "train" if s.idx < cut_idx else "test", "cancel": canc,
                            "time": str(s.time)}
@@ -97,6 +98,24 @@ def collect(cfg, md, uni, breg, analyze, log=print, budget_s=40 * 60):
                     rows.append(row)
             log(f"[research] {coin['symbol']} {tf}: {len(sigs)} signals (held out from {cut_time:%Y-%m-%d})")
     return rows
+
+
+def _replay_gate(rows, score_fn, min_score, live, cfg):
+    """Per row: would the per-coin backtest gate have passed at that moment, using score_fn?"""
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        groups[(r["coin"], r["tf"], r["mode"], r["setup"], r["dir"])].append(i)
+    ok = [False] * len(rows)
+    for idxs in groups.values():
+        idxs.sort(key=lambda i: rows[i]["idx"])
+        hist = []
+        for i in idxs:
+            r = rows[i]
+            prior = [rr for (x, rr) in hist if x is not None and x < r["idx"]]
+            ok[i] = passes_gate(_gate_stats(prior), cfg)[0]
+            if score_fn(r) >= min_score and r.get(f"r_{live}") is not None:
+                hist.append((r["xidx"], r[f"r_{live}"]))
+    return ok
 
 
 def fit_score(rows, live, ridge=5.0):
@@ -177,6 +196,15 @@ def analyse(rows, cfg):
     model = fit_score(rows, live)
     if model:
         out["score"]["learned"] = _terciles(test, lambda r: _learned_score(model, r), live)
+    # the learned score combined with the per-coin backtest gate, replayed exactly as live would run it
+    if model:
+        lv = _replay_gate(rows, lambda r: _learned_score(model, r), min_score, live, cfg)
+        for mode in ("futures", "swing"):
+            sel = [r[f"r_{live}"] for r, ok in zip(rows, lv) if ok and r["mode"] == mode and r["period"] == "test"
+                   and _learned_score(model, r) >= min_score and r.get(f"r_{live}") is not None]
+            allm = [r[f"r_{live}"] for r in rows if r["mode"] == mode and r["period"] == "test"
+                    and _learned_score(model, r) >= min_score and r.get(f"r_{live}") is not None]
+            out.setdefault("learned_live", {})[mode] = {"with_gate": _st(sel), "no_gate": _st(allm)}
     # direction split and score thresholds, held-out, live exit plan
     out["direction"], out["thresholds"] = {}, {}
     for mode in ("futures", "swing"):
@@ -277,6 +305,13 @@ def telegram_report(res, recs, cfg):
         for mode in ("futures", "swing"):
             dd = res["direction"].get(mode, {})
             L.append(f"{mode.title()}: longs {_fmt_st(dd.get('long'))} · shorts {_fmt_st(dd.get('short'))}")
+        L.append("")
+    ll = res.get("learned_live", {})
+    if ll:
+        L.append(f"<b>Learned score ≥ {cfg['scan']['min_confluence']} on held-out data (live plan)</b>")
+        for mode in ("futures", "swing"):
+            if mode in ll:
+                L.append(f"{mode.title()}: with backtest filter {_fmt_st(ll[mode]['with_gate'])} · without {_fmt_st(ll[mode]['no_gate'])}")
         L.append("")
     th = res.get("thresholds", {}).get("futures", {})
     if th.get("learned"):
