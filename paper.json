@@ -13,8 +13,8 @@
    "equity": 10008.53,
    "start": 10000.0,
    "peak": 10088.57,
-   "day": "2026-12-13",
-   "day_start": 10064.68,
+   "day": "2026-12-14",
+   "day_start": 10008.53,
    "consec_losses": 0,
    "paused_until": 0
   },
@@ -209,7 +209,7 @@
   {
    "id": 58,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.5,
    "signal_bar": "2026-12-13 23:00:00",
@@ -226,12 +226,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612132300"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612132300",
+   "entry": 7.239,
+   "entry_time": "2026-12-14 01:00:00"
   },
   {
    "id": 59,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.5,
    "signal_bar": "2026-12-13 23:00:00",
@@ -248,8 +250,32 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-resistance_reject-short-202612132300"
+   "signal_id": "BCH-1h-futures-resistance_reject-short-202612132300",
+   "entry": 186.9,
+   "entry_time": "2026-12-14 01:00:00"
+  },
+  {
+   "id": 60,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 50.04,
+   "signal_bar": "2026-12-14 00:00:00",
+   "detected_utc": "2026-12-14 01:58:47",
+   "setup": "resistance_reject",
+   "direction": "short",
+   "price": 723.1,
+   "stop": 732.5398807979793,
+   "tp1": 713.6601192020207,
+   "tp2": 690.8605285479497,
+   "score": 75,
+   "symbol": "ZEC",
+   "data_symbol": "ZEC/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "ZEC-1h-futures-resistance_reject-short-202612140000"
   }
  ],
- "next_id": 60
+ "next_id": 61
 }
