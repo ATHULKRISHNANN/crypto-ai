@@ -159,3 +159,71 @@ def test_backup_spot_mapping():
     assert out["BTC"]["spot_src"] == "spot"
     assert out["HYPE"]["spot_src"] == "spot2"
     assert "NOPE" not in out
+
+
+# ------------------------------------------------------------------ exit profiles & research
+from engine.backtest import get_profile, simulate
+from engine.signals import Signal
+
+
+def _bars(path, start=100.0):
+    """Build candles from a list of (high, low, close) moves; open = previous close."""
+    rows, prev = [], start
+    for hi, lo, cl in path:
+        rows.append({"open": prev, "high": hi, "low": lo, "close": cl, "volume": 1.0})
+        prev = cl
+    return pd.DataFrame(rows, index=pd.date_range("2025-01-01", periods=len(rows), freq="1h"))
+
+
+def _sig(stop=98.0, price=100.0):
+    return Signal(idx=0, time=pd.Timestamp("2025-01-01"), setup="breakout", direction="long", price=price,
+                  stop=stop, tp1=price + (price - stop), tp2=price + 2.5 * (price - stop), tp2_note="", atr=1, score=60)
+
+
+def _cfg0(cfg):
+    c = json.loads(json.dumps(cfg))
+    c["risk"]["fee_rate"] = {"swing": 0, "futures": 0}
+    c["risk"]["slippage_pct"] = 0
+    c["risk"]["funding_rate_per_8h"] = 0
+    return c
+
+
+def test_profiles_behave_as_designed(cfg):
+    c = _cfg0(cfg)
+    # up to +1.4R, back to entry, then up to +3R
+    df = _bars([(100, 100, 100), (101, 99.9, 100.5), (102.8, 100.2, 102.5), (102.6, 99.9, 100.2), (106.2, 100.1, 106)])
+    s = _sig()
+    r = {n: simulate(s, df, c, "futures", "1h", profile=get_profile(c, n)) for n in c["exits"]["profiles"]}
+    assert r["current"].exit_reason == "breakeven" and abs(r["current"].r - 0.5) < 1e-9   # 50% at 1R, rest at entry
+    assert r["late_be"].exit_reason == "breakeven"                                        # 1.4R >= 1.3R moved stop to entry
+    assert r["tp2_1_5"].exit_reason == "breakeven"                                        # never reached 1.5R before pullback
+    assert r["single_1_2"].exit_reason == "tp1" and abs(r["single_1_2"].r - 1.2) < 1e-9
+    assert r["trail"].exit_reason == "trail" and r["trail"].r > 0.5                        # trail locked in > break-even
+
+
+def test_no_chasing_and_planned_risk(cfg):
+    c = _cfg0(cfg)
+    # gap up 0.5R above the signal price -> more than max_chase_r (0.3) -> cancelled
+    df = _bars([(101, 100, 101), (101.5, 101, 101.2)])          # next open = 101 = 0.5R above the signal
+    t = simulate(_sig(), df, c, "futures", "1h")
+    assert t.cancelled.startswith("price moved")
+    # fill at 99.6 (0.2R better than the signal price); stop hit -> loss on the PLANNED 2.0 risk = -0.8R
+    df = _bars([(100, 99.5, 99.6), (99.7, 97.5, 97.8)])
+    t = simulate(_sig(), df, c, "futures", "1h")
+    assert t.exit_reason == "stop" and abs(t.r - (-0.8)) < 1e-9
+
+
+def test_research_pipeline_runs(cfg, monkeypatch):
+    from engine.research import analyse, collect, recommend, telegram_report
+    c = json.loads(json.dumps(cfg))
+    c["research"]["swing_coins"] = 3
+    c["timeframes"] = {"swing": ["4h"], "futures": ["4h"]}
+    md = FakeMD(lambda sym, tf: M.synthetic({"BTC": 3, "SOL": 9, "ETH": 21}[sym.split("/")[0]], n=1800))
+    uni = [{"symbol": s, "rank": i, "spot": f"{s}/USDT", "futures": f"{s}/USDT:USDT", "src": "spot"}
+           for i, s in enumerate(("BTC", "ETH", "SOL"), 1)]
+    rows = collect(c, md, uni, None, analyze, log=lambda *a: None)
+    assert rows and {r["period"] for r in rows} == {"train", "test"}
+    res, model = analyse(rows, c)
+    recs = recommend(res, c)
+    txt = telegram_report(res, recs, c)
+    assert "RESEARCH" in txt

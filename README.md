@@ -100,6 +100,31 @@ Risk limits per account: 6 open positions, 2% total open risk, 2% daily loss, a 
 
 ---
 
+## Getting better over time (research, exit plans, shadow accounts)
+
+The tool is built to improve **on evidence, not hunches**:
+
+- **No chasing:** if price has already moved more than 0.3R past the signal price by the time a paper trade would fill, the trade is skipped. This applies the same way in backtests and paper trading.
+- **Exit plans** (`config.yaml → exits.profiles`):
+
+  | Plan | What it does |
+  | --- | --- |
+  | `current` | 50% off at 1R, stop moved to entry, the rest at the next zone or 2.5R |
+  | `tp2_1_5` | same, but the final target is 1.5R |
+  | `late_be` | stop moves to entry only after 1.3R; final target 2R |
+  | `trail` | 50% off at 1R, the rest trailed 0.8R behind the best price |
+  | `single_1_2` | everything off at 1.2R |
+
+- **Shadow paper accounts** trade every live signal under every exit plan at once. The daily futures update shows them side by side, on the same signals and the same market.
+- **Weekly research** (Actions → research, every Monday morning, or run it by hand) replays years of history for all coins. It learns on the first 70% of each coin's history and judges on the held-out 30%:
+  - which exit plan works best on data it never saw
+  - whether the backtest filter ("verified") really beats the unfiltered signals
+  - which setups and factors actually help, and whether a **learned score** ranks trades better than the hand-set one
+
+  Results go to Telegram and to `state/research/`.
+- **Nothing switches automatically.** When the research results *and* the shadow accounts agree, change `exits.live_profile` (or set `score.mode: learned`) in `config.yaml`.
+- Every trade's R is measured against the **planned** risk (signal price to stop), so a fill near the stop can't inflate the results.
+
 ## Data sources and GitHub's US location
 
 GitHub's runners are in the US, where some exchange APIs are blocked. The scanner tries exchanges in the order set in `config.yaml` and uses the first that works:

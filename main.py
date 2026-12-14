@@ -3,6 +3,7 @@
   python main.py scan                    one pass: signals, paper trades, zones, news, listings -> Telegram
   python main.py scan --only BTC ETH     limit to some coins
   python main.py daily-report            paper-trading accuracy report -> Telegram
+  python main.py research                walk-forward test of exit plans, the filter and a learned score -> Telegram
   python main.py run                     scan forever every N minutes (for a VPS/PC instead of GitHub Actions)
   python main.py zones SOL --tf 4h       buy/sell areas for a coin + chart
   python main.py backtest SOL --tf 4h --mode futures
@@ -91,6 +92,29 @@ def cmd_daily(cfg, a):
             text += f"\nLast scan: {last['utc']} UTC · {last['coins']} coins · {last['seconds']}s"
         alert.send(text, img)
     alert.send(futures_update(st, book, cfg), html=True)
+    return 0
+
+
+def cmd_research(cfg, a):
+    from engine.alerts import Alerter
+    from engine.research import analyse, collect, recommend, save, telegram_report
+    from engine.scanner import analyze
+    from engine.storage import Store
+    from engine.universe import load_universe
+    md = _md(cfg)
+    st = Store()
+    uni, _ = load_universe(cfg, md, st)
+    uni.sort(key=lambda c: c.get("rank") or 9999)
+    for c in uni:
+        c["src"] = c["spot_src"] if c["spot"] else "futures"
+    if a.only:
+        uni = [c for c in uni if c["symbol"] in {x.upper() for x in a.only}]
+    rows = collect(cfg, md, uni, _btc(md), analyze)
+    res, model = analyse(rows, cfg)
+    recs = recommend(res, cfg)
+    save(res, recs, model, rows)
+    st.save()
+    Alerter(cfg).send(telegram_report(res, recs, cfg), html=True)
     return 0
 
 
@@ -183,6 +207,7 @@ def main():
     dr = sub.add_parser("daily-report")
     dr.add_argument("--only", choices=["futures"], default=None, help="send only the futures paper update")
     sub.add_parser("run")
+    rs = sub.add_parser("research"); rs.add_argument("--only", nargs="*")
     z = sub.add_parser("zones"); z.add_argument("symbol"); z.add_argument("--tf", default="4h")
     b = sub.add_parser("backtest"); b.add_argument("symbol"); b.add_argument("--tf", default="4h")
     b.add_argument("--mode", default="futures", choices=["swing", "futures"])
@@ -190,7 +215,7 @@ def main():
     dm.add_argument("--telegram", action="store_true", help="also send the demo signals to Telegram (preview the format)")
     a = ap.parse_args()
     cfg = load_config(a.config)
-    fn = {"scan": cmd_scan, "daily-report": cmd_daily, "run": cmd_run, "zones": cmd_zones,
+    fn = {"scan": cmd_scan, "daily-report": cmd_daily, "run": cmd_run, "zones": cmd_zones, "research": cmd_research,
           "backtest": cmd_backtest, "demo": cmd_demo}[a.cmd]
     return fn(cfg, a) or 0
 

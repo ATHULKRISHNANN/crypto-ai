@@ -15,10 +15,10 @@ from .config import STATE_DIR
 
 SIGNAL_COLS = ["id", "created_utc", "bar_time", "symbol", "data_symbol", "exchange", "tf", "mode", "setup",
                "direction", "price", "stop", "tp1", "tp2", "score", "verified", "bt_n", "bt_win_rate",
-               "bt_pf", "bt_avg_r", "sent_to_telegram"]
+               "bt_pf", "bt_avg_r", "sent_to_telegram", "score_classic", "score_learned", "features"]
 TRADE_COLS = ["id", "signal_id", "symbol", "tf", "mode", "setup", "direction", "verified", "signal_bar",
               "entry_time", "entry", "stop", "tp1", "tp2", "exit_time", "exit_reason", "r", "pnl_usd",
-              "risk_usd", "equity_after", "bars", "mfe_r", "mae_r"]
+              "risk_usd", "equity_after", "bars", "mfe_r", "mae_r", "profile"]
 
 
 def _atomic_write(path, text):
@@ -60,6 +60,16 @@ class Store:
     def _append(self, name, cols, row):
         path = self.root / name
         new = not path.exists()
+        if not new:
+            with open(path, newline="", encoding="utf-8") as f:
+                header = next(csv.reader(f), [])
+            if header and header != cols and set(header) <= set(cols):
+                # new columns were added in a code update: rewrite the header, keep every row as it was
+                old = self._read(name)
+                with open(path, "w", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+                    w.writeheader()
+                    w.writerows(old)
         with open(path, "a", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
             if new:

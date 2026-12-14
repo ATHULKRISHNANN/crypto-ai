@@ -7,12 +7,15 @@ import time
 import pandas as pd
 
 from .alerts import Alerter
-from .backtest import backtest_setups, passes_gate
+import json
+
+from .backtest import backtest_setups, get_profile, passes_gate, targets
 from .charts import plot_signal
 from .indicators import add_indicators, btc_regime
 from .news import fetch_news, news_adjust, news_for
-from .paper import PaperBook, account_for
-from .signals import _f, detect_signals, invalidation, plain_story
+from .paper import PaperBook, account_for, shadow_account
+from .signals import _f, detect_signals, invalidation, plain_story, score_from
+from .config import STATE_DIR
 from .storage import Store
 from .zones import current_zones
 
@@ -144,6 +147,11 @@ class Scanner:
         self.alert = Alerter(cfg)
         self.paper = PaperBook(cfg, self.store)
         self.frames = {}
+        self.live_prof = get_profile(cfg)
+        try:
+            self.learned = json.loads((STATE_DIR / "research" / "score_weights.json").read_text())
+        except Exception:
+            self.learned = None
 
     # ------------------------------------------------------------------ helpers
     def _btc_regime(self):
@@ -278,7 +286,7 @@ class Scanner:
         events = self.paper.update(self._get_df)
         for account, text in events:
             print("[paper]", text)
-            if not account.endswith("_research") or cfg["paper"].get("notify_research"):
+            if account in ("swing", "futures") or (account.endswith("_research") and cfg["paper"].get("notify_research")):
                 self.alert.send(text)
         if watch and not first_run:
             self.alert.send("👀 WATCHLIST - price entered a strong zone (not an entry; wait for a confirmed signal)\n"
@@ -311,6 +319,10 @@ class Scanner:
         s.score = int(max(0, min(100, s.score + adj)))
         if s.score < cfg["scan"]["min_confluence"]:
             return 0, 0
+        tp1, tp2 = targets(s, self.live_prof)
+        s.tp1, s.tp2 = tp1, (tp2 if tp2 is not None else tp1)
+        if self.live_prof.get("tp2", "signal") != "signal":
+            s.tp2_note = "single target" if tp2 is None else f"{self.live_prof['tp2']}R ({self.live_prof['name']} exit plan)"
         sid = f"{coin['symbol']}-{tf}-{mode}-{s.setup}-{s.direction}-{s.time:%Y%m%d%H%M}"
         if not st.once("sig:" + sid):
             return 0, 0
@@ -321,6 +333,14 @@ class Scanner:
             pos = self.paper.open(account, s, {
                 "symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf, "verified": int(ok),
                 "signal_id": sid, "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))})
+        # shadow accounts: the same signal under every exit profile, to compare them on live data
+        for prof_name in cfg.get("exits", {}).get("profiles", {}):
+            acc = shadow_account(mode, prof_name)
+            if self.paper.can_open(acc, coin["symbol"])[0]:
+                self.paper.open(acc, s, {"symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf,
+                                         "verified": int(ok), "signal_id": sid,
+                                         "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
+                                profile=prof_name)
         to_tg = ok or cfg["backtest_gate"]["show_unverified"]
         st.add_signal({"id": sid, "created_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
                        "bar_time": str(s.time), "symbol": coin["symbol"], "data_symbol": dsym, "exchange": ex_id,
@@ -328,7 +348,9 @@ class Scanner:
                        "stop": s.stop, "tp1": s.tp1, "tp2": s.tp2, "score": s.score, "verified": int(ok),
                        "bt_n": stt.get("n", 0), "bt_win_rate": round(stt.get("win_rate", 0), 3),
                        "bt_pf": round(min(stt.get("profit_factor", 0), 99), 2), "bt_avg_r": round(stt.get("avg_r", 0), 3),
-                       "sent_to_telegram": int(bool(to_tg))})
+                       "sent_to_telegram": int(bool(to_tg)), "score_classic": s.score_classic,
+                       "score_learned": score_from(s.setup, s.features, {}, self.learned) if self.learned else "",
+                       "features": ";".join(sorted(s.features))})
         if not to_tg:
             return 0, int(pos is not None)
         mult = coin.get("fut_mult", 1) if (mode == "futures" and src != "futures") else 1

@@ -1,8 +1,9 @@
 """Trade simulation and statistics, in R-multiples (1R = distance from entry to stop).
 
 Rules (identical for every setup):
-  * entry at the OPEN of the bar after the signal (no same-bar fills)
-  * 50% off at TP1, stop moved to break-even, rest at TP2
+  * entry at the OPEN of the bar after the signal (no same-bar fills); skipped if that is more than
+    `exits.max_chase_r` R worse than the signal price (no chasing)
+  * exits follow an exit profile from config.yaml (TP1 share, break-even trigger, TP2 or trailing stop)
   * if stop and target are both inside one candle, the STOP is assumed first (conservative)
   * time exit at close after max_hold bars
   * fees + slippage on both sides; futures also pay funding while holding
@@ -33,10 +34,39 @@ class TradeResult:
     cancelled: str = ""    # non-empty = the trade never opened (reason)
 
 
-def simulate(sig, df, cfg, mode: str, tf: str, entry_idx=None, max_hold=None):
-    """entry_idx: bar whose OPEN is the fill. Default = the bar after the signal.
-    Paper trading passes the first bar that opened after the signal was actually seen."""
+def get_profile(cfg, name=None):
+    ex = cfg.get("exits", {})
+    name = name or ex.get("live_profile", "current")
+    prof = dict(ex.get("profiles", {}).get(name) or {"tp1_r": 1.0, "tp1_frac": 0.5, "be_after_r": 1.0, "tp2": "signal"})
+    prof["name"] = name
+    return prof
+
+
+def targets(sig, prof):
+    """TP1/TP2 prices for a signal under an exit profile (distances from the signal price)."""
+    risk = abs(sig.price - sig.stop)
+    d = 1 if sig.direction == "long" else -1
+    tp1 = sig.price + d * prof.get("tp1_r", 1.0) * risk if prof.get("tp1_r") != "signal" else sig.tp1
+    tp2 = prof.get("tp2", "signal")
+    if tp2 == "signal":
+        tp2 = sig.tp2
+    elif tp2 is None:
+        tp2 = None
+    else:
+        tp2 = sig.price + d * float(tp2) * risk
+    return tp1, tp2
+
+
+def simulate(sig, df, cfg, mode: str, tf: str, entry_idx=None, max_hold=None, profile=None):
+    """Replay one trade. Results are in R of the PLANNED risk (signal price to stop): the position is
+    sized when the alert goes out, so a fill nearer to / further from the stop changes the outcome
+    in dollars, which is exactly what R here measures.
+
+    entry_idx: bar whose OPEN is the fill. Default = the bar after the signal.
+    profile:   exit profile dict (see config.yaml `exits`); default = the live profile.
+    """
     r = cfg["risk"]
+    prof = profile or get_profile(cfg)
     n = len(df)
     e = sig.idx + 1 if entry_idx is None else entry_idx
     if e >= n:
@@ -44,47 +74,78 @@ def simulate(sig, df, cfg, mode: str, tf: str, entry_idx=None, max_hold=None):
     o, h, l, c = df["open"].values, df["high"].values, df["low"].values, df["close"].values
     entry = o[e]
     long = sig.direction == "long"
-    stop, tp1, tp2 = sig.stop, sig.tp1, sig.tp2
-    risk = (entry - stop) if long else (stop - entry)
+    d = 1 if long else -1
+    stop = sig.stop
+    plan = abs(sig.price - stop)
+    tp1, tp2 = targets(sig, prof)
     base = dict(signal_idx=sig.idx, entry_idx=e, exit_idx=e, direction=sig.direction, setup=sig.setup,
                 entry=entry, exit_reason="cancelled", r=0.0, bars=0, closed=True)
-    if risk <= 0:
+    if plan <= 0 or d * (entry - stop) <= 0:
         return TradeResult(**base, cancelled="price already beyond the stop at entry")
-    # gapped through the first target -> the setup is gone, we do not chase
-    if (long and entry >= tp1) or ((not long) and entry <= tp1):
+    if d * (entry - tp1) >= 0:
         return TradeResult(**base, cancelled="price ran past TP1 before entry")
+    chase = cfg.get("exits", {}).get("max_chase_r")
+    if chase is not None and d * (entry - sig.price) > chase * plan:
+        return TradeResult(**base, cancelled=f"price moved more than {chase}R away from the entry - not chasing")
     max_hold = max_hold or r["max_hold_bars"][mode]
+    frac1 = float(prof.get("tp1_frac", 0.5))
+    be_after = prof.get("be_after_r")
+    be_level = None if be_after is None else sig.price + d * float(be_after) * plan
+    trail = prof.get("trail_r")
     pos, realized, sl, tp1_hit = 1.0, 0.0, stop, False
+    peak = entry                         # best price seen on previous bars (for trailing)
     mfe = mae = 0.0
     reason, k = "time", e
     closed = False
     last = min(e + max_hold, n) - 1
     for k in range(e, last + 1):
-        fav = (h[k] - entry) if long else (entry - l[k])
-        adv = (entry - l[k]) if long else (h[k] - entry)
-        mfe, mae = max(mfe, fav / risk), max(mae, adv / risk)
-        if long:
-            if l[k] <= sl:
-                realized += pos * (sl - entry) / risk; pos = 0; reason = "stop" if not tp1_hit else "breakeven"; closed = True; break
-            if not tp1_hit and h[k] >= tp1:
-                realized += 0.5 * (tp1 - entry) / risk; pos = 0.5; tp1_hit = True; sl = entry
-            if tp1_hit and h[k] >= tp2:
-                realized += pos * (tp2 - entry) / risk; pos = 0; reason = "tp2"; closed = True; break
-        else:
-            if h[k] >= sl:
-                realized += pos * (entry - sl) / risk; pos = 0; reason = "stop" if not tp1_hit else "breakeven"; closed = True; break
-            if not tp1_hit and l[k] <= tp1:
-                realized += 0.5 * (entry - tp1) / risk; pos = 0.5; tp1_hit = True; sl = entry
-            if tp1_hit and l[k] <= tp2:
-                realized += pos * (entry - tp2) / risk; pos = 0; reason = "tp2"; closed = True; break
+        hi, lo = h[k], l[k]
+        fav_px, adv_px = (hi, lo) if long else (lo, hi)
+        mfe = max(mfe, d * (fav_px - entry) / plan)
+        mae = max(mae, d * (entry - adv_px) / plan)
+        # 1) stop first (conservative when stop and target share a candle)
+        if d * (adv_px - sl) <= 0:
+            realized += pos * d * (sl - entry) / plan
+            pos = 0
+            if not tp1_hit and d * (sl - entry) < 0:
+                reason = "stop"
+            elif d * (sl - entry) > 1e-12:
+                reason = "trail"            # trailing stop locked in profit
+            else:
+                reason = "breakeven"
+            closed = True
+            break
+        # 2) first target
+        if not tp1_hit and d * (fav_px - tp1) >= 0:
+            realized += frac1 * d * (tp1 - entry) / plan
+            pos = 1.0 - frac1
+            tp1_hit = True
+            if pos <= 1e-9:
+                reason, closed = "tp1", True
+                break
+        # 3) break-even move once price has travelled far enough
+        if be_level is not None and d * (fav_px - be_level) >= 0 and d * (sl - entry) < 0:
+            sl = entry
+        # 4) final target
+        if tp1_hit and tp2 is not None and d * (fav_px - tp2) >= 0:
+            realized += pos * d * (tp2 - entry) / plan
+            pos = 0
+            reason, closed = "tp2", True
+            break
+        # 5) trailing stop after TP1, using the best price up to and including this bar for NEXT bars
+        peak = max(peak, hi) if long else min(peak, lo)
+        if trail and tp1_hit:
+            cand = peak - d * float(trail) * plan
+            if d * (cand - sl) > 0:
+                sl = cand
     if pos > 0:
-        realized += pos * ((c[k] - entry) if long else (entry - c[k])) / risk
+        realized += pos * d * (c[k] - entry) / plan
         closed = (k - e + 1) >= max_hold
         reason = "time" if closed else "open"
     bars = k - e + 1
-    cost = (2 * r["fee_rate"][mode] + 2 * r["slippage_pct"]) * entry / risk
+    cost = (2 * r["fee_rate"][mode] + 2 * r["slippage_pct"]) * entry / plan
     if mode == "futures":
-        cost += r["funding_rate_per_8h"] * (bars * TF_HOURS.get(tf, 1) / 8) * entry / risk
+        cost += r["funding_rate_per_8h"] * (bars * TF_HOURS.get(tf, 1) / 8) * entry / plan
     return TradeResult(sig.idx, e, k, sig.direction, sig.setup, entry, reason, realized - cost, bars, closed,
                        tp1_hit, round(mfe, 3), round(mae, 3))
 
@@ -133,7 +194,7 @@ def passes_gate(st, cfg):
     return True, "passed"
 
 
-def backtest_setups(signals, df, cfg, mode, tf, min_score=0, exclude_from_idx=None):
+def backtest_setups(signals, df, cfg, mode, tf, min_score=0, exclude_from_idx=None, profile=None):
     """Simulate every historical signal; returns {(setup, direction): (stats, trades)}.
     Only signals at/above min_score are counted, so the stats match what the live
     filter would actually have sent."""
@@ -145,6 +206,6 @@ def backtest_setups(signals, df, cfg, mode, tf, min_score=0, exclude_from_idx=No
             continue
         if exclude_from_idx is not None and s.idx >= exclude_from_idx:
             continue
-        t = simulate(s, df, cfg, mode, tf)
+        t = simulate(s, df, cfg, mode, tf, profile=profile)
         out.setdefault((s.setup, s.direction), []).append(t)
     return {k: (stats(v), [t for t in v if t is not None and not t.cancelled]) for k, v in out.items()}

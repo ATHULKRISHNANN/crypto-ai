@@ -13,11 +13,21 @@ import time
 
 import pandas as pd
 
-from .backtest import simulate
+from .backtest import get_profile, simulate
 from .config import TF_HOURS
 from .signals import Signal, _f
 
 ACCOUNTS = ("swing", "futures", "swing_research", "futures_research")
+
+
+def shadow_account(mode, profile):
+    return f"shadow_{mode}_{profile}"
+
+
+def mode_of(account):
+    if account.startswith("shadow_"):
+        return account.split("_")[1]
+    return account.replace("_research", "")
 
 
 def fill_timeframe(tf):
@@ -33,7 +43,8 @@ class PaperBook:
         self.cfg = cfg
         self.p = cfg["paper"]
         self.store = store
-        self.book = store.load_paper({a: float(self.p["start_equity"]) for a in ACCOUNTS})
+        shadows = [shadow_account(m, pr) for m in ("swing", "futures") for pr in cfg.get("exits", {}).get("profiles", {})]
+        self.book = store.load_paper({a: float(self.p["start_equity"]) for a in list(ACCOUNTS) + shadows})
 
     # ------------------------------------------------------------------ limits
     def _roll_day(self, acct):
@@ -47,6 +58,8 @@ class PaperBook:
         pos = [p for p in self.book["positions"] if p["account"] == account]
         if any(p["symbol"] == symbol for p in pos):
             return False, "already holding this coin in this account"
+        if account.startswith("shadow_"):
+            return True, ""            # shadow accounts measure every signal; only one position per coin
         if time.time() < acct.get("paused_until", 0):
             return False, f"paused after {self.p['consecutive_loss_pause']} losses in a row"
         if len(pos) >= self.p["max_open_positions"]:
@@ -62,7 +75,7 @@ class PaperBook:
         return True, ""
 
     # ------------------------------------------------------------------ open
-    def open(self, account, sig, meta):
+    def open(self, account, sig, meta, profile=None):
         acct = self.book["accounts"][account]
         pid = self.book["next_id"]
         self.book["next_id"] += 1
@@ -71,7 +84,8 @@ class PaperBook:
             "risk_usd": round(acct["equity"] * self.p["risk_per_trade_pct"] / 100, 2),
             "signal_bar": str(sig.time), "detected_utc": meta["detected_utc"],
             "setup": sig.setup, "direction": sig.direction, "price": sig.price,
-            "stop": sig.stop, "tp1": sig.tp1, "tp2": sig.tp2, "score": sig.score, **meta,
+            "stop": sig.stop, "tp1": sig.tp1, "tp2": sig.tp2, "score": sig.score,
+            "profile": profile or get_profile(self.cfg)["name"], **meta,
         }
         self.book["positions"].append(pos)
         return pos
@@ -99,9 +113,10 @@ class PaperBook:
             eidx = df.index.get_loc(after[0])
             sig = Signal(idx=eidx - 1, time=pd.Timestamp(p["signal_bar"]), setup=p["setup"], direction=p["direction"],
                          price=p["price"], stop=p["stop"], tp1=p["tp1"], tp2=p["tp2"], tp2_note="", atr=0, score=p["score"])
-            mode = p["account"].replace("_research", "")
+            mode = mode_of(p["account"])
             max_hold = int(self.cfg["risk"]["max_hold_bars"][mode] * TF_HOURS[p["tf"]] / TF_HOURS[ftf])
-            t = simulate(sig, df, self.cfg, mode, ftf, entry_idx=eidx, max_hold=max_hold)
+            t = simulate(sig, df, self.cfg, mode, ftf, entry_idx=eidx, max_hold=max_hold,
+                         profile=get_profile(self.cfg, p.get("profile", "current")))
             if t is None:
                 keep.append(p)
                 continue
@@ -131,15 +146,14 @@ class PaperBook:
     def _msg(self, p, text):
         return (p["account"], text)
 
+    def account_stats(self, prefix):
+        return {a: v for a, v in self.book["accounts"].items() if a.startswith(prefix)}
+
     def _close(self, p, t, df, cancelled=False):
         acct = self.book["accounts"][p["account"]]
-        # Size is fixed when the signal is sent (risk_usd / planned risk). If the fill lands closer to
-        # or further from the stop than the signal price, the real loss/gain scales with that, so R is
-        # measured against the PLANNED risk - never inflated by a fill that happens to sit near the stop.
-        planned = abs(float(p["price"]) - float(p["stop"]))
-        actual = abs(float(t.entry) - float(p["stop"]))
-        k = actual / planned if planned > 0 else 1.0
-        r_plan = 0.0 if cancelled else t.r * k
+        # simulate() already measures R against the PLANNED risk (size fixed when the alert went out)
+        k = 1.0
+        r_plan = 0.0 if cancelled else t.r
         pnl = r_plan * p["risk_usd"]
         if not cancelled:
             acct["equity"] = round(acct["equity"] + pnl, 2)
@@ -160,6 +174,7 @@ class PaperBook:
             "exit_reason": "cancelled" if cancelled else t.exit_reason,
             "r": round(r_plan, 4), "pnl_usd": round(pnl, 2), "risk_usd": p["risk_usd"],
             "equity_after": acct["equity"], "bars": t.bars, "mfe_r": round(t.mfe_r * k, 3), "mae_r": round(t.mae_r * k, 3),
+            "profile": p.get("profile", ""),
         })
         return pnl, acct["equity"]
 

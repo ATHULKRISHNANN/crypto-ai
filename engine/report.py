@@ -241,5 +241,18 @@ def futures_update(store, book, cfg):
           (f"{rs_['n']} trades · win {rs_['wr']:.0%} · {rs_['total']:+.1f}R - "
            + ("the filter is helping" if s and rs_["avg"] < s["avg"] else "compare with the verified account above"))
           if rs_ else "No closed trades yet."]
+    # shadow accounts: every exit plan on the same live signals
+    live = cfg.get("exits", {}).get("live_profile", "current")
+    sh = []
+    for name in cfg.get("exits", {}).get("profiles", {}):
+        rs_sh = [float(t["r"]) for t in store.trades() if t["mode"] == f"shadow_futures_{name}" and t["exit_reason"] != "cancelled"]
+        st_sh = _stats(rs_sh)
+        sh.append((name, st_sh))
+    if any(x[1] for x in sh):
+        L += ["", "<b>🧪 Exit plans on the same live signals (shadow paper)</b>", "<pre>"
+              + "\n".join([f"{'plan':<11}{'trades':>7}{'win':>6}{'avg R':>8}{'total':>8}"]
+                          + [f"{n[:10]:<11}{s_['n']:>7}{s_['wr']:>6.0%}{s_['avg']:>+8.2f}{s_['total']:>+8.1f}" + (" ◀" if n == live else "")
+                             for n, s_ in sorted(sh, key=lambda x: -(x[1]["avg"] if x[1] else -9)) if s_])
+              + "</pre>", "<i>◀ = plan used for your alerts. Switch only when this AND the research results agree.</i>"]
     L += ["", "<i>Paper trading only - no real money. Not financial advice.</i>"]
     return "\n".join(L)

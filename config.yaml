@@ -84,6 +84,44 @@ risk:
   max_leverage: 10
   maintenance_margin: 0.005
 
+exits:
+  # How trades are managed after entry. Every profile below is backtested by the research
+  # workflow and paper-traded in shadow accounts on the same live signals; switch
+  # `live_profile` once one proves better out-of-sample AND in shadow paper trading.
+  live_profile: current
+  max_chase_r: 0.3           # skip the fill if price is already more than 0.3R worse than the signal price
+  profiles:
+    current:    {tp1_r: 1.0, tp1_frac: 0.5, be_after_r: 1.0, tp2: signal}   # 50% at 1R, stop to entry, rest at next zone / 2.5R
+    tp2_1_5:    {tp1_r: 1.0, tp1_frac: 0.5, be_after_r: 1.0, tp2: 1.5}      # closer final target
+    late_be:    {tp1_r: 1.0, tp1_frac: 0.5, be_after_r: 1.3, tp2: 2.0}      # give the trade room before break-even
+    trail:      {tp1_r: 1.0, tp1_frac: 0.5, be_after_r: null, trail_r: 0.8, tp2: 4.0}  # trail 0.8R behind the best price
+    single_1_2: {tp1_r: 1.2, tp1_frac: 1.0, be_after_r: null, tp2: null}    # all out at 1.2R
+
+score:
+  mode: classic              # classic = hand-set weights; learned = weights fitted by the research workflow
+  weights:                   # classic weights (points added to the setup's base score)
+    trend_align: 15
+    counter_trend: -10
+    structure_align: 10
+    vol_2x: 10
+    vol_1_5x: 5
+    rsi_momentum: 5
+    rsi_extreme: -10
+    rsi_supportive: 5
+    squeeze: 10
+    zone_strong: 10
+    btc_align: 10
+    btc_against: -15
+    equal_levels: 10
+    sweep_volume: 5
+    extended: 0              # price stretched far from EMA20 in the trade direction (late entry)
+    big_prior_move: 0        # large move in the trade direction over the last 10 candles
+
+research:
+  train_fraction: 0.7        # first 70% of each coin's history to learn on, last 30% held out
+  futures_coins: 30
+  swing_coins: 100
+
 backtest_gate:               # a live signal is only sent if ITS OWN history passes this
   min_trades: 15             # fewer trades than this = too easy to "pass" by luck
   min_profit_factor: 1.3

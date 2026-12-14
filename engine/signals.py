@@ -30,6 +30,37 @@ BASE_SCORE = {"breakout": 40, "breakdown": 40, "breakout_retest": 45, "breakdown
               "support_bounce": 40, "resistance_reject": 40, "bull_sweep": 45, "bear_sweep": 45}
 
 
+DEFAULT_WEIGHTS = {"trend_align": 15, "counter_trend": -10, "structure_align": 10, "vol_2x": 10, "vol_1_5x": 5,
+                   "rsi_momentum": 5, "rsi_extreme": -10, "rsi_supportive": 5, "squeeze": 10, "zone_strong": 10,
+                   "btc_align": 10, "btc_against": -15, "equal_levels": 10, "sweep_volume": 5,
+                   "extended": 0, "big_prior_move": 0}
+FEATURES = list(DEFAULT_WEIGHTS)
+
+
+def active_weights(cfg):
+    """(classic weights, learned model or None). Learned weights come from the research workflow."""
+    sc = cfg.get("score", {})
+    w = {**DEFAULT_WEIGHTS, **(sc.get("weights") or {})}
+    learned = None
+    if sc.get("mode") == "learned":
+        try:
+            import json
+            from .config import STATE_DIR
+            learned = json.loads((STATE_DIR / "research" / "score_weights.json").read_text())
+        except Exception as e:
+            print(f"[score] learned weights unavailable, using classic: {e}")
+    return w, learned
+
+
+def score_from(setup, f, weights, learned):
+    if learned:
+        pts = learned.get("intercept", 50) + learned.get("setup", {}).get(setup, 0)
+        pts += sum(learned["weights"].get(k, 0) * v for k, v in f.items())
+    else:
+        pts = BASE_SCORE[setup] + sum(weights.get(k, 0) * v for k, v in f.items())
+    return int(max(0, min(100, round(pts))))
+
+
 @dataclass
 class Signal:
     idx: int
@@ -52,6 +83,8 @@ class Signal:
     against: list = field(default_factory=list)
     level: float = None       # the key price: broken level, swept level or zone edge
     volr: float = 1.0         # signal candle volume vs 20-bar average
+    features: dict = field(default_factory=dict)
+    score_classic: int = 0
 
     @property
     def risk(self):
@@ -78,7 +111,8 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
         return []
     o, h, l, c, v = (df[k].values for k in ("open", "high", "low", "close", "volume"))
     at, vs = df["atr"].values, df["vol_sma"].values
-    e50, e200, rs, bbp = df["ema50"].values, df["ema200"].values, df["rsi"].values, df["bbw_pct"].values
+    e20, e50, e200, rs, bbp = df["ema20"].values, df["ema50"].values, df["ema200"].values, df["rsi"].values, df["bbw_pct"].values
+    weights, learned = active_weights(cfg)
     times = df.index
 
     # BTC regime aligned to each bar (only daily closes already known)
@@ -232,37 +266,49 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
             risk = max(risk, 0.3 * A)
             stop = c[i] - risk if d == "long" else c[i] + risk
             reasons, against = list(ex), []
-            score = BASE_SCORE[setup] + sc
+            f = {}
             up_trend = e50[i] > e200[i] and c[i] > e200[i]
             dn_trend = e50[i] < e200[i] and c[i] < e200[i]
+            dsign = 1 if d == "long" else -1
             if (d == "long" and up_trend) or (d == "short" and dn_trend):
-                score += 15; reasons.append("Trend aligned: EMA50 " + (">" if d == "long" else "<") + " EMA200 and price on the right side of EMA200")
+                f["trend_align"] = 1; reasons.append("Trend aligned: EMA50 " + (">" if d == "long" else "<") + " EMA200 and price on the right side of EMA200")
             elif (d == "long" and dn_trend) or (d == "short" and up_trend):
-                score -= 10; against.append("Counter-trend: the bigger trend (EMA50/EMA200) points the other way")
+                f["counter_trend"] = 1; against.append("Counter-trend: the bigger trend (EMA50/EMA200) points the other way")
             if (d == "long" and trend == "uptrend") or (d == "short" and trend == "downtrend"):
-                score += 10; reasons.append(f"Market structure: {'higher highs + higher lows' if d == 'long' else 'lower highs + lower lows'}")
+                f["structure_align"] = 1; reasons.append(f"Market structure: {'higher highs + higher lows' if d == 'long' else 'lower highs + lower lows'}")
             if volr >= 2:
-                score += 10
+                f["vol_2x"] = 1
             elif volr >= 1.5:
-                score += 5
+                f["vol_1_5x"] = 1
             if setup in ("breakout", "breakout_retest"):
-                if 55 <= rs[i] <= 75: score += 5; reasons.append(f"RSI {rs[i]:.0f}: strong momentum, not yet overbought")
-                if rs[i] > 80: score -= 10; against.append(f"RSI {rs[i]:.0f} is overbought - risk of chasing the move")
+                if 55 <= rs[i] <= 75: f["rsi_momentum"] = 1; reasons.append(f"RSI {rs[i]:.0f}: strong momentum, not yet overbought")
+                if rs[i] > 80: f["rsi_extreme"] = 1; against.append(f"RSI {rs[i]:.0f} is overbought - risk of chasing the move")
             if setup in ("breakdown", "breakdown_retest"):
-                if 25 <= rs[i] <= 45: score += 5; reasons.append(f"RSI {rs[i]:.0f}: bearish momentum, not yet oversold")
-                if rs[i] < 20: score -= 10; against.append(f"RSI {rs[i]:.0f} is oversold - risk of a sharp bounce against the short")
+                if 25 <= rs[i] <= 45: f["rsi_momentum"] = 1; reasons.append(f"RSI {rs[i]:.0f}: bearish momentum, not yet oversold")
+                if rs[i] < 20: f["rsi_extreme"] = 1; against.append(f"RSI {rs[i]:.0f} is oversold - risk of a sharp bounce against the short")
             if setup in ("support_bounce", "bull_sweep") and rs[i] < 40:
-                score += 5; reasons.append(f"RSI {rs[i]:.0f}: oversold area supports a bounce")
+                f["rsi_supportive"] = 1; reasons.append(f"RSI {rs[i]:.0f}: oversold area supports a bounce")
             if setup in ("resistance_reject", "bear_sweep") and rs[i] > 60:
-                score += 5; reasons.append(f"RSI {rs[i]:.0f}: overbought area supports a rejection")
+                f["rsi_supportive"] = 1; reasons.append(f"RSI {rs[i]:.0f}: overbought area supports a rejection")
+            if any("squeeze" in x for x in ex):
+                f["squeeze"] = 1
+            if any("equal-" in x for x in ex):
+                f["equal_levels"] = 1
+            if setup in ("bull_sweep", "bear_sweep") and volr >= 1.3:
+                f["sweep_volume"] = 1
             if z is not None and z.touches >= 3:
-                score += 10
+                f["zone_strong"] = 1
             if reg[i] != 0 and not is_btc:
                 if (d == "long" and reg[i] == 1) or (d == "short" and reg[i] == -1):
-                    score += 10; reasons.append("BTC market regime agrees (" + ("bullish" if reg[i] == 1 else "bearish") + ")")
+                    f["btc_align"] = 1; reasons.append("BTC market regime agrees (" + ("bullish" if reg[i] == 1 else "bearish") + ")")
                 else:
-                    score -= 15; against.append("Bitcoin's trend is against this trade (BTC is " + ("bullish" if reg[i] == 1 else "bearish") + ")")
-
+                    f["btc_against"] = 1; against.append("Bitcoin's trend is against this trade (BTC is " + ("bullish" if reg[i] == 1 else "bearish") + ")")
+            # late-entry markers: price already stretched in the trade direction
+            if np.isfinite(e20[i]) and dsign * (c[i] - e20[i]) > 1.5 * A:
+                f["extended"] = 1; against.append(f"Price is already {abs(c[i] - e20[i]) / A:.1f} ATR from its 20-EMA - the move may be stretched")
+            if i >= 10 and dsign * (c[i] - c[i - 10]) > 3 * A:
+                f["big_prior_move"] = 1; against.append("Large move in this direction over the last 10 candles - risk of a late entry")
+            score = score_from(setup, f, weights, learned)
             # targets
             tp1 = c[i] + r["tp1_r"] * risk if d == "long" else c[i] - r["tp1_r"] * risk
             tp2 = c[i] + r["tp2_r"] * risk if d == "long" else c[i] - r["tp2_r"] * risk
@@ -280,7 +326,8 @@ def detect_signals(df: pd.DataFrame, cfg: dict, btc_reg: pd.Series = None, is_bt
             s = Signal(idx=i, time=times[i], setup=setup, direction=d, price=c[i], stop=stop, tp1=tp1, tp2=tp2,
                        tp2_note=note, atr=A, score=int(max(0, min(100, score))), reasons=reasons,
                        zone=(z.low, z.high) if z is not None else None, supports=sup, resistances=res,
-                       trend=trend, btc_regime=int(reg[i]), against=against, level=float(lvl), volr=float(volr))
+                       trend=trend, btc_regime=int(reg[i]), against=against, level=float(lvl), volr=float(volr),
+                       features=f, score_classic=int(max(0, min(100, score_from(setup, f, cfg.get("score", {}).get("weights", DEFAULT_WEIGHTS), None)))))
             if d not in best or s.score > best[d].score:
                 best[d] = s
         for d, s in best.items():
