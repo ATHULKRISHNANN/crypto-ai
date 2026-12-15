@@ -82,21 +82,21 @@
    "paused_until": 0
   },
   "shadow_futures_current": {
-   "equity": 9994.84,
+   "equity": 10040.29,
    "start": 10000.0,
    "peak": 10071.5,
    "day": "2026-12-15",
    "day_start": 10000.78,
-   "consec_losses": 2,
+   "consec_losses": 0,
    "paused_until": 1797346778.866847
   },
   "shadow_futures_tp2_1_5": {
-   "equity": 10036.97,
+   "equity": 10081.89,
    "start": 10000.0,
    "peak": 10114.08,
    "day": "2026-12-15",
    "day_start": 10059.44,
-   "consec_losses": 2,
+   "consec_losses": 0,
    "paused_until": 1797317997.5275722
   },
   "shadow_futures_late_be": {
@@ -798,56 +798,6 @@
    "verified": 1,
    "signal_id": "SHIB-4h-futures-breakdown-short-202612141600",
    "entry": 3.19e-06,
-   "entry_time": "2026-12-14 21:00:00"
-  },
-  {
-   "id": 281,
-   "account": "shadow_futures_current",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 48.63,
-   "signal_bar": "2026-12-14 16:00:00",
-   "detected_utc": "2026-12-14 20:59:10",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.03698,
-   "stop": 0.038576554678672555,
-   "tp1": 0.03538344532132744,
-   "tp2": 0.03454,
-   "score": 70,
-   "profile": "current",
-   "symbol": "CRO",
-   "data_symbol": "CRO/USDT",
-   "source": "spot2",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "CRO-4h-futures-resistance_reject-short-202612141600",
-   "entry": 0.03653,
-   "entry_time": "2026-12-14 21:00:00"
-  },
-  {
-   "id": 282,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 48.8,
-   "signal_bar": "2026-12-14 16:00:00",
-   "detected_utc": "2026-12-14 20:59:10",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.03698,
-   "stop": 0.038576554678672555,
-   "tp1": 0.03538344532132744,
-   "tp2": 0.03454,
-   "score": 70,
-   "profile": "tp2_1_5",
-   "symbol": "CRO",
-   "data_symbol": "CRO/USDT",
-   "source": "spot2",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "CRO-4h-futures-resistance_reject-short-202612141600",
-   "entry": 0.03653,
    "entry_time": "2026-12-14 21:00:00"
   },
   {
@@ -1828,7 +1778,7 @@
   {
    "id": 340,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.11,
    "signal_bar": "2026-12-15 01:00:00",
@@ -1846,7 +1796,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-breakdown_retest-short-202612150100"
+   "signal_id": "BNB-1h-futures-breakdown_retest-short-202612150100",
+   "entry": 433.38,
+   "entry_time": "2026-12-15 03:00:00"
   }
  ],
  "next_id": 341
