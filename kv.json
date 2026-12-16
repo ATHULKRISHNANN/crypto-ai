@@ -2,661 +2,661 @@
  "cg_top": [
   {
    "id": "bitcoin",
-   "mcap": 907014711370,
+   "mcap": 883865396891,
    "name": "Bitcoin",
    "rank": 1,
    "symbol": "BTC"
   },
   {
    "id": "ethereum",
-   "mcap": 172294332737,
+   "mcap": 165657579152,
    "name": "Ethereum",
-   "rank": 2,
+   "rank": 3,
    "symbol": "ETH"
   },
   {
    "id": "binancecoin",
-   "mcap": 57274676619,
+   "mcap": 56426481598,
    "name": "BNB",
    "rank": 5,
    "symbol": "BNB"
   },
   {
    "id": "ripple",
-   "mcap": 47601045886,
+   "mcap": 46708406070,
    "name": "XRP",
    "rank": 6,
    "symbol": "XRP"
   },
   {
    "id": "solana",
-   "mcap": 33321895973,
+   "mcap": 32355352562,
    "name": "Solana",
    "rank": 7,
    "symbol": "SOL"
   },
   {
    "id": "tron",
-   "mcap": 26762202549,
+   "mcap": 26637619773,
    "name": "TRON",
    "rank": 9,
    "symbol": "TRX"
   },
   {
    "id": "hyperliquid",
-   "mcap": 15102823591,
+   "mcap": 14956172126,
    "name": "Hyperliquid",
    "rank": 10,
    "symbol": "HYPE"
   },
   {
    "id": "zcash",
-   "mcap": 10783810463,
+   "mcap": 11022031003,
    "name": "Zcash",
    "rank": 11,
    "symbol": "ZEC"
   },
   {
    "id": "leo-token",
-   "mcap": 8714034611,
+   "mcap": 8467440878,
    "name": "LEO Token",
    "rank": 12,
    "symbol": "LEO"
   },
   {
    "id": "dogecoin",
-   "mcap": 7043789807,
+   "mcap": 6908586404,
    "name": "Dogecoin",
    "rank": 14,
    "symbol": "DOGE"
   },
   {
    "id": "monero",
-   "mcap": 6740664054,
+   "mcap": 6471498627,
    "name": "Monero",
    "rank": 15,
    "symbol": "XMR"
   },
   {
    "id": "whitebit",
-   "mcap": 5542435380,
+   "mcap": 5376602851,
    "name": "WhiteBIT Coin",
    "rank": 16,
    "symbol": "WBT"
   },
   {
    "id": "chainlink",
-   "mcap": 5395828008,
+   "mcap": 5312423182,
    "name": "Chainlink",
    "rank": 17,
    "symbol": "LINK"
   },
   {
    "id": "cardano",
-   "mcap": 4584462084,
+   "mcap": 4508706278,
    "name": "Cardano",
    "rank": 19,
    "symbol": "ADA"
   },
   {
    "id": "stellar",
-   "mcap": 4173240249,
+   "mcap": 4032733519,
    "name": "Stellar",
    "rank": 21,
    "symbol": "XLM"
   },
   {
    "id": "bitcoin-cash",
-   "mcap": 3671702298,
+   "mcap": 3529273094,
    "name": "Bitcoin Cash",
    "rank": 22,
    "symbol": "BCH"
   },
   {
    "id": "litecoin",
-   "mcap": 3325120098,
+   "mcap": 3125572767,
    "name": "Litecoin",
    "rank": 23,
    "symbol": "LTC"
   },
   {
    "id": "near",
-   "mcap": 3060874043,
+   "mcap": 2939108510,
    "name": "NEAR Protocol",
-   "rank": 24,
+   "rank": 25,
    "symbol": "NEAR"
   },
   {
    "id": "canton-network",
-   "mcap": 2980647796,
+   "mcap": 2898647284,
    "name": "Canton",
-   "rank": 25,
+   "rank": 26,
    "symbol": "CC"
   },
   {
    "id": "avalanche-2",
-   "mcap": 2508651218,
+   "mcap": 2527399549,
    "name": "Avalanche",
-   "rank": 31,
+   "rank": 30,
    "symbol": "AVAX"
   },
   {
    "id": "bitway",
-   "mcap": 2431336498,
+   "mcap": 2403130674,
    "name": "Bitway",
    "rank": 32,
    "symbol": "BTW"
   },
   {
    "id": "uniswap",
-   "mcap": 2330217292,
+   "mcap": 2314625220,
    "name": "Uniswap",
-   "rank": 34,
+   "rank": 36,
    "symbol": "UNI"
   },
   {
    "id": "sui",
-   "mcap": 2229487930,
+   "mcap": 2194330099,
    "name": "Sui",
    "rank": 37,
    "symbol": "SUI"
   },
   {
    "id": "the-open-network",
-   "mcap": 2083184172,
+   "mcap": 2150165665,
    "name": "Gram (prev. Toncoin)",
    "rank": 38,
    "symbol": "GRAM"
   },
   {
    "id": "hedera-hashgraph",
-   "mcap": 2051736207,
+   "mcap": 1973064337,
    "name": "Hedera",
-   "rank": 39,
+   "rank": 40,
    "symbol": "HBAR"
   },
   {
    "id": "shiba-inu",
-   "mcap": 1863696876,
+   "mcap": 1810086215,
    "name": "Shiba Inu",
    "rank": 41,
    "symbol": "SHIB"
   },
   {
    "id": "bittensor",
-   "mcap": 1768865132,
+   "mcap": 1762739015,
    "name": "Bittensor",
    "rank": 42,
    "symbol": "TAO"
   },
   {
    "id": "crypto-com-chain",
-   "mcap": 1750109162,
+   "mcap": 1752202551,
    "name": "Cronos",
    "rank": 43,
    "symbol": "CRO"
   },
   {
    "id": "united-stables",
-   "mcap": 1742244275,
+   "mcap": 1747366303,
    "name": "United Stables",
    "rank": 44,
    "symbol": "U"
   },
   {
    "id": "okb",
-   "mcap": 1687956277,
+   "mcap": 1649338575,
    "name": "OKB",
    "rank": 45,
    "symbol": "OKB"
   },
   {
    "id": "quant-network",
-   "mcap": 1658969627,
+   "mcap": 1624296563,
    "name": "Quant",
    "rank": 46,
    "symbol": "QNT"
   },
   {
    "id": "pepe",
-   "mcap": 1487429390,
+   "mcap": 1514407182,
    "name": "Pepe",
-   "rank": 50,
+   "rank": 48,
    "symbol": "PEPE"
   },
   {
-   "id": "aave",
-   "mcap": 1354005241,
-   "name": "Aave",
+   "id": "ethena",
+   "mcap": 1372128883,
+   "name": "Ethena",
    "rank": 52,
-   "symbol": "AAVE"
+   "symbol": "ENA"
   },
   {
    "id": "bfusd",
-   "mcap": 1317883979,
+   "mcap": 1317889811,
    "name": "BFUSD",
    "rank": 53,
    "symbol": "BFUSD"
   },
   {
-   "id": "ethena",
-   "mcap": 1317646459,
-   "name": "Ethena",
+   "id": "aave",
+   "mcap": 1315661919,
+   "name": "Aave",
    "rank": 54,
-   "symbol": "ENA"
-  },
-  {
-   "id": "just",
-   "mcap": 1270177505,
-   "name": "JUST",
-   "rank": 55,
-   "symbol": "JST"
-  },
-  {
-   "id": "memecore",
-   "mcap": 1261876463,
-   "name": "MemeCore",
-   "rank": 56,
-   "symbol": "M"
+   "symbol": "AAVE"
   },
   {
    "id": "pieverse",
-   "mcap": 1224791857,
+   "mcap": 1309322129,
    "name": "Pieverse",
-   "rank": 57,
+   "rank": 55,
    "symbol": "PIEVERSE"
   },
   {
+   "id": "just",
+   "mcap": 1274383559,
+   "name": "JUST",
+   "rank": 56,
+   "symbol": "JST"
+  },
+  {
    "id": "venice-token",
-   "mcap": 1193990081,
+   "mcap": 1223594975,
    "name": "Venice Token",
-   "rank": 58,
+   "rank": 57,
    "symbol": "VVV"
   },
   {
+   "id": "usdgo",
+   "mcap": 1213021269,
+   "name": "USDGO",
+   "rank": 58,
+   "symbol": "USDGO"
+  },
+  {
    "id": "rain",
-   "mcap": 1192803634,
+   "mcap": 1188704360,
    "name": "Rain",
    "rank": 59,
    "symbol": "RAIN"
   },
   {
-   "id": "usdgo",
-   "mcap": 1175649539,
-   "name": "USDGO",
+   "id": "memecore",
+   "mcap": 1186527518,
+   "name": "MemeCore",
    "rank": 60,
-   "symbol": "USDGO"
+   "symbol": "M"
   },
   {
    "id": "htx-dao",
-   "mcap": 1164867486,
+   "mcap": 1161202618,
    "name": "HTX DAO",
    "rank": 61,
    "symbol": "HTX"
   },
   {
    "id": "aster-2",
-   "mcap": 1000083625,
+   "mcap": 989176880,
    "name": "Aster",
    "rank": 62,
    "symbol": "ASTER"
   },
   {
-   "id": "sky",
-   "mcap": 991259481,
-   "name": "Sky",
-   "rank": 63,
-   "symbol": "SKY"
-  },
-  {
    "id": "ondo-finance",
-   "mcap": 979926816,
+   "mcap": 966746923,
    "name": "Ondo",
-   "rank": 64,
+   "rank": 63,
    "symbol": "ONDO"
   },
   {
+   "id": "sky",
+   "mcap": 965637885,
+   "name": "Sky",
+   "rank": 64,
+   "symbol": "SKY"
+  },
+  {
    "id": "morpho",
-   "mcap": 950727347,
+   "mcap": 948192078,
    "name": "Morpho",
    "rank": 65,
    "symbol": "MORPHO"
   },
   {
    "id": "polkadot",
-   "mcap": 937902346,
+   "mcap": 908552202,
    "name": "Polkadot",
    "rank": 66,
    "symbol": "DOT"
   },
   {
    "id": "algorand",
-   "mcap": 904055614,
+   "mcap": 877146247,
    "name": "Algorand",
    "rank": 67,
    "symbol": "ALGO"
   },
   {
    "id": "bitget-token",
-   "mcap": 851629668,
+   "mcap": 837375826,
    "name": "Bitget Token",
    "rank": 68,
    "symbol": "BGB"
   },
   {
    "id": "pump-fun",
-   "mcap": 815117242,
+   "mcap": 829477726,
    "name": "Pump.fun",
    "rank": 69,
    "symbol": "PUMP"
   },
   {
    "id": "internet-computer",
-   "mcap": 806768763,
+   "mcap": 762967203,
    "name": "Internet Computer",
-   "rank": 70,
+   "rank": 71,
    "symbol": "ICP"
   },
   {
-   "id": "ethereum-classic",
-   "mcap": 740257867,
-   "name": "Ethereum Classic",
-   "rank": 72,
-   "symbol": "ETC"
-  },
-  {
    "id": "worldcoin-wld",
-   "mcap": 723124820,
+   "mcap": 732448449,
    "name": "Worldcoin",
-   "rank": 73,
+   "rank": 72,
    "symbol": "WLD"
   },
   {
    "id": "gatechain-token",
-   "mcap": 716427330,
+   "mcap": 709753830,
    "name": "Gate",
-   "rank": 74,
+   "rank": 73,
    "symbol": "GT"
   },
   {
    "id": "gho",
-   "mcap": 709063116,
+   "mcap": 709080967,
    "name": "GHO",
-   "rank": 76,
+   "rank": 74,
    "symbol": "GHO"
   },
   {
+   "id": "ethereum-classic",
+   "mcap": 705678210,
+   "name": "Ethereum Classic",
+   "rank": 75,
+   "symbol": "ETC"
+  },
+  {
    "id": "arbitrum",
-   "mcap": 695240529,
+   "mcap": 701554253,
    "name": "Arbitrum",
    "rank": 77,
    "symbol": "ARB"
   },
   {
-   "id": "mantle",
-   "mcap": 676026385,
-   "name": "Mantle",
-   "rank": 78,
-   "symbol": "MNT"
-  },
-  {
    "id": "pearl-2",
-   "mcap": 665758738,
+   "mcap": 663954296,
    "name": "Pearl",
-   "rank": 79,
+   "rank": 78,
    "symbol": "PEARL"
   },
   {
+   "id": "mantle",
+   "mcap": 649488542,
+   "name": "Mantle",
+   "rank": 79,
+   "symbol": "MNT"
+  },
+  {
    "id": "polygon-ecosystem-token",
-   "mcap": 616124345,
+   "mcap": 613800503,
    "name": "POL (ex-MATIC)",
-   "rank": 80,
+   "rank": 81,
    "symbol": "POL"
   },
   {
-   "id": "pi-network",
-   "mcap": 613876725,
-   "name": "Pi Network",
-   "rank": 82,
-   "symbol": "PI"
-  },
-  {
    "id": "kaspa",
-   "mcap": 612944919,
+   "mcap": 613534610,
    "name": "Kaspa",
-   "rank": 83,
+   "rank": 82,
    "symbol": "KAS"
   },
   {
    "id": "jupiter-exchange-solana",
-   "mcap": 612074911,
+   "mcap": 602918280,
    "name": "Jupiter",
-   "rank": 84,
+   "rank": 83,
    "symbol": "JUP"
   },
   {
-   "id": "midnight-3",
-   "mcap": 570584856,
-   "name": "Midnight",
+   "id": "pi-network",
+   "mcap": 589654297,
+   "name": "Pi Network",
+   "rank": 84,
+   "symbol": "PI"
+  },
+  {
+   "id": "lighter",
+   "mcap": 575274617,
+   "name": "Lighter",
    "rank": 85,
-   "symbol": "NIGHT"
+   "symbol": "LIT"
   },
   {
    "id": "render-token",
-   "mcap": 545536136,
+   "mcap": 545743481,
    "name": "Render",
    "rank": 86,
    "symbol": "RENDER"
   },
   {
-   "id": "lighter",
-   "mcap": 544540431,
-   "name": "Lighter",
-   "rank": 87,
-   "symbol": "LIT"
-  },
-  {
    "id": "beldex",
-   "mcap": 543207226,
+   "mcap": 543987193,
    "name": "Beldex",
-   "rank": 88,
+   "rank": 87,
    "symbol": "BDX"
   },
   {
+   "id": "midnight-3",
+   "mcap": 532709615,
+   "name": "Midnight",
+   "rank": 89,
+   "symbol": "NIGHT"
+  },
+  {
    "id": "nexo",
-   "mcap": 519023167,
+   "mcap": 509066844,
    "name": "NEXO",
    "rank": 91,
    "symbol": "NEXO"
   },
   {
    "id": "cosmos",
-   "mcap": 506434379,
+   "mcap": 507580008,
    "name": "Cosmos Hub",
    "rank": 92,
    "symbol": "ATOM"
   },
   {
-   "id": "xdce-crowd-sale",
-   "mcap": 479015687,
-   "name": "XDC Network",
-   "rank": 95,
-   "symbol": "XDC"
-  },
-  {
    "id": "bianrensheng",
-   "mcap": 478526506,
+   "mcap": 479217187,
    "name": "\u5e01\u5b89\u4eba\u751f (BinanceLife)",
    "rank": 94,
    "symbol": "\u5e01\u5b89\u4eba\u751f"
   },
   {
    "id": "injective-protocol",
-   "mcap": 477244153,
+   "mcap": 471658417,
    "name": "Injective",
-   "rank": 96,
+   "rank": 95,
    "symbol": "INJ"
   },
   {
+   "id": "xdce-crowd-sale",
+   "mcap": 469048503,
+   "name": "XDC Network",
+   "rank": 96,
+   "symbol": "XDC"
+  },
+  {
    "id": "pancakeswap-token",
-   "mcap": 444620666,
+   "mcap": 459143515,
    "name": "PancakeSwap",
    "rank": 98,
    "symbol": "CAKE"
   },
   {
    "id": "layerzero",
-   "mcap": 402709255,
+   "mcap": 427605833,
    "name": "LayerZero",
    "rank": 99,
    "symbol": "ZRO"
   },
   {
    "id": "kucoin-shares",
-   "mcap": 398739637,
+   "mcap": 396550671,
    "name": "KuCoin",
    "rank": 100,
    "symbol": "KCS"
   },
   {
    "id": "hash-2",
-   "mcap": 398366456,
+   "mcap": 393853072,
    "name": "Provenance Blockchain",
    "rank": 101,
    "symbol": "HASH"
   },
   {
-   "id": "bittorrent",
-   "mcap": 356707806,
-   "name": "BitTorrent",
+   "id": "ape-and-pepe",
+   "mcap": 360177614,
+   "name": "Ape and Pepe",
    "rank": 102,
+   "symbol": "APEPE"
+  },
+  {
+   "id": "bittorrent",
+   "mcap": 358231513,
+   "name": "BitTorrent",
+   "rank": 103,
    "symbol": "BTT"
   },
   {
-   "id": "starknet",
-   "mcap": 355461506,
-   "name": "Starknet",
-   "rank": 103,
-   "symbol": "STRK"
+   "id": "ether-fi",
+   "mcap": 355530944,
+   "name": "Ether.fi",
+   "rank": 104,
+   "symbol": "ETHFI"
   },
   {
    "id": "flare-networks",
-   "mcap": 354939242,
+   "mcap": 346404857,
    "name": "Flare",
-   "rank": 104,
+   "rank": 105,
    "symbol": "FLR"
   },
   {
    "id": "dash",
-   "mcap": 351221443,
+   "mcap": 339100332,
    "name": "Dash",
-   "rank": 105,
+   "rank": 106,
    "symbol": "DASH"
   },
   {
-   "id": "ether-fi",
-   "mcap": 349219084,
-   "name": "Ether.fi",
-   "rank": 106,
-   "symbol": "ETHFI"
-  },
-  {
-   "id": "blockstack",
-   "mcap": 342319543,
-   "name": "Stacks",
+   "id": "filecoin",
+   "mcap": 338421517,
+   "name": "Filecoin",
    "rank": 107,
-   "symbol": "STX"
+   "symbol": "FIL"
   },
   {
    "id": "derive",
-   "mcap": 340104776,
+   "mcap": 326946221,
    "name": "Derive",
    "rank": 108,
    "symbol": "DRV"
   },
   {
-   "id": "ape-and-pepe",
-   "mcap": 337667696,
-   "name": "Ape and Pepe",
-   "rank": 109,
-   "symbol": "APEPE"
-  },
-  {
    "id": "vechain",
-   "mcap": 331007643,
+   "mcap": 323184535,
    "name": "VeChain",
-   "rank": 110,
+   "rank": 109,
    "symbol": "VET"
   },
   {
-   "id": "filecoin",
-   "mcap": 330523778,
-   "name": "Filecoin",
-   "rank": 111,
-   "symbol": "FIL"
+   "id": "blockstack",
+   "mcap": 320790917,
+   "name": "Stacks",
+   "rank": 110,
+   "symbol": "STX"
+  },
+  {
+   "id": "starknet",
+   "mcap": 314266892,
+   "name": "Starknet",
+   "rank": 112,
+   "symbol": "STRK"
   },
   {
    "id": "pyth-network",
-   "mcap": 315369635,
+   "mcap": 310070942,
    "name": "Pyth Network",
    "rank": 113,
    "symbol": "PYTH"
   },
   {
    "id": "adi-token",
-   "mcap": 301746112,
+   "mcap": 304881791,
    "name": "ADI",
    "rank": 114,
    "symbol": "ADI"
   },
   {
-   "id": "aptos",
-   "mcap": 291364489,
-   "name": "Aptos",
-   "rank": 116,
-   "symbol": "APT"
-  },
-  {
    "id": "raydium",
-   "mcap": 287145176,
+   "mcap": 297023652,
    "name": "Raydium",
-   "rank": 117,
+   "rank": 116,
    "symbol": "RAY"
   },
   {
+   "id": "aptos",
+   "mcap": 285587265,
+   "name": "Aptos",
+   "rank": 117,
+   "symbol": "APT"
+  },
+  {
    "id": "bitcoin-cash-sv",
-   "mcap": 284874964,
+   "mcap": 276298612,
    "name": "Bitcoin SV",
-   "rank": 118,
+   "rank": 119,
    "symbol": "BSV"
   },
   {
    "id": "official-trump",
-   "mcap": 272275724,
+   "mcap": 268857095,
    "name": "Official Trump",
    "rank": 120,
    "symbol": "TRUMP"
   },
   {
-   "id": "apxusd",
-   "mcap": 256355690,
-   "name": "apxUSD",
-   "rank": 121,
-   "symbol": "APXUSD"
-  },
-  {
    "id": "aero",
-   "mcap": 255943503,
+   "mcap": 257123357,
    "name": "Aero",
-   "rank": 122,
+   "rank": 121,
    "symbol": "AERO"
   },
   {
    "id": "sun-token",
-   "mcap": 252215519,
+   "mcap": 251202114,
    "name": "Sun Token",
    "rank": 124,
    "symbol": "SUN"
+  },
+  {
+   "id": "apxusd",
+   "mcap": 250321482,
+   "name": "apxUSD",
+   "rank": 125,
+   "symbol": "APXUSD"
   },
   {
    "id": "midas-fasanara-global-open",
@@ -666,546 +666,548 @@
    "symbol": "MGLO"
   },
   {
-   "id": "celestia",
-   "mcap": 237833728,
-   "name": "Celestia",
-   "rank": 127,
-   "symbol": "TIA"
-  },
-  {
-   "id": "spx6900",
-   "mcap": 228676895,
-   "name": "SPX6900",
-   "rank": 128,
-   "symbol": "SPX"
-  },
-  {
    "id": "tradable-na-rent-financing-platform-sstn",
    "mcap": 227500000,
    "name": "Tradable NA Rent Financing Platform SSTN",
-   "rank": 129,
+   "rank": 127,
    "symbol": "PC0000031"
   },
   {
    "id": "btse-token",
-   "mcap": 223106740,
+   "mcap": 225827794,
    "name": "BTSE Token",
-   "rank": 130,
+   "rank": 128,
    "symbol": "BTSE"
   },
   {
-   "id": "grass",
-   "mcap": 217144048,
-   "name": "Grass",
-   "rank": 132,
-   "symbol": "GRASS"
+   "id": "celestia",
+   "mcap": 224975380,
+   "name": "Celestia",
+   "rank": 129,
+   "symbol": "TIA"
+  },
+  {
+   "id": "spx6900",
+   "mcap": 220422154,
+   "name": "SPX6900",
+   "rank": 130,
+   "symbol": "SPX"
   },
   {
    "id": "usa",
-   "mcap": 214497959,
+   "mcap": 214488293,
    "name": "USAT",
-   "rank": 133,
+   "rank": 132,
    "symbol": "USAT"
   },
   {
    "id": "stable-2",
-   "mcap": 212201546,
+   "mcap": 212002669,
    "name": "\u200b\u200bStable",
-   "rank": 134,
+   "rank": 133,
    "symbol": "STABLE"
   },
   {
-   "id": "olympus",
-   "mcap": 209533712,
-   "name": "Olympus",
+   "id": "grass",
+   "mcap": 204720629,
+   "name": "Grass",
+   "rank": 134,
+   "symbol": "GRASS"
+  },
+  {
+   "id": "ozone-chain",
+   "mcap": 201813324,
+   "name": "Ozone Chain",
    "rank": 135,
-   "symbol": "OHM"
+   "symbol": "OZO"
   },
   {
    "id": "beam-2",
-   "mcap": 206938996,
+   "mcap": 199303053,
    "name": "Beam",
    "rank": 136,
    "symbol": "BEAM"
   },
   {
-   "id": "ozone-chain",
-   "mcap": 201476544,
-   "name": "Ozone Chain",
-   "rank": 137,
-   "symbol": "OZO"
-  },
-  {
-   "id": "curve-dao-token",
-   "mcap": 197456917,
-   "name": "Curve DAO",
-   "rank": 138,
-   "symbol": "CRV"
-  },
-  {
-   "id": "sei-network",
-   "mcap": 196655205,
-   "name": "Sei",
-   "rank": 139,
-   "symbol": "SEI"
-  },
-  {
    "id": "pudgy-penguins",
-   "mcap": 195410558,
+   "mcap": 197838776,
    "name": "Pudgy Penguins",
-   "rank": 140,
+   "rank": 138,
    "symbol": "PENGU"
   },
   {
    "id": "terra-luna",
-   "mcap": 194467037,
+   "mcap": 197402274,
    "name": "Terra Luna Classic",
-   "rank": 141,
+   "rank": 137,
    "symbol": "LUNC"
   },
   {
-   "id": "cap-4",
-   "mcap": 193763124,
-   "name": "Cap",
+   "id": "curve-dao-token",
+   "mcap": 194958169,
+   "name": "Curve DAO",
+   "rank": 139,
+   "symbol": "CRV"
+  },
+  {
+   "id": "olympus",
+   "mcap": 194559947,
+   "name": "Olympus",
+   "rank": 140,
+   "symbol": "OHM"
+  },
+  {
+   "id": "sentient",
+   "mcap": 194310406,
+   "name": "Sentient",
+   "rank": 141,
+   "symbol": "SENT"
+  },
+  {
+   "id": "sei-network",
+   "mcap": 191708041,
+   "name": "Sei",
    "rank": 142,
-   "symbol": "CAP"
+   "symbol": "SEI"
+  },
+  {
+   "id": "o1-exchange",
+   "mcap": 188936012,
+   "name": "o1.exchange",
+   "rank": 143,
+   "symbol": "O"
   },
   {
    "id": "tezos",
-   "mcap": 192364049,
+   "mcap": 187850823,
    "name": "Tezos",
-   "rank": 143,
+   "rank": 144,
    "symbol": "XTZ"
   },
   {
-   "id": "fetch-ai",
-   "mcap": 191100539,
-   "name": "Artificial Superintelligence Alliance",
-   "rank": 144,
-   "symbol": "FET"
-  },
-  {
-   "id": "ylds",
-   "mcap": 188708111,
-   "name": "YLDS",
-   "rank": 145,
-   "symbol": "YLDS"
-  },
-  {
    "id": "monad",
-   "mcap": 188544422,
+   "mcap": 186357402,
    "name": "Monad",
-   "rank": 146,
+   "rank": 145,
    "symbol": "MON"
   },
   {
-   "id": "unibase",
-   "mcap": 187309824,
-   "name": "Unibase",
+   "id": "cap-4",
+   "mcap": 186099940,
+   "name": "Cap",
+   "rank": 146,
+   "symbol": "CAP"
+  },
+  {
+   "id": "fetch-ai",
+   "mcap": 186004229,
+   "name": "Artificial Superintelligence Alliance",
    "rank": 147,
-   "symbol": "UB"
+   "symbol": "FET"
   },
   {
    "id": "kaia",
-   "mcap": 186296593,
+   "mcap": 185956042,
    "name": "Kaia",
    "rank": 148,
    "symbol": "KAIA"
   },
   {
-   "id": "usx",
-   "mcap": 185107699,
-   "name": "USX",
+   "id": "ylds",
+   "mcap": 185420344,
+   "name": "YLDS",
    "rank": 149,
+   "symbol": "YLDS"
+  },
+  {
+   "id": "usx",
+   "mcap": 185087279,
+   "name": "USX",
+   "rank": 150,
    "symbol": "USX"
   },
   {
+   "id": "unibase",
+   "mcap": 184593016,
+   "name": "Unibase",
+   "rank": 151,
+   "symbol": "UB"
+  },
+  {
    "id": "societe-generale-forge-eurcv",
-   "mcap": 183514277,
+   "mcap": 182188222,
    "name": "EUR CoinVertible",
-   "rank": 150,
+   "rank": 152,
    "symbol": "EURCV"
   },
   {
    "id": "gnosis",
-   "mcap": 182692954,
+   "mcap": 176854928,
    "name": "Gnosis",
-   "rank": 151,
+   "rank": 154,
    "symbol": "GNO"
   },
   {
-   "id": "sentient",
-   "mcap": 166879001,
-   "name": "Sentient",
-   "rank": 153,
-   "symbol": "SENT"
+   "id": "conflux-token",
+   "mcap": 168377244,
+   "name": "Conflux",
+   "rank": 156,
+   "symbol": "CFX"
   },
   {
    "id": "virtual-protocol",
-   "mcap": 166428219,
+   "mcap": 167215975,
    "name": "Virtuals Protocol",
-   "rank": 154,
+   "rank": 157,
    "symbol": "VIRTUAL"
   },
   {
    "id": "world-liberty-financial",
-   "mcap": 165195067,
+   "mcap": 166661066,
    "name": "World Liberty Financial",
-   "rank": 155,
+   "rank": 158,
    "symbol": "WLFI"
   },
   {
    "id": "nest-blackopal-liquidstone-ii-vault",
-   "mcap": 164919709,
+   "mcap": 165919307,
    "name": "Nest BlackOpal LiquidStone II Vault",
-   "rank": 156,
+   "rank": 159,
    "symbol": "NOPAL"
-  },
-  {
-   "id": "conflux-token",
-   "mcap": 163453638,
-   "name": "Conflux",
-   "rank": 157,
-   "symbol": "CFX"
   },
   {
    "id": "tradable-apac-diversified-finance-provider-sstn",
    "mcap": 162500000,
    "name": "Tradable APAC Diversified Finance Provider SSTN",
-   "rank": 158,
+   "rank": 160,
    "symbol": "PC0000033"
   },
   {
    "id": "apenft",
-   "mcap": 162095127,
+   "mcap": 160729750,
    "name": "AINFT",
-   "rank": 159,
+   "rank": 162,
    "symbol": "NFT"
   },
   {
    "id": "bonk",
-   "mcap": 160288751,
+   "mcap": 159136931,
    "name": "Bonk",
-   "rank": 161,
+   "rank": 163,
    "symbol": "BONK"
   },
   {
-   "id": "o1-exchange",
-   "mcap": 156399956,
-   "name": "o1.exchange",
-   "rank": 162,
-   "symbol": "O"
-  },
-  {
    "id": "bnb48-club-token",
-   "mcap": 153424017,
+   "mcap": 155355802,
    "name": "KOGE",
-   "rank": 165,
+   "rank": 164,
    "symbol": "KOGE"
   },
   {
+   "id": "falcon-finance-ff",
+   "mcap": 153849426,
+   "name": "Falcon Finance",
+   "rank": 165,
+   "symbol": "FF"
+  },
+  {
    "id": "lido-dao",
-   "mcap": 153084075,
+   "mcap": 151835087,
    "name": "Lido DAO",
-   "rank": 166,
+   "rank": 167,
    "symbol": "LDO"
   },
   {
-   "id": "decred",
-   "mcap": 152867208,
-   "name": "Decred",
-   "rank": 167,
-   "symbol": "DCR"
-  },
-  {
-   "id": "pendle",
-   "mcap": 150766391,
-   "name": "Pendle",
-   "rank": 168,
-   "symbol": "PENDLE"
-  },
-  {
-   "id": "the-graph",
-   "mcap": 149640499,
-   "name": "The Graph",
-   "rank": 169,
-   "symbol": "GRT"
-  },
-  {
-   "id": "zebec-network",
-   "mcap": 148340750,
-   "name": "Zebec Network",
-   "rank": 171,
-   "symbol": "ZBCN"
-  },
-  {
    "id": "soon-2",
-   "mcap": 147712409,
+   "mcap": 150135756,
    "name": "SOON",
-   "rank": 172,
+   "rank": 169,
    "symbol": "SOON"
   },
   {
+   "id": "decred",
+   "mcap": 150021028,
+   "name": "Decred",
+   "rank": 168,
+   "symbol": "DCR"
+  },
+  {
+   "id": "the-graph",
+   "mcap": 148354452,
+   "name": "The Graph",
+   "rank": 171,
+   "symbol": "GRT"
+  },
+  {
    "id": "shuffle-2",
-   "mcap": 147308959,
+   "mcap": 146108927,
    "name": "Shuffle",
-   "rank": 173,
+   "rank": 172,
    "symbol": "SHFL"
   },
   {
    "id": "optimism",
-   "mcap": 142730485,
+   "mcap": 145132819,
    "name": "Optimism",
-   "rank": 174,
+   "rank": 173,
    "symbol": "OP"
   },
   {
-   "id": "vision-3",
-   "mcap": 140847647,
-   "name": "Vision",
+   "id": "floki",
+   "mcap": 143036722,
+   "name": "FLOKI",
+   "rank": 174,
+   "symbol": "FLOKI"
+  },
+  {
+   "id": "pendle",
+   "mcap": 141717195,
+   "name": "Pendle",
    "rank": 175,
-   "symbol": "VSN"
+   "symbol": "PENDLE"
   },
   {
-   "id": "backpack",
-   "mcap": 140407021,
-   "name": "Backpack",
+   "id": "zebec-network",
+   "mcap": 140489801,
+   "name": "Zebec Network",
    "rank": 176,
-   "symbol": "BP"
+   "symbol": "ZBCN"
   },
   {
-   "id": "geodnet",
-   "mcap": 140241728,
-   "name": "Geodnet",
+   "id": "vision-3",
+   "mcap": 139340311,
+   "name": "Vision",
    "rank": 177,
-   "symbol": "GEOD"
+   "symbol": "VSN"
   }
  ],
- "cg_top_ts": 1797398053.9505193,
+ "cg_top_ts": 1797462973.7384858,
  "initialized": true,
  "last_bar": {
   "binanceusdm|XMR/USDT:USDT|1d": "2026-12-12 00:00:00",
   "binanceusdm|XMR/USDT:USDT|1h": "2026-12-13 15:00:00",
   "binanceusdm|XMR/USDT:USDT|4h": "2026-12-13 12:00:00",
   "binance|AAVE/USDT|1d": "2026-12-15 00:00:00",
-  "binance|AAVE/USDT|4h": "2026-12-16 12:00:00",
+  "binance|AAVE/USDT|4h": "2026-12-16 16:00:00",
   "binance|ADA/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ADA/USDT|1h": "2026-12-16 15:00:00",
-  "binance|ADA/USDT|4h": "2026-12-16 12:00:00",
-  "binance|AERO/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ADA/USDT|1h": "2026-12-16 22:00:00",
+  "binance|ADA/USDT|4h": "2026-12-16 16:00:00",
+  "binance|AERO/USDT|4h": "2026-12-16 16:00:00",
   "binance|ALGO/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ALGO/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ALGO/USDT|4h": "2026-12-16 16:00:00",
   "binance|APT/USDT|1d": "2026-12-15 00:00:00",
-  "binance|APT/USDT|4h": "2026-12-16 12:00:00",
+  "binance|APT/USDT|4h": "2026-12-16 16:00:00",
   "binance|ARB/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ARB/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ARB/USDT|4h": "2026-12-16 16:00:00",
   "binance|ASTER/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ASTER/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ASTER/USDT|4h": "2026-12-16 16:00:00",
   "binance|ATOM/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ATOM/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ATOM/USDT|4h": "2026-12-16 16:00:00",
   "binance|AVAX/USDT|1d": "2026-12-15 00:00:00",
-  "binance|AVAX/USDT|1h": "2026-12-16 15:00:00",
-  "binance|AVAX/USDT|4h": "2026-12-16 12:00:00",
+  "binance|AVAX/USDT|1h": "2026-12-16 22:00:00",
+  "binance|AVAX/USDT|4h": "2026-12-16 16:00:00",
   "binance|BCH/USDT|1d": "2026-12-15 00:00:00",
-  "binance|BCH/USDT|1h": "2026-12-16 15:00:00",
-  "binance|BCH/USDT|4h": "2026-12-16 12:00:00",
+  "binance|BCH/USDT|1h": "2026-12-16 22:00:00",
+  "binance|BCH/USDT|4h": "2026-12-16 16:00:00",
   "binance|BFUSD/USDT|1d": "2026-12-15 00:00:00",
-  "binance|BFUSD/USDT|4h": "2026-12-16 12:00:00",
+  "binance|BFUSD/USDT|4h": "2026-12-16 16:00:00",
   "binance|BNB/USDT|1d": "2026-12-15 00:00:00",
-  "binance|BNB/USDT|1h": "2026-12-16 15:00:00",
-  "binance|BNB/USDT|4h": "2026-12-16 12:00:00",
+  "binance|BNB/USDT|1h": "2026-12-16 22:00:00",
+  "binance|BNB/USDT|4h": "2026-12-16 16:00:00",
   "binance|BTC/USDT|1d": "2026-12-15 00:00:00",
-  "binance|BTC/USDT|1h": "2026-12-16 15:00:00",
-  "binance|BTC/USDT|4h": "2026-12-16 12:00:00",
+  "binance|BTC/USDT|1h": "2026-12-16 22:00:00",
+  "binance|BTC/USDT|4h": "2026-12-16 16:00:00",
   "binance|CAKE/USDT|1d": "2026-12-15 00:00:00",
-  "binance|CAKE/USDT|4h": "2026-12-16 12:00:00",
+  "binance|CAKE/USDT|4h": "2026-12-16 16:00:00",
   "binance|CRV/USDT|1d": "2026-12-15 00:00:00",
-  "binance|CRV/USDT|4h": "2026-12-16 12:00:00",
+  "binance|CRV/USDT|4h": "2026-12-16 16:00:00",
   "binance|DASH/USDT|1d": "2026-12-15 00:00:00",
-  "binance|DASH/USDT|4h": "2026-12-16 12:00:00",
+  "binance|DASH/USDT|4h": "2026-12-16 16:00:00",
   "binance|DOGE/USDT|1d": "2026-12-15 00:00:00",
-  "binance|DOGE/USDT|1h": "2026-12-16 15:00:00",
-  "binance|DOGE/USDT|4h": "2026-12-16 12:00:00",
+  "binance|DOGE/USDT|1h": "2026-12-16 22:00:00",
+  "binance|DOGE/USDT|4h": "2026-12-16 16:00:00",
   "binance|DOT/USDT|1d": "2026-12-15 00:00:00",
-  "binance|DOT/USDT|4h": "2026-12-16 12:00:00",
+  "binance|DOT/USDT|4h": "2026-12-16 16:00:00",
   "binance|ENA/USDT|1d": "2026-12-15 00:00:00",
   "binance|ENA/USDT|1h": "2026-12-09 23:00:00",
-  "binance|ENA/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ENA/USDT|4h": "2026-12-16 16:00:00",
   "binance|ETC/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ETC/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ETC/USDT|4h": "2026-12-16 16:00:00",
   "binance|ETH/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ETH/USDT|1h": "2026-12-16 15:00:00",
-  "binance|ETH/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ETH/USDT|1h": "2026-12-16 22:00:00",
+  "binance|ETH/USDT|4h": "2026-12-16 16:00:00",
   "binance|ETHFI/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ETHFI/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ETHFI/USDT|4h": "2026-12-16 16:00:00",
   "binance|FET/USDT|1d": "2026-12-12 00:00:00",
   "binance|FET/USDT|4h": "2026-12-13 00:00:00",
   "binance|FIL/USDT|1d": "2026-12-15 00:00:00",
-  "binance|FIL/USDT|4h": "2026-12-16 12:00:00",
-  "binance|GRAM/USDT|1h": "2026-12-16 15:00:00",
-  "binance|GRAM/USDT|4h": "2026-12-16 12:00:00",
+  "binance|FIL/USDT|4h": "2026-12-16 16:00:00",
+  "binance|GRAM/USDT|1h": "2026-12-16 22:00:00",
+  "binance|GRAM/USDT|4h": "2026-12-16 16:00:00",
   "binance|HBAR/USDT|1d": "2026-12-15 00:00:00",
-  "binance|HBAR/USDT|1h": "2026-12-16 15:00:00",
-  "binance|HBAR/USDT|4h": "2026-12-16 12:00:00",
-  "binance|HYPE/USDT|1h": "2026-12-16 15:00:00",
-  "binance|HYPE/USDT|4h": "2026-12-16 12:00:00",
+  "binance|HBAR/USDT|1h": "2026-12-16 22:00:00",
+  "binance|HBAR/USDT|4h": "2026-12-16 16:00:00",
+  "binance|HYPE/USDT|1h": "2026-12-16 22:00:00",
+  "binance|HYPE/USDT|4h": "2026-12-16 16:00:00",
   "binance|ICP/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ICP/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ICP/USDT|4h": "2026-12-16 16:00:00",
   "binance|INJ/USDT|1d": "2026-12-15 00:00:00",
-  "binance|INJ/USDT|4h": "2026-12-16 12:00:00",
+  "binance|INJ/USDT|4h": "2026-12-16 16:00:00",
   "binance|JST/USDT|1d": "2026-12-15 00:00:00",
-  "binance|JST/USDT|4h": "2026-12-16 12:00:00",
+  "binance|JST/USDT|4h": "2026-12-16 16:00:00",
   "binance|JUP/USDT|1d": "2026-12-15 00:00:00",
-  "binance|JUP/USDT|4h": "2026-12-16 12:00:00",
+  "binance|JUP/USDT|4h": "2026-12-16 16:00:00",
   "binance|KITE/USDT|1d": "2026-12-11 00:00:00",
   "binance|KITE/USDT|4h": "2026-12-11 20:00:00",
   "binance|LINK/USDT|1d": "2026-12-15 00:00:00",
-  "binance|LINK/USDT|1h": "2026-12-16 15:00:00",
-  "binance|LINK/USDT|4h": "2026-12-16 12:00:00",
+  "binance|LINK/USDT|1h": "2026-12-16 22:00:00",
+  "binance|LINK/USDT|4h": "2026-12-16 16:00:00",
   "binance|LTC/USDT|1d": "2026-12-15 00:00:00",
-  "binance|LTC/USDT|1h": "2026-12-16 15:00:00",
-  "binance|LTC/USDT|4h": "2026-12-16 12:00:00",
+  "binance|LTC/USDT|1h": "2026-12-16 22:00:00",
+  "binance|LTC/USDT|4h": "2026-12-16 16:00:00",
   "binance|LUNC/USDT|1d": "2026-12-15 00:00:00",
-  "binance|LUNC/USDT|4h": "2026-12-16 12:00:00",
+  "binance|LUNC/USDT|4h": "2026-12-16 16:00:00",
   "binance|MORPHO/USDT|1d": "2026-12-15 00:00:00",
-  "binance|MORPHO/USDT|4h": "2026-12-16 12:00:00",
+  "binance|MORPHO/USDT|4h": "2026-12-16 16:00:00",
   "binance|NEAR/USDT|1d": "2026-12-15 00:00:00",
-  "binance|NEAR/USDT|1h": "2026-12-16 15:00:00",
-  "binance|NEAR/USDT|4h": "2026-12-16 12:00:00",
+  "binance|NEAR/USDT|1h": "2026-12-16 22:00:00",
+  "binance|NEAR/USDT|4h": "2026-12-16 16:00:00",
   "binance|NEXO/USDT|1d": "2026-12-15 00:00:00",
-  "binance|NEXO/USDT|4h": "2026-12-16 12:00:00",
-  "binance|NIGHT/USDT|4h": "2026-12-16 12:00:00",
+  "binance|NEXO/USDT|4h": "2026-12-16 16:00:00",
+  "binance|NIGHT/USDT|4h": "2026-12-16 16:00:00",
   "binance|ONDO/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ONDO/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ONDO/USDT|4h": "2026-12-16 16:00:00",
   "binance|PENGU/USDT|1d": "2026-12-15 00:00:00",
-  "binance|PENGU/USDT|4h": "2026-12-16 12:00:00",
+  "binance|PENGU/USDT|4h": "2026-12-16 16:00:00",
   "binance|PEPE/USDT|1d": "2026-12-15 00:00:00",
-  "binance|PEPE/USDT|1h": "2026-12-16 15:00:00",
-  "binance|PEPE/USDT|4h": "2026-12-16 12:00:00",
+  "binance|PEPE/USDT|1h": "2026-12-16 22:00:00",
+  "binance|PEPE/USDT|4h": "2026-12-16 16:00:00",
   "binance|POL/USDT|1d": "2026-12-15 00:00:00",
-  "binance|POL/USDT|4h": "2026-12-16 12:00:00",
+  "binance|POL/USDT|4h": "2026-12-16 16:00:00",
   "binance|PUMP/USDT|1d": "2026-12-15 00:00:00",
-  "binance|PUMP/USDT|4h": "2026-12-16 12:00:00",
+  "binance|PUMP/USDT|4h": "2026-12-16 16:00:00",
   "binance|PYTH/USDT|1d": "2026-12-15 00:00:00",
-  "binance|PYTH/USDT|4h": "2026-12-16 12:00:00",
+  "binance|PYTH/USDT|4h": "2026-12-16 16:00:00",
   "binance|QNT/USDT|1d": "2026-12-15 00:00:00",
-  "binance|QNT/USDT|1h": "2026-12-16 15:00:00",
-  "binance|QNT/USDT|4h": "2026-12-16 12:00:00",
+  "binance|QNT/USDT|1h": "2026-12-16 22:00:00",
+  "binance|QNT/USDT|4h": "2026-12-16 16:00:00",
   "binance|RAY/USDT|1d": "2026-12-15 00:00:00",
-  "binance|RAY/USDT|4h": "2026-12-16 12:00:00",
+  "binance|RAY/USDT|4h": "2026-12-16 16:00:00",
   "binance|RENDER/USDT|1d": "2026-12-15 00:00:00",
-  "binance|RENDER/USDT|4h": "2026-12-16 12:00:00",
+  "binance|RENDER/USDT|4h": "2026-12-16 16:00:00",
   "binance|SC/USDT|1d": "2026-12-10 00:00:00",
   "binance|SC/USDT|4h": "2026-12-11 08:00:00",
   "binance|SEI/USDT|1d": "2026-12-15 00:00:00",
   "binance|SEI/USDT|4h": "2026-12-16 12:00:00",
+  "binance|SENT/USDT|1d": "2026-12-15 00:00:00",
+  "binance|SENT/USDT|4h": "2026-12-16 16:00:00",
   "binance|SHIB/USDT|1d": "2026-12-15 00:00:00",
-  "binance|SHIB/USDT|1h": "2026-12-16 15:00:00",
-  "binance|SHIB/USDT|4h": "2026-12-16 12:00:00",
+  "binance|SHIB/USDT|1h": "2026-12-16 22:00:00",
+  "binance|SHIB/USDT|4h": "2026-12-16 16:00:00",
   "binance|SKY/USDT|1d": "2026-12-15 00:00:00",
-  "binance|SKY/USDT|4h": "2026-12-16 12:00:00",
+  "binance|SKY/USDT|4h": "2026-12-16 16:00:00",
   "binance|SOL/USDT|1d": "2026-12-15 00:00:00",
-  "binance|SOL/USDT|1h": "2026-12-16 15:00:00",
-  "binance|SOL/USDT|4h": "2026-12-16 12:00:00",
+  "binance|SOL/USDT|1h": "2026-12-16 22:00:00",
+  "binance|SOL/USDT|4h": "2026-12-16 16:00:00",
   "binance|STRK/USDT|1d": "2026-12-15 00:00:00",
-  "binance|STRK/USDT|4h": "2026-12-16 12:00:00",
+  "binance|STRK/USDT|4h": "2026-12-16 16:00:00",
   "binance|STX/USDT|1d": "2026-12-15 00:00:00",
-  "binance|STX/USDT|4h": "2026-12-16 12:00:00",
+  "binance|STX/USDT|4h": "2026-12-16 16:00:00",
   "binance|SUI/USDT|1d": "2026-12-15 00:00:00",
-  "binance|SUI/USDT|1h": "2026-12-16 15:00:00",
-  "binance|SUI/USDT|4h": "2026-12-16 12:00:00",
+  "binance|SUI/USDT|1h": "2026-12-16 22:00:00",
+  "binance|SUI/USDT|4h": "2026-12-16 16:00:00",
   "binance|SUN/USDT|1d": "2026-12-15 00:00:00",
-  "binance|SUN/USDT|4h": "2026-12-16 12:00:00",
+  "binance|SUN/USDT|4h": "2026-12-16 16:00:00",
   "binance|TAO/USDT|1d": "2026-12-15 00:00:00",
-  "binance|TAO/USDT|1h": "2026-12-16 15:00:00",
-  "binance|TAO/USDT|4h": "2026-12-16 12:00:00",
+  "binance|TAO/USDT|1h": "2026-12-16 22:00:00",
+  "binance|TAO/USDT|4h": "2026-12-16 16:00:00",
   "binance|TIA/USDT|1d": "2026-12-15 00:00:00",
-  "binance|TIA/USDT|4h": "2026-12-16 12:00:00",
+  "binance|TIA/USDT|4h": "2026-12-16 16:00:00",
   "binance|TRUMP/USDT|1d": "2026-12-15 00:00:00",
-  "binance|TRUMP/USDT|4h": "2026-12-16 12:00:00",
+  "binance|TRUMP/USDT|4h": "2026-12-16 16:00:00",
   "binance|TRX/USDT|1d": "2026-12-15 00:00:00",
-  "binance|TRX/USDT|1h": "2026-12-16 15:00:00",
-  "binance|TRX/USDT|4h": "2026-12-16 12:00:00",
+  "binance|TRX/USDT|1h": "2026-12-16 22:00:00",
+  "binance|TRX/USDT|4h": "2026-12-16 16:00:00",
   "binance|U/USDT|1d": "2026-12-15 00:00:00",
-  "binance|U/USDT|4h": "2026-12-16 12:00:00",
+  "binance|U/USDT|4h": "2026-12-16 16:00:00",
   "binance|UNI/USDT|1d": "2026-12-15 00:00:00",
-  "binance|UNI/USDT|1h": "2026-12-16 15:00:00",
-  "binance|UNI/USDT|4h": "2026-12-16 12:00:00",
+  "binance|UNI/USDT|1h": "2026-12-16 22:00:00",
+  "binance|UNI/USDT|4h": "2026-12-16 16:00:00",
   "binance|VET/USDT|1d": "2026-12-15 00:00:00",
-  "binance|VET/USDT|4h": "2026-12-16 12:00:00",
+  "binance|VET/USDT|4h": "2026-12-16 16:00:00",
   "binance|WLD/USDT|1d": "2026-12-15 00:00:00",
-  "binance|WLD/USDT|4h": "2026-12-16 12:00:00",
+  "binance|WLD/USDT|4h": "2026-12-16 16:00:00",
   "binance|XLM/USDT|1d": "2026-12-15 00:00:00",
-  "binance|XLM/USDT|1h": "2026-12-16 15:00:00",
-  "binance|XLM/USDT|4h": "2026-12-16 12:00:00",
+  "binance|XLM/USDT|1h": "2026-12-16 22:00:00",
+  "binance|XLM/USDT|4h": "2026-12-16 16:00:00",
   "binance|XRP/USDT|1d": "2026-12-15 00:00:00",
-  "binance|XRP/USDT|1h": "2026-12-16 15:00:00",
-  "binance|XRP/USDT|4h": "2026-12-16 12:00:00",
+  "binance|XRP/USDT|1h": "2026-12-16 22:00:00",
+  "binance|XRP/USDT|4h": "2026-12-16 16:00:00",
   "binance|XTZ/USDT|1d": "2026-12-14 00:00:00",
   "binance|XTZ/USDT|4h": "2026-12-15 04:00:00",
   "binance|ZEC/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ZEC/USDT|1h": "2026-12-16 15:00:00",
-  "binance|ZEC/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ZEC/USDT|1h": "2026-12-16 22:00:00",
+  "binance|ZEC/USDT|4h": "2026-12-16 16:00:00",
   "binance|ZRO/USDT|1d": "2026-12-15 00:00:00",
-  "binance|ZRO/USDT|4h": "2026-12-16 12:00:00",
+  "binance|ZRO/USDT|4h": "2026-12-16 16:00:00",
   "binance|\u5e01\u5b89\u4eba\u751f/USDT|1d": "2026-12-15 00:00:00",
-  "binance|\u5e01\u5b89\u4eba\u751f/USDT|4h": "2026-12-16 12:00:00",
-  "bitget|BEAM/USDT|4h": "2026-12-16 12:00:00",
+  "binance|\u5e01\u5b89\u4eba\u751f/USDT|4h": "2026-12-16 16:00:00",
+  "bitget|BEAM/USDT|4h": "2026-12-16 16:00:00",
   "bitget|BGB/USDT|1d": "2026-12-15 00:00:00",
-  "bitget|BGB/USDT|4h": "2026-12-16 12:00:00",
-  "gate|APEPE/USDT|4h": "2026-12-16 12:00:00",
-  "gate|BTW/USDT|1h": "2026-12-16 15:00:00",
-  "gate|DRV/USDT|4h": "2026-12-16 12:00:00",
-  "gate|GHO/USDT|4h": "2026-12-16 12:00:00",
+  "bitget|BGB/USDT|4h": "2026-12-16 16:00:00",
+  "gate|APEPE/USDT|4h": "2026-12-16 16:00:00",
+  "gate|BTW/USDT|1h": "2026-12-16 22:00:00",
+  "gate|DRV/USDT|4h": "2026-12-16 16:00:00",
+  "gate|GHO/USDT|4h": "2026-12-16 16:00:00",
   "gate|GT/USDT|1d": "2026-12-15 00:00:00",
-  "gate|GT/USDT|4h": "2026-12-16 12:00:00",
-  "gate|M/USDT|4h": "2026-12-16 12:00:00",
-  "kucoin|ADI/USDT|4h": "2026-12-16 12:00:00",
+  "gate|GT/USDT|4h": "2026-12-16 16:00:00",
+  "gate|M/USDT|4h": "2026-12-16 16:00:00",
+  "kucoin|ADI/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|BDX/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|BDX/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|BDX/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|BSV/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|BSV/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|BSV/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|BTT/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|BTT/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|BTT/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|HTX/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|HTX/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|HTX/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|KAS/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|KAS/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|KAS/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|KCS/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|KCS/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|KCS/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|MNT/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|MNT/USDT|4h": "2026-12-16 12:00:00",
-  "kucoin|RAIN/USDT|4h": "2026-12-16 12:00:00",
-  "kucoin|SPX/USDT|4h": "2026-12-16 12:00:00",
-  "kucoin|STABLE/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|MNT/USDT|4h": "2026-12-16 16:00:00",
+  "kucoin|RAIN/USDT|4h": "2026-12-16 16:00:00",
+  "kucoin|SPX/USDT|4h": "2026-12-16 16:00:00",
+  "kucoin|STABLE/USDT|4h": "2026-12-16 16:00:00",
   "kucoin|UB/USDT|4h": "2026-12-12 12:00:00",
   "kucoin|XDC/USDT|1d": "2026-12-15 00:00:00",
-  "kucoin|XDC/USDT|4h": "2026-12-16 12:00:00",
+  "kucoin|XDC/USDT|4h": "2026-12-16 16:00:00",
   "okx|CC/USDT:USDT|1h": "2026-12-09 12:00:00",
-  "okx|CC/USDT|1h": "2026-12-16 15:00:00",
+  "okx|CC/USDT|1h": "2026-12-16 22:00:00",
   "okx|CRO/USDT:USDT|1d": "2026-12-08 00:00:00",
   "okx|CRO/USDT:USDT|1h": "2026-12-09 12:00:00",
   "okx|CRO/USDT:USDT|4h": "2026-12-09 08:00:00",
   "okx|CRO/USDT|1d": "2026-12-15 00:00:00",
-  "okx|CRO/USDT|1h": "2026-12-16 15:00:00",
-  "okx|CRO/USDT|4h": "2026-12-16 12:00:00",
-  "okx|FLR/USDT|4h": "2026-12-16 12:00:00",
+  "okx|CRO/USDT|1h": "2026-12-16 22:00:00",
+  "okx|CRO/USDT|4h": "2026-12-16 16:00:00",
+  "okx|FLR/USDT|4h": "2026-12-16 16:00:00",
   "okx|LEO/USDT|1d": "2026-12-15 00:00:00",
-  "okx|LEO/USDT|4h": "2026-12-16 12:00:00",
+  "okx|LEO/USDT|4h": "2026-12-16 16:00:00",
   "okx|OKB/USDT:USDT|1h": "2026-12-09 12:00:00",
   "okx|OKB/USDT:USDT|4h": "2026-12-09 08:00:00",
   "okx|OKB/USDT|1d": "2026-12-15 00:00:00",
-  "okx|OKB/USDT|1h": "2026-12-16 15:00:00",
-  "okx|OKB/USDT|4h": "2026-12-16 12:00:00",
+  "okx|OKB/USDT|1h": "2026-12-16 22:00:00",
+  "okx|OKB/USDT|4h": "2026-12-16 16:00:00",
   "okx|PI/USDT:USDT|4h": "2026-12-09 08:00:00",
-  "okx|PI/USDT|4h": "2026-12-16 12:00:00"
+  "okx|PI/USDT|4h": "2026-12-16 16:00:00"
  },
  "last_run": {
   "coins": 100,
-  "paper_opened": 4,
-  "seconds": 88,
-  "sent": 1,
-  "utc": "2026-12-16 16:20"
+  "paper_opened": 0,
+  "seconds": 61,
+  "sent": 0,
+  "utc": "2026-12-16 23:17"
  },
  "markets_binance_spot": [
   "0G/USDT",
@@ -3119,9 +3121,11 @@
   "news:1780cf8c15a18b50": 1797022705.7902656,
   "news:18fada8993e19e90": 1796849941.8224292,
   "news:19c8c6bbfc205849": 1796823413.311871,
+  "news:1c58a9df9c609394": 1797462974.724406,
   "news:1ccd04e11c67a9dc": 1796925514.4788427,
   "news:1e415b9d56cb3153": 1797148695.8464448,
   "news:20f9141ad081eefd": 1796929114.390611,
+  "news:2494fcb2cb610c95": 1797462974.0477476,
   "news:26d0fcf7afb825c0": 1797245919.8778062,
   "news:287de944efa69ea8": 1796936324.9180806,
   "news:2bb11a0eabdd35c1": 1796857136.5699346,
@@ -3286,6 +3290,7 @@
   "sig:BCH-1h-futures-resistance_reject-short-202612150700": 1797325113.2732434,
   "sig:BCH-4h-futures-breakdown-short-202612110400": 1796979540.1744409,
   "sig:BCH-4h-futures-breakdown-short-202612150400": 1797325113.7437346,
+  "sig:BCH-4h-futures-breakdown-short-202612161600": 1797462985.988824,
   "sig:BCH-4h-futures-resistance_reject-short-202612091200": 1796835528.6452262,
   "sig:BCH-4h-futures-resistance_reject-short-202612111600": 1797022716.585101,
   "sig:BDX-4h-swing-breakout-long-202612141200": 1797267577.851864,
@@ -3590,6 +3595,7 @@
   "sig:TAO-1h-futures-resistance_reject-short-202612132300": 1797209937.7604544,
   "sig:TAO-1h-futures-resistance_reject-short-202612141100": 1797253157.4575694,
   "sig:TAO-1h-futures-resistance_reject-short-202612151800": 1797364728.0651903,
+  "sig:TAO-1h-futures-resistance_reject-short-202612162000": 1797462992.9858747,
   "sig:TAO-4h-futures-bear_sweep-short-202612140800": 1797253157.9875758,
   "sig:TAO-4h-futures-breakdown_retest-short-202612151200": 1797353953.1017134,
   "sig:TRX-1h-futures-breakdown-short-202612150500": 1797317919.7701728,
@@ -3608,6 +3614,7 @@
   "sig:UNI-1h-futures-resistance_reject-short-202612141100": 1797253146.2996752,
   "sig:UNI-1h-futures-resistance_reject-short-202612150700": 1797325119.3038075,
   "sig:UNI-1h-futures-resistance_reject-short-202612151700": 1797361131.927443,
+  "sig:UNI-1h-futures-resistance_reject-short-202612162000": 1797462989.682058,
   "sig:UNI-4h-futures-resistance_reject-short-202612132000": 1797209933.8631186,
   "sig:XLM-1h-futures-bear_sweep-short-202612110600": 1796972421.5655987,
   "sig:XLM-1h-futures-bear_sweep-short-202612130800": 1797155930.6331098,
@@ -3637,6 +3644,7 @@
   "sig:XRP-1h-futures-breakdown-short-202612161400": 1797437956.5119736,
   "sig:XRP-1h-futures-breakdown_retest-short-202612111200": 1796997509.8011658,
   "sig:XRP-1h-futures-breakdown_retest-short-202612131500": 1797181104.959388,
+  "sig:XRP-1h-futures-breakdown_retest-short-202612162000": 1797462978.9154181,
   "sig:XRP-1h-futures-resistance_reject-short-202612101800": 1796931219.78975,
   "sig:XRP-1h-futures-resistance_reject-short-202612112000": 1797026320.5433817,
   "sig:XRP-1h-futures-resistance_reject-short-202612120300": 1797051516.2360342,
@@ -3648,6 +3656,7 @@
   "sig:XRP-1h-futures-resistance_reject-short-202612151200": 1797343123.787098,
   "sig:XRP-1h-futures-resistance_reject-short-202612151800": 1797364709.6671412,
   "sig:ZEC-1h-futures-bear_sweep-short-202612151200": 1797343127.843093,
+  "sig:ZEC-1h-futures-bear_sweep-short-202612162000": 1797462981.4649782,
   "sig:ZEC-1h-futures-breakdown-short-202612091500": 1796835523.1346197,
   "sig:ZEC-1h-futures-breakdown-short-202612101500": 1796921927.6114213,
   "sig:ZEC-1h-futures-breakdown-short-202612110700": 1796979529.8736308,
@@ -3691,6 +3700,7 @@
   "zone:ALGO:4h:0.09395:2026-12-09": 1796822340.4580867,
   "zone:ALGO:4h:0.09395:2026-12-10": 1796878759.932852,
   "zone:ALGO:4h:0.09625:2026-12-12": 1797109154.892012,
+  "zone:ALGO:4h:0.09625:2026-12-16": 1797463002.5729153,
   "zone:ALGO:4h:0.0972:2026-12-10": 1796936371.0591853,
   "zone:ALGO:4h:0.0972:2026-12-11": 1796993938.0682309,
   "zone:ALGO:4h:0.0972:2026-12-12": 1797065975.0128036,
@@ -3738,6 +3748,7 @@
   "zone:BDX:4h:0.069545:2026-12-14": 1797224422.0036392,
   "zone:BDX:4h:0.06999:2026-12-11": 1796961611.402033,
   "zone:BDX:4h:0.070165:2026-12-14": 1797296380.1272967,
+  "zone:BDX:4h:0.070165:2026-12-16": 1797463012.430543,
   "zone:BDX:4h:0.07031:2026-12-09": 1796823131.516291,
   "zone:BDX:4h:0.0703:2026-12-11": 1796993948.1807706,
   "zone:BDX:4h:0.0703:2026-12-14": 1797242409.769424,
@@ -3760,6 +3771,7 @@
   "zone:BFUSD:1d:0.9997:2026-12-11": 1797037140.1828554,
   "zone:BFUSD:1d:0.9997:2026-12-13": 1797209943.366104,
   "zone:BFUSD:1d:0.9997:2026-12-15": 1797398085.6278841,
+  "zone:BFUSD:4h:0.99925:2026-12-16": 1797462997.5828226,
   "zone:BFUSD:4h:0.99945:2026-12-09": 1796822334.8473928,
   "zone:BFUSD:4h:0.99945:2026-12-10": 1796878752.3413274,
   "zone:BFUSD:4h:0.99945:2026-12-11": 1796965207.0503154,
@@ -3846,6 +3858,7 @@
   "zone:GHO:4h:0.99865:2026-12-14": 1797267572.598247,
   "zone:GHO:4h:0.9986:2026-12-11": 1797037147.4748096,
   "zone:GHO:4h:0.9987:2026-12-15": 1797325141.4700367,
+  "zone:GHO:4h:0.9987:2026-12-16": 1797463008.4122453,
   "zone:GHO:4h:0.9992:2026-12-14": 1797296374.9360893,
   "zone:GHO:4h:0.9992:2026-12-15": 1797310763.5216084,
   "zone:GHO:4h:0.99935:2026-12-15": 1797368332.2857416,
@@ -3902,6 +3915,7 @@
   "zone:LINK:1d:7.004:2026-12-12": 1797123541.1929398,
   "zone:LINK:1d:7.004:2026-12-14": 1797296348.8540952,
   "zone:LINK:1d:7.004:2026-12-15": 1797398071.1728911,
+  "zone:LTC:4h:40.835:2026-12-16": 1797462986.6314807,
   "zone:LUNC:1d:3.607e-05:2026-12-14": 1797296401.023221,
   "zone:LUNC:1d:3.872e-05:2026-12-13": 1797209973.402161,
   "zone:LUNC:1d:3.911e-05:2026-12-09": 1796864363.0140288,
@@ -3936,6 +3950,7 @@
   "zone:NIGHT:4h:0.04471:2026-12-10": 1796893162.0747006,
   "zone:OKB:1d:81.865:2026-12-14": 1797296362.054152,
   "zone:OKB:1d:87.115:2026-12-12": 1797123563.965481,
+  "zone:OKB:4h:77.685:2026-12-16": 1797462995.3533719,
   "zone:OKB:4h:81.425:2026-12-09": 1796822329.0883822,
   "zone:OKB:4h:81.64:2026-12-09": 1796835539.409289,
   "zone:OKB:4h:81.64:2026-12-10": 1796893145.2227218,
@@ -3977,6 +3992,7 @@
   "zone:PYTH:4h:0.040195:2026-12-14": 1797296392.9535995,
   "zone:PYTH:4h:0.040195:2026-12-15": 1797339566.9515102,
   "zone:PYTH:4h:0.040195:2026-12-16": 1797398108.4800606,
+  "zone:QNT:4h:110.585:2026-12-16": 1797462996.128247,
   "zone:QNT:4h:123.715:2026-12-12": 1797123567.2167988,
   "zone:RAY:1d:1.1994:2026-12-08": 1796822363.9513526,
   "zone:RAY:4h:1.17055:2026-12-10": 1796921974.6101103,
@@ -4000,6 +4016,7 @@
   "zone:STRK:4h:0.0388:2026-12-15": 1797310777.7434201,
   "zone:STRK:4h:0.03901:2026-12-11": 1797022748.5862885,
   "zone:STRK:4h:0.03901:2026-12-12": 1797065997.445119,
+  "zone:STRK:4h:0.03923:2026-12-16": 1797463021.458055,
   "zone:STRK:4h:0.03959:2026-12-16": 1797438007.9655504,
   "zone:STRK:4h:0.03981:2026-12-11": 1796993955.0254054,
   "zone:STRK:4h:0.03981:2026-12-14": 1797224435.6977897,
