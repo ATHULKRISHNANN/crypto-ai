@@ -1081,7 +1081,7 @@
   {
    "id": 913,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.67,
    "signal_bar": "2026-12-19 17:00:00",
@@ -1099,12 +1099,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "XLM-1h-futures-breakdown-short-202612191700"
+   "signal_id": "XLM-1h-futures-breakdown-short-202612191700",
+   "entry": 0.1187,
+   "entry_time": "2026-12-19 18:30:00"
   },
   {
    "id": 914,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.25,
    "signal_bar": "2026-12-19 17:00:00",
@@ -1122,12 +1124,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "XLM-1h-futures-breakdown-short-202612191700"
+   "signal_id": "XLM-1h-futures-breakdown-short-202612191700",
+   "entry": 0.1187,
+   "entry_time": "2026-12-19 18:30:00"
   },
   {
    "id": 915,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.85,
    "signal_bar": "2026-12-19 17:00:00",
@@ -1145,12 +1149,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "XLM-1h-futures-breakdown-short-202612191700"
+   "signal_id": "XLM-1h-futures-breakdown-short-202612191700",
+   "entry": 0.1187,
+   "entry_time": "2026-12-19 18:30:00"
   },
   {
    "id": 916,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.9,
    "signal_bar": "2026-12-19 17:00:00",
@@ -1168,12 +1174,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "XLM-1h-futures-breakdown-short-202612191700"
+   "signal_id": "XLM-1h-futures-breakdown-short-202612191700",
+   "entry": 0.1187,
+   "entry_time": "2026-12-19 18:30:00"
   },
   {
    "id": 917,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.76,
    "signal_bar": "2026-12-19 17:00:00",
@@ -1191,7 +1199,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "XLM-1h-futures-breakdown-short-202612191700"
+   "signal_id": "XLM-1h-futures-breakdown-short-202612191700",
+   "entry": 0.1187,
+   "entry_time": "2026-12-19 18:30:00"
   }
  ],
  "next_id": 918
