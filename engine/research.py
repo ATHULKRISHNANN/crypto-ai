@@ -19,7 +19,7 @@ from collections import defaultdict
 import numpy as np
 
 from .backtest import get_profile, passes_gate, simulate
-from .config import STATE_DIR
+from .config import STATE_DIR, TF_HOURS
 from .signals import FEATURES, SETUP_NAMES
 
 
@@ -78,11 +78,18 @@ def collect(cfg, md, uni, breg, analyze, log=print, budget_s=40 * 60):
                 for s in sigs:
                     if mode == "swing" and s.direction != "long":
                         continue
-                    res = {}
+                    res, costs = {}, {}
+                    plan = abs(s.price - s.stop)
                     for name, prof in profiles.items():
                         t = simulate(s, df, cfg, mode, tf, profile=prof)
                         res[name] = (None if (t is None or not t.closed or t.cancelled) else float(t.r),
                                      t.exit_idx if t is not None else None, t.cancelled if t is not None else "")
+                        if res[name][0] is not None and plan > 0:      # the cost already deducted from R, in R
+                            rk = cfg["risk"]
+                            c_ = (2 * rk["fee_rate"][mode] + 2 * rk["slippage_pct"]) * t.entry / plan
+                            if mode == "futures":
+                                c_ += rk["funding_rate_per_8h"] * (t.bars * TF_HOURS.get(tf, 1) / 8) * t.entry / plan
+                            costs[name] = float(c_)
                     key = (s.setup, s.direction)
                     prior = [r for (xi, r) in history[key] if xi is not None and xi < s.idx]
                     verified, _ = passes_gate(_gate_stats(prior), cfg)
@@ -95,6 +102,8 @@ def collect(cfg, md, uni, breg, analyze, log=print, budget_s=40 * 60):
                            "period": "train" if s.idx < cut_idx else "test", "cancel": canc,
                            "time": str(s.time)}
                     row.update({f"r_{k}": v[0] for k, v in res.items()})
+                    row.update({f"c_{k}": v for k, v in costs.items()})
+                    row["horizon_h"] = cfg["risk"]["max_hold_bars"][mode] * TF_HOURS.get(tf, 1)
                     rows.append(row)
             log(f"[research] {coin['symbol']} {tf}: {len(sigs)} signals (held out from {cut_time:%Y-%m-%d})")
     return rows

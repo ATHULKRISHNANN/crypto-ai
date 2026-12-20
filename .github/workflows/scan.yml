@@ -4,7 +4,7 @@ name: scan
 # and send results to Telegram. State (signals, paper trades) is committed to the `state` branch.
 on:
   schedule:
-    - cron: "7,37 * * * *"        # :07 and :37 past each hour, UTC (GitHub may start runs a few minutes late)
+    - cron: "2,12,22,32,42,52 * * * *"   # every 10 min: GitHub skips many scheduled runs under load, so ask often
   workflow_dispatch:
     inputs:
       test_only:

@@ -23,7 +23,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -56,6 +56,14 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           if [ -n "$ONLY" ]; then python main.py research --only $ONLY; else python main.py research; fi
+
+      - name: Weekly comparison report
+        if: ${{ !inputs.only }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATE_DIR: ${{ github.workspace }}/state
+        run: python main.py weekly-report
 
       - name: Save results
         if: always()

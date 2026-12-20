@@ -137,7 +137,10 @@ def test_paper_trading_end_to_end(cfg, monkeypatch):
     text, _ = build_report(sc2.store, sc2.paper.book, cfg)
     assert "DAILY PAPER-TRADING REPORT" in text
 
-    from engine.report import futures_update
+    from engine.report import futures_update, weekly_report
+    assert "WEEKLY COMPARISON" in weekly_report(sc2.store, sc2.paper.book, cfg)
+    sig_rows = sc2.store.signals()
+    assert all(r.get("paper_status") for r in sig_rows if r.get("score_classic")), "every new signal records its paper decision"
     fu = futures_update(sc2.store, sc2.paper.book, cfg)
     assert "FUTURES PAPER UPDATE" in fu and "SOL" in fu
     print(fu)
@@ -239,3 +242,32 @@ def test_gate_cannot_be_off_without_learned_weights(cfg):
     S._LEARNED_CACHE["w"] = {"intercept": 50, "setup": {}, "weights": {}}
     assert S.gate_enabled(c) is False
     S._LEARNED_CACHE.clear()
+
+
+def test_validation_runs_on_synthetic(cfg):
+    from engine.research import collect
+    from engine import validate as VAL
+    c = json.loads(json.dumps(cfg))
+    c["timeframes"] = {"swing": ["4h"], "futures": ["4h"]}
+    md = FakeMD(lambda sym, tf: M.synthetic({"BTC": 3, "SOL": 9, "ETH": 21}[sym.split("/")[0]], n=2200))
+    uni = [{"symbol": s, "rank": i, "spot": f"{s}/USDT", "futures": f"{s}/USDT:USDT", "src": "spot"}
+           for i, s in enumerate(("BTC", "ETH", "SOL"), 1)]
+    rows = collect(c, md, uni, None, analyze, log=lambda *a: None)
+    btc = M.synthetic(5, n=900, freq="1D")
+    V = VAL.validate(rows, c, btc)
+    assert "verdicts" in V and V["checks"]["walk_forward"]
+    assert "VALIDATION" in VAL.report_text(V, c)
+    # costs are inside R: gross = net + cost for every costed row
+    r0 = next(r for r in rows if r.get("c_current") is not None)
+    assert r0["c_current"] > 0
+
+
+def test_safety_evaluate():
+    from engine.safety import evaluate
+    lim = {"window": 25, "mean_p01": -0.35, "max_dd_p99": 8.0}
+    ok_run = [0.3, -1, 0.5, -1, 1.2, 0.2] * 5
+    assert evaluate(ok_run, lim)[0] is False
+    bad_run = [-1.0] * 20 + [0.2] * 5
+    br, why = evaluate(bad_run, lim)
+    assert br and ("average" in why or "drawdown" in why)
+    assert evaluate([-0.4] * 22, None)[0] is True          # CI entirely below zero, even without limits

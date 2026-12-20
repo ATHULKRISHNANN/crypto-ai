@@ -102,6 +102,7 @@ score:
   # Held-out test (Dec 2026): learned score >= 55 -> +0.07R/trade over 393 futures trades (54% win)
   # and +0.17R over 70 swing trades, vs -0.08R for the classic score at the same threshold.
   mode: learned              # classic = hand-set weights below
+  fallback: pause            # if learned weights are missing: pause trade alerts (validation: classic+gate was not profitable)
   weights:                   # classic weights (points added to the setup's base score)
     trend_align: 15
     counter_trend: -10
@@ -119,6 +120,10 @@ score:
     sweep_volume: 5
     extended: 0              # price stretched far from EMA20 in the trade direction (late entry)
     big_prior_move: 0        # large move in the trade direction over the last 10 candles
+
+safety:                      # auto-suspend trade alerts on validated deterioration (paper trading continues)
+  enabled: true
+  since: "2026-12-20"        # live record counted from the switch to the learned score
 
 research:
   train_fraction: 0.7        # first 70% of each coin's history to learn on, last 30% held out

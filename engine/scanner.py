@@ -239,6 +239,9 @@ class Scanner:
             self._alert_news(news)
         breg = self._btc_regime()
 
+        # update open paper positions FIRST, so a trade that already closed can't block a new signal
+        events = self.paper.update(self._get_df)
+        self.alerts_paused, pause_reason = self._alert_gate()
         tfs = sorted(set(cfg["timeframes"]["swing"]) | set(cfg["timeframes"]["futures"]),
                      key=lambda t: self.md.timeframe_ex.parse_timeframe(t))
         sent = traded = scanned = 0
@@ -286,7 +289,7 @@ class Scanner:
                     watch += self._zone_watch(coin, tf, df)
             scanned += 1
 
-        events = self.paper.update(self._get_df)
+        events += self.paper.update(self._get_df)      # fills for anything opened this run whose candle already closed
         for account, text in events:
             print("[paper]", text)
             if account in ("swing", "futures") or (account.endswith("_research") and cfg["paper"].get("notify_research")):
@@ -350,7 +353,7 @@ class Scanner:
                                          "verified": int(ok), "signal_id": sid,
                                          "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
                                 profile=prof_name)
-        to_tg = ok or cfg["backtest_gate"]["show_unverified"]
+        to_tg = (ok or cfg["backtest_gate"]["show_unverified"]) and not self.alerts_paused
         st.add_signal({"id": sid, "created_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
                        "bar_time": str(s.time), "symbol": coin["symbol"], "data_symbol": dsym, "exchange": ex_id,
                        "tf": tf, "mode": mode, "setup": s.setup, "direction": s.direction, "price": s.price,
@@ -359,7 +362,8 @@ class Scanner:
                        "bt_pf": round(min(stt.get("profit_factor", 0), 99), 2), "bt_avg_r": round(stt.get("avg_r", 0), 3),
                        "sent_to_telegram": int(bool(to_tg)), "score_classic": s.score_classic,
                        "score_learned": score_from(s.setup, s.features, {}, self.learned) if self.learned else "",
-                       "features": ";".join(sorted(s.features))})
+                       "features": ";".join(sorted(s.features)),
+                       "paper_status": f"opened #{pos['id']} in {account}" if pos else f"not opened ({account}): {reason}"})
         if not to_tg:
             return 0, int(pos is not None)
         mult = coin.get("fut_mult", 1) if (mode == "futures" and src != "futures") else 1
@@ -383,6 +387,22 @@ class Scanner:
         else:
             self.alert.send(caption + "\n\n" + details, html=True)
         return 1, int(pos is not None)
+
+    def _alert_gate(self):
+        """Returns (paused, reason). Paper trading always continues; only Telegram trade alerts pause."""
+        from .safety import check_safety
+        cfg, st = self.cfg, self.store
+        sc = cfg.get("score", {})
+        if sc.get("mode") == "learned" and not self.learned and sc.get("fallback", "pause") == "pause":
+            if st.once(f"warn:noweights:{time.strftime('%Y-%m-%d')}"):
+                self.alert.send("⏸ Trade alerts paused: the learned score weights are missing. The old score lost money in "
+                                "validation, so no alerts are sent until the weekly research restores the weights. "
+                                "Paper trading continues.")
+            return True, "learned weights missing"
+        paused, reason, msg = check_safety(cfg, st)
+        if msg:
+            self.alert.send(msg)
+        return paused, reason
 
     def _zone_watch(self, coin, tf, df):
         _, _, trend, zones = current_zones(df, self.cfg["analysis"])

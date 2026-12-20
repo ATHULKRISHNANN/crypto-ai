@@ -256,3 +256,83 @@ def futures_update(store, book, cfg):
               + "</pre>", "<i>◀ = plan used for your alerts. Switch only when this AND the research results agree.</i>"]
     L += ["", "<i>Paper trading only - no real money. Not financial advice.</i>"]
     return "\n".join(L)
+
+
+# ---------------------------------------------------------------------------- weekly comparison (item 10/12)
+def weekly_report(store, book, cfg):
+    """Live paper results of the last 7 days vs what validation expects, plus a review of losing trades."""
+    from html import escape as e
+    import json as _json
+    from .config import STATE_DIR
+    from .validate import boot_ci, loser_patterns
+    try:
+        V = _json.loads((STATE_DIR / "research" / "validation.json").read_text())
+    except Exception:
+        V = {}
+    now = pd.Timestamp.now(tz="UTC").tz_localize(None)
+    wk = str(now - pd.Timedelta(days=7))
+    since = cfg.get("safety", {}).get("since", "2026-12-20")
+    T = [t for t in store.trades() if t["exit_reason"] != "cancelled"]
+    for t in T:
+        t["r"] = float(t["r"])
+    L = [f"🗓 <b>WEEKLY COMPARISON</b> · {_today(cfg)}", ""]
+    exp = (V.get("checks", {}).get("walk_forward", {}) or {}).get("futures", {})
+    if exp.get("n"):
+        ci = exp.get("ci_day") or exp.get("ci")
+        L.append(f"Validated expectation (futures, out-of-sample): {exp['avg']:+.3f}R/trade "
+                 f"[95% CI {ci[0]:+.3f} to {ci[1]:+.3f}], win {exp['win']:.0%}")
+        L.append("")
+
+    def line(name, rows):
+        rs = [t["r"] for t in rows]
+        if not rs:
+            return f"{name}: no closed trades"
+        lo, hi = boot_ci(rs) if len(rs) >= 10 else (float("nan"), float("nan"))
+        ci = f" [CI {lo:+.2f} to {hi:+.2f}]" if lo == lo else " (too few for a CI)"
+        return f"{name}: {len(rs)} trades · win {np.mean(np.array(rs) > 0):.0%} · avg {np.mean(rs):+.3f}R · total {sum(rs):+.1f}R{ci}"
+
+    L.append("<b>This week</b>")
+    for acc, name in (("futures", "Futures alerts (verified)"), ("futures_research", "Futures below the score bar"),
+                      ("swing", "Swing alerts"), ("swing_research", "Swing below the bar")):
+        L.append(line(name, [t for t in T if t["mode"] == acc and t["exit_time"] >= wk]))
+    L += ["", f"<b>Since the learned score went live ({since})</b>"]
+    for acc, name in (("futures", "Futures alerts"), ("futures_research", "Below the bar")):
+        L.append(line(name, [t for t in T if t["mode"] == acc and t["exit_time"] >= since]))
+    sh = [(n, [t for t in T if t["mode"] == f"shadow_futures_{n}" and t["exit_time"] >= since]) for n in cfg["exits"]["profiles"]]
+    if any(x[1] for x in sh):
+        L += ["", "<b>Exit plans, same live signals</b>"] + [line(n, rows) for n, rows in sh if rows]
+    st = store.kv_get("suspension") or {}
+    L += ["", "🛑 Alerts SUSPENDED since " + st.get("since", "?") + ": " + e(st.get("reason", "")) if st.get("active")
+          else "🟢 Alerts active - live record inside the validated safety limits."]
+    # losing trades this week
+    sig = {s["id"]: s for s in store.signals()}
+    losers = [t for t in T if t["mode"] in ("futures", "swing") and t["exit_time"] >= wk and t["r"] < -0.05]
+    if losers:
+        L += ["", "<b>Losing alert trades this week</b>"]
+        known = {x["pattern"] for x in (V.get("checks", {}).get("loser_patterns") or [])}
+        for t in sorted(losers, key=lambda t: t["r"]):
+            s = sig.get(t["signal_id"], {})
+            feats = set(filter(None, (s.get("features") or "").split(";")))
+            flags = [p for p in known if (p.startswith("factor:") and p[7:] in feats) or p == f"setup:{t['setup']}"
+                     or (p == "dir:long" and t["direction"] == "long") or p == f"tf:{t['tf']}"]
+            L.append(f"❌ {e(t['symbol'])} {t['direction']} {e(t['setup'])} {t['tf']} {t['r']:+.2f}R · "
+                     f"worst {float(t['mae_r'] or 0):.1f}R / best {float(t['mfe_r'] or 0):.1f}R"
+                     + (f" · known weak pattern: {', '.join(flags)}" if flags else ""))
+    # live loser pattern search (all non-shadow live trades with recorded factors)
+    rows = []
+    for t in T:
+        s = sig.get(t["signal_id"])
+        if not s or not s.get("features") or t["mode"].startswith("shadow_"):
+            continue
+        rows.append({"f": {k: 1 for k in s["features"].split(";") if k}, "setup": t["setup"], "dir": t["direction"],
+                     "tf": t["tf"], "time": t["signal_bar"], "r": t["r"]})
+    pats = loser_patterns(rows, "r")
+    L.append("")
+    if pats:
+        L.append("<b>Live losing-trade patterns (statistically significant)</b>")
+        L += [f"• {e(x['pattern'])}: avg {x['avg_with']:+.2f}R when present vs {x['avg_without']:+.2f}R" for x in pats[:5]]
+    else:
+        L.append(f"Live losing-trade patterns: none significant yet ({len(rows)} live trades with recorded factors; "
+                 f"at least 100 needed).")
+    L += ["", "<i>No profitability claim until the live record confirms the validated numbers.</i>"]
+    return "\n".join(L)

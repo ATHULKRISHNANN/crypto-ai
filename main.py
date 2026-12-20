@@ -113,8 +113,28 @@ def cmd_research(cfg, a):
     res, model = analyse(rows, cfg)
     recs = recommend(res, cfg)
     save(res, recs, model, rows)
+    alert = Alerter(cfg)
+    alert.send(telegram_report(res, recs, cfg), html=True)
+    # independent validation of the learned score on the same historical signals
+    from engine import validate as VAL
+    try:
+        btc_daily = _load(md, "BTC")("1d")
+    except Exception:
+        btc_daily = None
+    V = VAL.validate(rows, cfg, btc_daily)
+    VAL.save(V)
+    alert.send(VAL.report_text(V, cfg), html=True)
     st.save()
-    Alerter(cfg).send(telegram_report(res, recs, cfg), html=True)
+    return 0
+
+
+def cmd_weekly(cfg, a):
+    from engine.alerts import Alerter
+    from engine.paper import PaperBook
+    from engine.report import weekly_report
+    from engine.storage import Store
+    st = Store()
+    Alerter(cfg).send(weekly_report(st, PaperBook(cfg, st).book, cfg), html=True)
     return 0
 
 
@@ -208,6 +228,7 @@ def main():
     dr.add_argument("--only", choices=["futures"], default=None, help="send only the futures paper update")
     sub.add_parser("run")
     rs = sub.add_parser("research"); rs.add_argument("--only", nargs="*")
+    sub.add_parser("weekly-report")
     z = sub.add_parser("zones"); z.add_argument("symbol"); z.add_argument("--tf", default="4h")
     b = sub.add_parser("backtest"); b.add_argument("symbol"); b.add_argument("--tf", default="4h")
     b.add_argument("--mode", default="futures", choices=["swing", "futures"])
@@ -215,7 +236,7 @@ def main():
     dm.add_argument("--telegram", action="store_true", help="also send the demo signals to Telegram (preview the format)")
     a = ap.parse_args()
     cfg = load_config(a.config)
-    fn = {"scan": cmd_scan, "daily-report": cmd_daily, "run": cmd_run, "zones": cmd_zones, "research": cmd_research,
+    fn = {"scan": cmd_scan, "daily-report": cmd_daily, "run": cmd_run, "zones": cmd_zones, "research": cmd_research, "weekly-report": cmd_weekly,
           "backtest": cmd_backtest, "demo": cmd_demo}[a.cmd]
     return fn(cfg, a) or 0
 
