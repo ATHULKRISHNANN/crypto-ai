@@ -1306,7 +1306,7 @@
   {
    "id": 929,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.38,
    "signal_bar": "2026-12-19 22:00:00",
@@ -1324,12 +1324,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200"
+   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200",
+   "entry": 184.2,
+   "entry_time": "2026-12-20 00:00:00"
   },
   {
    "id": 930,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.95,
    "signal_bar": "2026-12-19 22:00:00",
@@ -1347,12 +1349,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200"
+   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200",
+   "entry": 184.2,
+   "entry_time": "2026-12-20 00:00:00"
   },
   {
    "id": 931,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.73,
    "signal_bar": "2026-12-19 22:00:00",
@@ -1370,12 +1374,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200"
+   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200",
+   "entry": 184.2,
+   "entry_time": "2026-12-20 00:00:00"
   },
   {
    "id": 932,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.61,
    "signal_bar": "2026-12-19 22:00:00",
@@ -1393,12 +1399,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200"
+   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200",
+   "entry": 184.2,
+   "entry_time": "2026-12-20 00:00:00"
   },
   {
    "id": 933,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.46,
    "signal_bar": "2026-12-19 22:00:00",
@@ -1416,7 +1424,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200"
+   "signal_id": "BCH-1h-futures-breakdown_retest-short-202612192200",
+   "entry": 184.2,
+   "entry_time": "2026-12-20 00:00:00"
   }
  ],
  "next_id": 934
