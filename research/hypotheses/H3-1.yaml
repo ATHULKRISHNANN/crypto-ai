@@ -38,5 +38,5 @@ dev:
   wf_oos_sharpe: 0.357
   plateau: 0.875
   dev_sharpe: 1.257
-  sharpe_2x: 1.085
+  sharpe_2x: 1.092
   deflated_sharpe: 0.593

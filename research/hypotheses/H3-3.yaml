@@ -1,21 +1,49 @@
 id: H3-3
-title: Market-neutral combination of credible features (low volatility, low funding, near 52-week high)
-status: registered_pending_build
-condition: built only if >= 3 features are credible (PROTOCOL_v3 s5) with pairwise |corr| < 0.7
+title: Market-neutral combination of credible features (low volatility, low funding,
+  near 52-week high)
+status: holdout_candidate
+condition: built only if >= 3 features are credible (PROTOCOL_v3 s5) with pairwise
+  |corr| < 0.7
 feature_study:
-  credible: [funding7, premium7, structure365, volatility30]
-  distinct: [funding7, structure365, volatility30]
-rationale: >
-  Low-volatility / betting-against-beta (Frazzini & Pedersen 2014), crowding in leveraged longs (high funding
-  predicts lower returns; Schmeling, Schrimpf & Todorov), 52-week-high anchoring (George & Hwang 2004).
+  credible:
+  - funding7
+  - premium7
+  - structure365
+  - volatility30
+  distinct:
+  - funding7
+  - structure365
+  - volatility30
+rationale: 'Low-volatility / betting-against-beta (Frazzini & Pedersen 2014), crowding
+  in leveraged longs (high funding predicts lower returns; Schmeling, Schrimpf & Todorov),
+  52-week-high anchoring (George & Hwang 2004).
+
+  '
 construction_fixed_before_build:
   universe: point-in-time top 20 by 30-day median volume with funding history
-  score: mean of cross-sectional z-scores of (-volatility30, -funding7, +structure365); a coin needs all three
-  legs: long the 5 highest scores, short the 5 lowest; inverse-volatility weights, 50/50 gross, 15% cap, 25% band
-  beta: legs rescaled so the ex-ante BTC beta is zero (rolling 90d beta), because sorting on volatility
-        mechanically shorts high-beta coins and the holdout gate requires |beta| < 0.3
+  score: mean of cross-sectional z-scores of (-volatility30, -funding7, +structure365);
+    a coin needs all three
+  legs: long the 5 highest scores, short the 5 lowest; inverse-volatility weights,
+    50/50 gross, 15% cap, 25% band
+  beta: legs rescaled so the ex-ante BTC beta is zero (rolling 90d beta), because
+    sorting on volatility mechanically shorts high-beta coins and the holdout gate
+    requires |beta| < 0.3
   rebalance: weekly (Sunday close)
   costs: perp taker 0.05% + measured/tier slippage + actual funding by side
   grid: none (single configuration)
-dev_gates: net Sharpe > 0 on 2019-2025, positive net Sharpe in the walk-forward years 2021-2025 combined, Sharpe > 0 at 2x costs
+dev_gates: net Sharpe > 0 on 2019-2025, positive net Sharpe in the walk-forward years
+  2021-2025 combined, Sharpe > 0 at 2x costs
 holdout_gates: PROTOCOL_v3 s7 (market-neutral)
+dev:
+  sharpe: 1.165
+  wf_2021_2025: 1.104
+  sharpe_2x: 0.973
+  beta: 0.003
+  by_year:
+    2019: .nan
+    2020: 2.07
+    2021: 1.24
+    2022: -0.03
+    2023: 0.12
+    2024: 2.54
+    2025: 1.81

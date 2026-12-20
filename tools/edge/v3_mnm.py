@@ -182,7 +182,7 @@ def main(root):
               "dev": {"wf_oos_sharpe": round(wf, 3), "plateau": plateau, "dev_sharpe": round(ss["sharpe"], 3),
                       "sharpe_2x": round(s2x, 3), "deflated_sharpe": round(dsr, 3)}})
     hf.write_text(yaml.safe_dump(h, sort_keys=False))
-    C.registry_append([{"section": "H3-1", "strategy": "mnm", "params": json.dumps({k: r[k] for k in ("L", "reb", "m", "hold", "beta")}),
+    C.registry_replace("H3-1", [{"section": "H3-1", "strategy": "mnm", "params": json.dumps({k: r[k] for k in ("L", "reb", "m", "hold", "beta")}),
                         "period": "dev2019-2025", "sharpe": r["sharpe"], "gross_sharpe": r["gross"], "note": "cycle3 dev"} for r in rows])
     infra.log_experiment("H3-1 mnm dev", "PROTOCOL_v3", {"grid": len(grid)}, {"wf": wf, "plateau": plateau, "selected": best,
                          "dev_sharpe": ss["sharpe"], "sharpe_2x": s2x, "dsr": dsr}, ["spot_history"], "development")

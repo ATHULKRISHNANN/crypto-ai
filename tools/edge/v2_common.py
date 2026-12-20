@@ -106,7 +106,9 @@ def backtest_weights(W, opn, slip, funding=None, fee=FEE_TAKER, cost_mult=1.0, f
     if funding is not None:
         f = funding.reindex_like(pos)
         fc = (pos * f.fillna(0.0)).sum(axis=1) + (pos.abs() * f.isna() * funding_default).sum(axis=1)
-    net = gross - (cost + fc) * cost_mult
+    # cost stress multiplies TRANSACTION costs only; funding is a measured cash flow (doubling it would also
+    # double funding RECEIVED and flatter carry-like strategies) - corrected in cycle 3
+    net = gross - cost * cost_mult - fc
     return {"net": net, "gross": gross, "cost": cost + fc, "fees_slip": cost, "funding": fc,
             "turnover": turn.sum(axis=1), "pos": pos, "contrib": (pos * ret.fillna(0.0)).sum()}
 
@@ -162,3 +164,15 @@ def deflated_sharpe(daily, sr_trials_ann, n_trials, ppy=365):
     sk, ku = skew(x), kurtosis(x, fisher=False)
     den = math.sqrt(max(1 - sk * sr + (ku - 1) / 4 * sr ** 2, 1e-12))
     return float(norm.cdf((sr - sr0) * math.sqrt(T - 1) / den))
+
+
+def registry_replace(section, rows):
+    """Idempotent: re-running the same deterministic experiment replaces its rows instead of duplicating them."""
+    if REGISTRY.exists():
+        old = list(csv.DictReader(REGISTRY.open()))
+        keep = [r for r in old if r.get("section") != section]
+        with REGISTRY.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(keep)
+    registry_append(rows)

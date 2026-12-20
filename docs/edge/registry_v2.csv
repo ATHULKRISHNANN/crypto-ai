@@ -93,3 +93,86 @@ run,section,strategy,params,period,sharpe,gross_sharpe,breakeven_bps,p_boot,p_pe
 2026-12-20 12:19,C,C3_oi_price,"{""h"": 24}",dev,0.2561,0.8881,16.8856,,,-0.7502,,,,,
 2026-12-20 12:19,C,C3_oi_price,"{""h"": 72}",dev,0.1969,0.6138,20.1238,,,-1.3335,,,,,
 2026-12-20 12:26,A,A_pullback_1h_perp8,"r10,sma5,market",val,0.2789,1.7399,,0.4,0.0033,0.3197,-1.166,1.15,-0.4,,single validation run
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb sma5 market,thr1,dev2021-2025,0.9955,,,,,,,,,,9.33bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb sma5 postonly_entry,thr1,dev2021-2025,1.1432,,,,,,,,,,10.62bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb sma5 postonly_entry,thr3,dev2021-2025,0.9543,,,,,,,,,,8.80bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb sma5 postonly_both,thr1,dev2021-2025,1.1277,,,,,,,,,,10.62bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb sma5 postonly_both,thr3,dev2021-2025,0.6699,,,,,,,,,,6.30bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb hold24 market,thr1,dev2021-2025,-0.126,,,,,,,,,,-8.07bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb hold24 postonly_entry,thr1,dev2021-2025,-0.1159,,,,,,,,,,-7.41bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb hold24 postonly_entry,thr3,dev2021-2025,-0.1569,,,,,,,,,,-10.02bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb hold24 postonly_both,thr1,dev2021-2025,-0.0928,,,,,,,,,,-5.93bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdtm_bnb hold24 postonly_both,thr3,dev2021-2025,-0.159,,,,,,,,,,-10.15bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo sma5 market,thr1,dev2021-2025,0.2863,,,,,,,,,,2.41bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo sma5 postonly_entry,thr1,dev2021-2025,0.6337,,,,,,,,,,5.25bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo sma5 postonly_entry,thr3,dev2021-2025,0.3459,,,,,,,,,,2.86bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo sma5 postonly_both,thr1,dev2021-2025,0.7576,,,,,,,,,,6.38bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo sma5 postonly_both,thr3,dev2021-2025,0.1179,,,,,,,,,,1.00bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo hold24 market,thr1,dev2021-2025,0.4643,,,,,,,,,,11.34bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo hold24 postonly_entry,thr1,dev2021-2025,0.6014,,,,,,,,,,14.40bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo hold24 postonly_entry,thr3,dev2021-2025,0.5369,,,,,,,,,,12.40bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo hold24 postonly_both,thr1,dev2021-2025,0.7216,,,,,,,,,,17.30bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback binance_usdcm_promo hold24 postonly_both,thr3,dev2021-2025,0.6057,,,,,,,,,,14.03bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 sma5 market,thr1,dev2021-2025,0.7818,,,,,,,,,,7.33bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 sma5 postonly_entry,thr1,dev2021-2025,1.0161,,,,,,,,,,9.44bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 sma5 postonly_entry,thr3,dev2021-2025,0.8291,,,,,,,,,,7.64bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 sma5 postonly_both,thr1,dev2021-2025,1.0828,,,,,,,,,,10.20bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 sma5 postonly_both,thr3,dev2021-2025,0.6227,,,,,,,,,,5.86bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 hold24 market,thr1,dev2021-2025,-0.1572,,,,,,,,,,-10.07bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 hold24 postonly_entry,thr1,dev2021-2025,-0.1343,,,,,,,,,,-8.59bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 hold24 postonly_entry,thr3,dev2021-2025,-0.1749,,,,,,,,,,-11.17bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 hold24 postonly_both,thr1,dev2021-2025,-0.0992,,,,,,,,,,-6.34bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback bybit_vip0 hold24 postonly_both,thr3,dev2021-2025,-0.1655,,,,,,,,,,-10.57bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular sma5 market,thr1,dev2021-2025,0.8886,,,,,,,,,,8.33bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular sma5 postonly_entry,thr1,dev2021-2025,1.0691,,,,,,,,,,9.93bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular sma5 postonly_entry,thr3,dev2021-2025,0.8812,,,,,,,,,,8.12bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular sma5 postonly_both,thr1,dev2021-2025,1.0848,,,,,,,,,,10.22bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular sma5 postonly_both,thr3,dev2021-2025,0.6267,,,,,,,,,,5.90bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular hold24 market,thr1,dev2021-2025,-0.1416,,,,,,,,,,-9.07bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular hold24 postonly_entry,thr1,dev2021-2025,-0.1266,,,,,,,,,,-8.10bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular hold24 postonly_entry,thr3,dev2021-2025,-0.1674,,,,,,,,,,-10.69bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular hold24 postonly_both,thr1,dev2021-2025,-0.099,,,,,,,,,,-6.33bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback okx_regular hold24 postonly_both,thr3,dev2021-2025,-0.1652,,,,,,,,,,-10.55bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 sma5 market,thr1,dev2021-2025,0.9955,,,,,,,,,,9.33bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 sma5 postonly_entry,thr1,dev2021-2025,1.175,,,,,,,,,,10.91bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 sma5 postonly_entry,thr3,dev2021-2025,0.9856,,,,,,,,,,9.08bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 sma5 postonly_both,thr1,dev2021-2025,1.1892,,,,,,,,,,11.20bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 sma5 postonly_both,thr3,dev2021-2025,0.7289,,,,,,,,,,6.86bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 hold24 market,thr1,dev2021-2025,-0.126,,,,,,,,,,-8.07bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 hold24 postonly_entry,thr1,dev2021-2025,-0.1113,,,,,,,,,,-7.12bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 hold24 postonly_entry,thr3,dev2021-2025,-0.1524,,,,,,,,,,-9.73bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 hold24 postonly_both,thr1,dev2021-2025,-0.0837,,,,,,,,,,-5.35bps/signal gate=False
+2026-12-20 12:48,H3-2,pullback hyperliquid_tier0 hold24 postonly_both,thr3,dev2021-2025,-0.1502,,,,,,,,,,-9.59bps/signal gate=False
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 5, ""hold"": 0, ""beta"": false}",dev2019-2025,0.7102,1.0337,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 5, ""hold"": 0, ""beta"": true}",dev2019-2025,0.5597,0.8935,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 5, ""hold"": 28, ""beta"": false}",dev2019-2025,-0.0967,0.1123,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 5, ""hold"": 28, ""beta"": true}",dev2019-2025,-0.3308,-0.1314,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 8, ""hold"": 0, ""beta"": false}",dev2019-2025,0.771,1.0233,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 8, ""hold"": 0, ""beta"": true}",dev2019-2025,0.6413,0.8894,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 8, ""hold"": 28, ""beta"": false}",dev2019-2025,0.2327,0.3969,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 7, ""m"": 8, ""hold"": 28, ""beta"": true}",dev2019-2025,0.019,0.1743,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 5, ""hold"": 0, ""beta"": false}",dev2019-2025,1.0495,1.2781,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 5, ""hold"": 0, ""beta"": true}",dev2019-2025,1.0575,1.2984,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 5, ""hold"": 28, ""beta"": false}",dev2019-2025,0.6072,0.7827,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 5, ""hold"": 28, ""beta"": true}",dev2019-2025,0.3046,0.4714,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 8, ""hold"": 0, ""beta"": false}",dev2019-2025,1.2571,1.4269,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 8, ""hold"": 0, ""beta"": true}",dev2019-2025,1.2153,1.3873,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 8, ""hold"": 28, ""beta"": false}",dev2019-2025,0.7426,0.89,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 14, ""reb"": 14, ""m"": 8, ""hold"": 28, ""beta"": true}",dev2019-2025,0.6626,0.8026,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 5, ""hold"": 0, ""beta"": false}",dev2019-2025,0.4377,0.6829,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 5, ""hold"": 0, ""beta"": true}",dev2019-2025,0.2506,0.4922,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 5, ""hold"": 28, ""beta"": false}",dev2019-2025,-0.1559,-0.0035,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 5, ""hold"": 28, ""beta"": true}",dev2019-2025,-0.2023,-0.0576,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 8, ""hold"": 0, ""beta"": false}",dev2019-2025,0.4146,0.5927,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 8, ""hold"": 0, ""beta"": true}",dev2019-2025,0.2368,0.4005,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 8, ""hold"": 28, ""beta"": false}",dev2019-2025,0.2689,0.4031,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 7, ""m"": 8, ""hold"": 28, ""beta"": true}",dev2019-2025,0.0498,0.1737,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 5, ""hold"": 0, ""beta"": false}",dev2019-2025,0.4563,0.6308,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 5, ""hold"": 0, ""beta"": true}",dev2019-2025,0.261,0.4285,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 5, ""hold"": 28, ""beta"": false}",dev2019-2025,0.369,0.4999,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 5, ""hold"": 28, ""beta"": true}",dev2019-2025,0.2402,0.3618,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 8, ""hold"": 0, ""beta"": false}",dev2019-2025,0.6625,0.8006,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 8, ""hold"": 0, ""beta"": true}",dev2019-2025,0.4183,0.5393,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 8, ""hold"": 28, ""beta"": false}",dev2019-2025,0.5184,0.6465,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 8, ""hold"": 28, ""beta"": true}",dev2019-2025,0.1788,0.2908,,,,,,,,,cycle3 dev
+2026-12-20 12:50,H3-3,feature combo,fixed,dev2019-2025,1.1653,1.1643,,,,2.9571,0.9729,,,,cycle3 dev

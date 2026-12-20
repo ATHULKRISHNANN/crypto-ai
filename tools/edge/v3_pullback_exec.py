@@ -181,7 +181,10 @@ def main(fut_root, usdc_root):
         years = st["by_year_bps"]
         need = [2024, 2025]
         pos_years = sum(v > 0 for v in years.values())
-        gate = (all(years.get(y, -1) > 0 for y in need) and pos_years >= min(4, len(years)) and st_np["net_bps_per_signal"] > 0)
+        # strict PROTOCOL_v3 s4 reading: >= 4 of the 5 years 2021-2025 positive, incl. 2024 and 2025. A venue with
+        # less than 5 years of its own data cannot meet it (no relaxation for short histories).
+        gate = (len(years) >= 5 and all(years.get(y, -1) > 0 for y in need) and pos_years >= 4
+                and st_np["net_bps_per_signal"] > 0)
         r = {"venue": venue, "exit": ex_name, "method": method, "thr_bp": thr, "book": book,
              "spread_source": "measured USDT-M bookTicker" if book == "usdt" else "ASSUMED 2x USDT-M (min 1bp): no USDC-M spread sample",
              **st, "sharpe_daily": daily_sharpe(P), "net_bps_at_best_non_promo": st_np["net_bps_per_signal"], "dev_gate": bool(gate),
@@ -211,7 +214,7 @@ def main(fut_root, usdc_root):
                        "fill_rate": round(sel["fill_rate"], 3), "by_year_bps": sel["by_year_bps"]} if sel else
                       {"passing_configs": 0})})
     hf.write_text(yaml.safe_dump(h, sort_keys=False))
-    C.registry_append([{"section": "H3-2", "strategy": f"pullback {r['venue']} {r['exit']} {r['method']}", "params": f"thr{r['thr_bp']}",
+    C.registry_replace("H3-2", [{"section": "H3-2", "strategy": f"pullback {r['venue']} {r['exit']} {r['method']}", "params": f"thr{r['thr_bp']}",
                         "period": "dev2021-2025", "sharpe": r["sharpe_daily"], "note": f"{r['net_bps_per_signal']:.2f}bps/signal gate={r['dev_gate']}"}
                        for r in results])
     infra.log_experiment("H3-2 pullback execution dev", "PROTOCOL_v3", {"configs": len(results)},
