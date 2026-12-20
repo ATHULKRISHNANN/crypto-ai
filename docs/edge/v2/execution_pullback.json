@@ -1,0 +1,115 @@
+{
+ "per_symbol": {
+  "BTCUSDT": {
+   "trades": 310,
+   "half_spread_bps_used": 0.013796928527570376,
+   "half_spread_source": "measured bookTicker sample",
+   "ref_mean_bps": -0.5403514328791624,
+   "market_mean_bps": -10.572707082903609,
+   "fill_rate": 1.0,
+   "limit_in_mean_bps": -7.561726425806777,
+   "limit_both_mean_bps": -5.968140345227408
+  },
+  "ETHUSDT": {
+   "trades": 335,
+   "half_spread_bps_used": 0.02481913058583301,
+   "half_spread_source": "measured bookTicker sample",
+   "ref_mean_bps": 9.134512243482074,
+   "market_mean_bps": -0.8760998470882612,
+   "fill_rate": 0.9940298507462687,
+   "limit_in_mean_bps": 1.1935715669799096,
+   "limit_both_mean_bps": 0.7372129425234644
+  },
+  "SOLUSDT": {
+   "trades": 352,
+   "half_spread_bps_used": 0.1605497222491767,
+   "half_spread_source": "measured bookTicker sample",
+   "ref_mean_bps": 48.57231579206007,
+   "market_mean_bps": 38.39164738167528,
+   "fill_rate": 0.9829545454545454,
+   "limit_in_mean_bps": 39.03357015422172,
+   "limit_both_mean_bps": 40.791877778402736
+  },
+  "XRPUSDT": {
+   "trades": 317,
+   "half_spread_bps_used": 0.803923144947,
+   "half_spread_source": "measured bookTicker sample",
+   "ref_mean_bps": 24.88821253105281,
+   "market_mean_bps": 13.4344405159967,
+   "fill_rate": 0.9842271293375394,
+   "limit_in_mean_bps": 17.60022521653879,
+   "limit_both_mean_bps": 20.464839225794233
+  },
+  "DOGEUSDT": {
+   "trades": 322,
+   "half_spread_bps_used": 0.67272115708,
+   "half_spread_source": "measured bookTicker sample",
+   "ref_mean_bps": 42.00995260063997,
+   "market_mean_bps": 30.40439294486513,
+   "fill_rate": 0.9782608695652174,
+   "limit_in_mean_bps": 32.45710639207916,
+   "limit_both_mean_bps": 27.57527884119156
+  },
+  "BNBUSDT": {
+   "trades": 366,
+   "half_spread_bps_used": 1.0,
+   "half_spread_source": "assumed 1bp (no sample)",
+   "ref_mean_bps": 19.254180046874808,
+   "market_mean_bps": 7.212439007471802,
+   "fill_rate": 0.9863387978142076,
+   "limit_in_mean_bps": 10.24039029334155,
+   "limit_both_mean_bps": 10.610361386798155
+  },
+  "ADAUSDT": {
+   "trades": 363,
+   "half_spread_bps_used": 1.0,
+   "half_spread_source": "assumed 1bp (no sample)",
+   "ref_mean_bps": 26.67130255290503,
+   "market_mean_bps": 14.647155166493999,
+   "fill_rate": 0.977961432506887,
+   "limit_in_mean_bps": 14.410667587785165,
+   "limit_both_mean_bps": 14.561828825187439
+  },
+  "LINKUSDT": {
+   "trades": 336,
+   "half_spread_bps_used": 0.3378949146813468,
+   "half_spread_source": "measured bookTicker sample",
+   "ref_mean_bps": 16.735062520988816,
+   "market_mean_bps": 5.940899338262881,
+   "fill_rate": 0.9851190476190477,
+   "limit_in_mean_bps": 5.401206717334475,
+   "limit_both_mean_bps": 7.87717167657136
+  }
+ },
+ "assumptions": {
+  "through_bp": 1,
+  "limit_window_min": 60,
+  "fees": [
+   0.0002,
+   0.0005
+  ]
+ },
+ "all": {
+  "trades": 2701,
+  "ref_mean_bps": 23.60550524133353,
+  "market_mean_bps": 12.567408954283916,
+  "fill_rate": 0.9859311366160681,
+  "limit_in_mean_bps_filled": 14.222518027498198,
+  "limit_both_mean_bps_filled": 14.715634362039468,
+  "adverse_selection_bps": -1.7969818644744804,
+  "missed_ref_mean_bps": 149.53610274384786,
+  "limit_in_per_signal_bps": 14.02242336439382,
+  "limit_both_per_signal_bps": 14.508602112592042,
+  "by_year_market_bps": {
+   "2021": 16.64378665755828,
+   "2022": 8.929951267432644,
+   "2023": 12.366917190467541
+  },
+  "by_year_limit_both_bps": {
+   "2021": 17.257034667151014,
+   "2022": 11.187213833798271,
+   "2023": 15.288302853323348
+  },
+  "t_limit_both_per_signal": 3.263689204819124
+ }
+}

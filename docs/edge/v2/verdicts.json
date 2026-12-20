@@ -1,0 +1,132 @@
+{
+ "n_validated_hypotheses": 5,
+ "families": {
+  "B1_tsmom_ls": {
+   "selected": "{\"L\": 30, \"reb\": 7, \"u\": 10}",
+   "verdict": "failed",
+   "failed_gates": [
+    "p_boot<0.05",
+    "p_perm<0.05",
+    "BH_FDR_q0.10",
+    "alpha_t_vs_BTC>2"
+   ],
+   "gates": {
+    "net_sharpe>0": true,
+    "p_boot<0.05": false,
+    "p_perm<0.05": false,
+    "BH_FDR_q0.10": false,
+    "sharpe_2x_costs>0": true,
+    "positive_2024": true,
+    "positive_2025": true,
+    "coin_share<=30%": true,
+    "grid_val_positive>=50%": true,
+    "alpha_t_vs_BTC>2": false
+   }
+  },
+  "B2_tsmom_long": {
+   "selected": "{\"L\": 30, \"reb\": 7, \"u\": 10}",
+   "verdict": "failed",
+   "failed_gates": [
+    "p_boot<0.05",
+    "p_perm<0.05",
+    "BH_FDR_q0.10",
+    "alpha_t_vs_BTC>2"
+   ],
+   "gates": {
+    "net_sharpe>0": true,
+    "p_boot<0.05": false,
+    "p_perm<0.05": false,
+    "BH_FDR_q0.10": false,
+    "sharpe_2x_costs>0": true,
+    "positive_2024": true,
+    "positive_2025": true,
+    "coin_share<=30%": true,
+    "grid_val_positive>=50%": true,
+    "alpha_t_vs_BTC>2": false
+   }
+  },
+  "B3_xsmom_neutral": {
+   "selected": "{\"L\": 14, \"reb\": 14}",
+   "verdict": "failed",
+   "failed_gates": [
+    "p_boot<0.05",
+    "BH_FDR_q0.10"
+   ],
+   "gates": {
+    "net_sharpe>0": true,
+    "p_boot<0.05": false,
+    "p_perm<0.05": true,
+    "BH_FDR_q0.10": false,
+    "sharpe_2x_costs>0": true,
+    "positive_2024": true,
+    "positive_2025": true,
+    "coin_share<=30%": true,
+    "grid_val_positive>=50%": true
+   }
+  },
+  "B4_volmanaged_ew10": {
+   "selected": "{\"win\": 60}",
+   "verdict": "failed",
+   "failed_gates": [
+    "p_boot<0.05",
+    "p_perm<0.05",
+    "BH_FDR_q0.10",
+    "alpha_t_vs_BTC>2"
+   ],
+   "gates": {
+    "net_sharpe>0": true,
+    "p_boot<0.05": false,
+    "p_perm<0.05": false,
+    "BH_FDR_q0.10": false,
+    "sharpe_2x_costs>0": true,
+    "positive_2024": true,
+    "positive_2025": true,
+    "coin_share<=30%": true,
+    "grid_val_positive>=50%": true,
+    "alpha_t_vs_BTC>2": false
+   }
+  },
+  "C4a_orderflow_xs": {
+   "selected": "{\"kind\": \"xs\", \"win\": 7}",
+   "verdict": "failed",
+   "failed_gates": [
+    "stage 1 (development walk-forward / plateau)"
+   ],
+   "gates": {}
+  },
+  "C4b_orderflow_ts": {
+   "selected": "{\"kind\": \"ts\", \"win\": 7}",
+   "verdict": "failed",
+   "failed_gates": [
+    "stage 1 (development walk-forward / plateau)"
+   ],
+   "gates": {}
+  },
+  "C5_pairs": {
+   "selected": "{\"z\": 2.5}",
+   "verdict": "failed",
+   "failed_gates": [
+    "net_sharpe>0",
+    "p_boot<0.05",
+    "p_perm<0.05",
+    "BH_FDR_q0.10",
+    "sharpe_2x_costs>0",
+    "positive_2024",
+    "positive_2025",
+    "grid_val_positive>=50%"
+   ],
+   "gates": {
+    "net_sharpe>0": false,
+    "p_boot<0.05": false,
+    "p_perm<0.05": false,
+    "BH_FDR_q0.10": false,
+    "sharpe_2x_costs>0": false,
+    "positive_2024": false,
+    "positive_2025": false,
+    "coin_share<=30%": true,
+    "grid_val_positive>=50%": false
+   }
+  }
+ },
+ "survivors": []
+}

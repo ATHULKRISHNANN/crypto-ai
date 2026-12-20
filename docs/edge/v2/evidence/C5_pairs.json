@@ -1,0 +1,43 @@
+{
+ "strategy": "C5_pairs",
+ "verdict": "failed",
+ "failed_gates": [
+  "net_sharpe>0",
+  "p_boot<0.05",
+  "p_perm<0.05",
+  "BH_FDR_q0.10",
+  "sharpe_2x_costs>0",
+  "positive_2024",
+  "positive_2025",
+  "grid_val_positive>=50%"
+ ],
+ "selected": "{\"z\": 2.5}",
+ "validation": {
+  "sharpe": -0.6081899033198964,
+  "gross_sharpe": -0.5147991406536272,
+  "ann_ret": -0.04239711541529437,
+  "ann_vol": 0.06971032433104087,
+  "mdd": -0.11155951088646701,
+  "turnover_per_day": 0.015981648269573323,
+  "fees_slip_ann": 0.006823120115739089,
+  "funding_ann": -0.0003007097611949166,
+  "by_year": {
+   "2024": -0.32,
+   "2025": -0.81
+  },
+  "breakeven_bps": -60.98432350451265,
+  "alpha_ann": -0.047366716766248394,
+  "beta": 0.010412005437523053,
+  "alpha_t": -0.9947197882683881,
+  "alpha_vs_ew10": [
+   -0.048771915362295824,
+   0.01153928273208165,
+   -1.0083261090121511
+  ],
+  "p_boot": 0.833,
+  "p_perm": 0.6666666666666666,
+  "sharpe_2x": -0.7013406603670631,
+  "grid_val_positive": 0.0,
+  "max_coin_profit_share": NaN
+ }
+}
