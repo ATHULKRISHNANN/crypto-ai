@@ -1,0 +1,17 @@
+{
+ "hypothesis": "H3-3",
+ "independent": {
+  "dev_2019_2025": 1.1839203299770538,
+  "holdout_2026": 0.984717535367809
+ },
+ "research_engine": {
+  "dev_2019_2025": 1.165289688956303,
+  "holdout_2026": 0.8157175091409686
+ },
+ "tolerance": 0.15,
+ "match": {
+  "dev_2019_2025": true,
+  "holdout_2026": false
+ },
+ "reproduced": false
+}

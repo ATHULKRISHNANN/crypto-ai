@@ -161,9 +161,9 @@ def holdout_guard(hyp_id, cycle="cycle3"):
         raise PermissionError(f"{hyp_id}: registration changed since commit - re-register in a new cycle")
     budget = yaml.safe_load((HYP / f"{cycle}_budget.yaml").read_text())
     log = [json.loads(l) for l in HOLDOUT_LOG.read_text().splitlines()] if HOLDOUT_LOG.exists() else []
-    if any(e["hypothesis"] == hyp_id for e in log):
+    if any(e["hypothesis"] == hyp_id for e in log):  # evaluations and corrections both block a fresh test
         raise PermissionError(f"{hyp_id}: holdout already evaluated - no re-tests")
-    used = sum(1 for e in log if e["cycle"] == cycle)
+    used = sum(1 for e in log if e["cycle"] == cycle and e.get("type", "evaluation") == "evaluation")
     if used >= budget["max_holdout_evaluations"]:
         raise PermissionError(f"{cycle}: holdout budget exhausted ({used})")
     spec = yaml.safe_load(hf.read_text())
@@ -172,6 +172,19 @@ def holdout_guard(hyp_id, cycle="cycle3"):
     entry = {"at": _now(), "cycle": cycle, "hypothesis": hyp_id, "registration_commit": committed.split()[0],
              "evaluation_index": used + 1, "max": budget["max_holdout_evaluations"]}
     HOLDOUT_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with HOLDOUT_LOG.open("a") as f:
+        f.write(json.dumps(entry) + "\n")
+    return entry
+
+
+def holdout_correction(hyp_id, reason, cycle="cycle3"):
+    """Re-evaluate an ALREADY evaluated hypothesis only to fix an evaluator bug (strategy and gates unchanged).
+    Logged as a correction, never counted as a new evaluation; the earlier result is kept alongside."""
+    log = [json.loads(l) for l in HOLDOUT_LOG.read_text().splitlines()] if HOLDOUT_LOG.exists() else []
+    if not any(e["hypothesis"] == hyp_id and e.get("type", "evaluation") == "evaluation" for e in log):
+        raise PermissionError(f"{hyp_id}: nothing to correct - never evaluated")
+    entry = {"at": _now(), "cycle": cycle, "hypothesis": hyp_id, "type": "correction", "reason": reason,
+             "git_commit": _git(["rev-parse", "HEAD"])}
     with HOLDOUT_LOG.open("a") as f:
         f.write(json.dumps(entry) + "\n")
     return entry

@@ -16,6 +16,7 @@ from tools.edge.v3_mnm import betas, mnm                      # noqa: E402
 from tools.edge.v3_features_combo import combo_weights        # noqa: E402
 
 HO = infra.HOLDOUT
+CORRECTION = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--correction=")), None)
 OUT = Path("docs/edge/v3")
 
 
@@ -41,16 +42,23 @@ def evaluate(D, W, name):
 
 
 def main(root):
+    ok = ("holdout_candidate",) if not CORRECTION else ("rejected_holdout", "holdout_passed_pending_reproduction")
     cands = [h for h in ("H3-1", "H3-2", "H3-3")
-             if yaml.safe_load(Path(f"research/hypotheses/{h}.yaml").read_text()).get("status") == "holdout_candidate"]
+             if yaml.safe_load(Path(f"research/hypotheses/{h}.yaml").read_text()).get("status") in ok]
     K = len(cands)
     alpha = 0.05 / K
     D = V.load(root)                                              # full history: lookbacks need 2025 data
-    D = {k: (v.loc[:HO[1]] if isinstance(v, (pd.DataFrame, pd.Series)) else v) for k, v in D.items()}
+    # keep prices through the next open after the holdout end: cutting at HO[1] made the engine treat every
+    # position as delisted on the last day (2% slippage on the whole book). Metrics still stop at HO[1].
+    end = pd.Timestamp(HO[1]) + pd.Timedelta(days=1)
+    D = {k: (v.loc[:end] if isinstance(v, (pd.DataFrame, pd.Series)) else v) for k, v in D.items()}
     B = betas(D)
     results = {}
     for h in cands:
-        entry = infra.holdout_guard(h)                            # refuses re-tests / unregistered / over budget
+        if CORRECTION:
+            entry = infra.holdout_correction(h, CORRECTION)       # same strategy, same gates, evaluator bug fixed
+        else:
+            entry = infra.holdout_guard(h)                        # refuses re-tests / unregistered / over budget
         spec = yaml.safe_load(Path(f"research/hypotheses/{h}.yaml").read_text())
         W = mnm(D, spec["selected"], B) if h == "H3-1" else combo_weights(D, B)
         r = evaluate(D, W, h)
@@ -64,6 +72,8 @@ def main(root):
         results[h] = r
         hf = Path(f"research/hypotheses/{h}.yaml")
         spec["status"] = "holdout_passed_pending_reproduction" if r["verdict"] == "passed" else "rejected_holdout"
+        if CORRECTION and "holdout" in spec:
+            spec["holdout_before_correction"] = spec["holdout"]
         spec["holdout"] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k not in ("monthly_net", "guard", "gates")}
         spec["holdout"]["gates"] = gates
         hf.write_text(yaml.safe_dump(spec, sort_keys=False))
@@ -72,8 +82,11 @@ def main(root):
                                              "sharpe_2x": r["sharpe_2x"], "passed": r["verdict"], "note": f"K={K} alpha={alpha:.4f}"}])
         infra.log_experiment(f"{h} holdout", "PROTOCOL_v3", spec.get("selected", "fixed"), r, ["spot_history"], "holdout")
         print(json.dumps(r, indent=1, default=float))
+    if CORRECTION:
+        (OUT / "holdout_uncorrected.json").write_text((OUT / "holdout.json").read_text())
     (OUT / "holdout.json").write_text(json.dumps(results, indent=1, default=float))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/home/claude/hist")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else "/home/claude/hist")

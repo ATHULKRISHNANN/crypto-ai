@@ -1,7 +1,7 @@
 id: H3-3
 title: Market-neutral combination of credible features (low volatility, low funding,
   near 52-week high)
-status: holdout_candidate
+status: rejected_holdout
 condition: built only if >= 3 features are credible (PROTOCOL_v3 s5) with pairwise
   |corr| < 0.7
 feature_study:
@@ -47,3 +47,28 @@ dev:
     2023: 0.12
     2024: 2.54
     2025: 1.81
+holdout:
+  name: H3-3
+  days: 334
+  net_sharpe: 0.8157
+  gross_sharpe: 1.1739
+  net_return: 0.1045
+  ann_vol: 0.14
+  mdd: -0.0816
+  p_boot_one_sided: 0.2525
+  sharpe_2x: 0.3274
+  beta_btc: 0.0078
+  alpha_t: 0.8614
+  max_coin_profit_share: 0.1443
+  turnover_per_day: 0.074
+  fees_slip_ann: 0.0667
+  funding_ann: -0.0185
+  K: 2
+  alpha: 0.025
+  verdict: failed
+  gates:
+    net_sharpe>0: true
+    p_one_sided<0.0250: false
+    sharpe_2x>0: true
+    coin_share<=30%: true
+    '|beta|<0.3': true

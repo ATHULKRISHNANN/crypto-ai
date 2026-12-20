@@ -176,3 +176,5 @@ run,section,strategy,params,period,sharpe,gross_sharpe,breakeven_bps,p_boot,p_pe
 2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 8, ""hold"": 28, ""beta"": false}",dev2019-2025,0.5184,0.6465,,,,,,,,,cycle3 dev
 2026-12-20 12:50,H3-1,mnm,"{""L"": 28, ""reb"": 14, ""m"": 8, ""hold"": 28, ""beta"": true}",dev2019-2025,0.1788,0.2908,,,,,,,,,cycle3 dev
 2026-12-20 12:50,H3-3,feature combo,fixed,dev2019-2025,1.1653,1.1643,,,,2.9571,0.9729,,,,cycle3 dev
+2026-12-20 12:52,H3-1-holdout,H3-1,,holdout2026,0.005,0.2799,,0.638,,,-0.238,,,failed,K=2 alpha=0.0250
+2026-12-20 12:52,H3-3-holdout,H3-3,,holdout2026,0.8157,1.1739,,0.2525,,,0.3274,,,failed,K=2 alpha=0.0250
