@@ -189,7 +189,7 @@ def sample_days(kind, sym, per_year=4):
 
 def spread_stats(sym):
     rows = []
-    for k in sample_days("bookTicker", sym, per_year=2):
+    for k in sample_days("bookTicker", sym, per_year=4):
         r = get(f"{BASE}/{k}")
         if r is None:
             continue
@@ -260,12 +260,13 @@ def main():
         print("perp done", flush=True)
         met = dict(ex.map(export_metrics, TOP[:20]))
         print("metrics done", flush=True)
-        sp = [r for rows in ex.map(spread_stats, SAMPLE_SYMS) for r in rows]
-        pd.DataFrame(sp).to_csv(OUT / "spreads.csv", index=False)
-        print(f"spreads {len(sp)} sample-days", flush=True)
         dp = [r for rows in ex.map(depth_stats, SAMPLE_SYMS) for r in rows]
         pd.DataFrame(dp).to_csv(OUT / "depth.csv", index=False)
         print(f"depth {len(dp)} sample-days", flush=True)
+    with cf.ThreadPoolExecutor(2) as ex:                     # bookTicker days are large: keep memory bounded
+        sp = [r for rows in ex.map(spread_stats, SAMPLE_SYMS) for r in rows]
+    pd.DataFrame(sp).to_csv(OUT / "spreads.csv", index=False)
+    print(f"spreads {len(sp)} sample-days", flush=True)
     with cf.ThreadPoolExecutor(4) as ex:
         m1 = dict(ex.map(export_m1, M1_SYMS))
     (OUT / "export_summary.json").write_text(json.dumps({"perp": perp, "metrics_rows": met, "m1_rows": m1}, indent=1))
