@@ -225,7 +225,7 @@ def test_research_pipeline_runs(cfg, monkeypatch):
     uni = [{"symbol": s, "rank": i, "spot": f"{s}/USDT", "futures": f"{s}/USDT:USDT", "src": "spot"}
            for i, s in enumerate(("BTC", "ETH", "SOL"), 1)]
     rows = collect(c, md, uni, None, analyze, log=lambda *a: None)
-    assert rows and {r["period"] for r in rows} == {"train", "test"}
+    assert rows and {"train", "test"} <= {r["period"] for r in rows}
     res, model = analyse(rows, c)
     recs = recommend(res, c)
     txt = telegram_report(res, recs, c)
@@ -271,3 +271,25 @@ def test_safety_evaluate():
     br, why = evaluate(bad_run, lim)
     assert br and ("average" in why or "drawdown" in why)
     assert evaluate([-0.4] * 22, None)[0] is True          # CI entirely below zero, even without limits
+
+
+def test_research_calendar_split_has_embargo():
+    from engine.research import calendar_split
+    t0 = pd.Timestamp("2025-01-01")
+    rows = [{"time": str(t0 + pd.Timedelta(hours=h)), "horizon_h": 48} for h in range(0, 1000, 4)]
+    calendar_split(rows, 0.7)
+    cut = max(pd.Timestamp(r["time"]) for r in rows if r["period"] != "test")
+    tr = [r for r in rows if r["period"] == "train"]
+    te = [r for r in rows if r["period"] == "test"]
+    assert tr and te and any(r["period"] == "embargo" for r in rows)
+    first_test = min(pd.Timestamp(r["time"]) for r in te)
+    assert all(pd.Timestamp(r["time"]) + pd.Timedelta(hours=48) < first_test for r in tr)   # no train trade overlaps test
+
+
+def test_unvalidated_alert_is_labelled(cfg):
+    from engine.scanner import format_signal, trade_plan
+    df, sigs = analyze(M.synthetic(42), cfg)
+    s = sigs[-1]
+    cap, det = format_signal({"symbol": "X", "rank": 1}, "4h", "futures", s, trade_plan(s, "futures", cfg), {"n": 0},
+                             True, "", [], research_note="No validated edge")
+    assert "RESEARCH SIGNAL" in cap and "Verified" not in cap

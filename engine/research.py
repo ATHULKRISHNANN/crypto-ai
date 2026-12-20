@@ -105,7 +105,25 @@ def collect(cfg, md, uni, breg, analyze, log=print, budget_s=40 * 60):
                     row.update({f"c_{k}": v for k, v in costs.items()})
                     row["horizon_h"] = cfg["risk"]["max_hold_bars"][mode] * TF_HOURS.get(tf, 1)
                     rows.append(row)
-            log(f"[research] {coin['symbol']} {tf}: {len(sigs)} signals (held out from {cut_time:%Y-%m-%d})")
+            log(f"[research] {coin['symbol']} {tf}: {len(sigs)} signals")
+    return calendar_split(rows, frac)
+
+
+def calendar_split(rows, frac):
+    """ONE calendar cut for all coins (crypto moves together, so per-coin cuts leak market-wide
+    information between coins). Rows whose trade could still be open at the cut are embargoed."""
+    import pandas as pd
+    if not rows:
+        return rows
+    times = pd.to_datetime([r["time"] for r in rows])
+    cut = times.sort_values()[int(len(times) * frac)]
+    for r, t in zip(rows, times):
+        if t >= cut:
+            r["period"] = "test"
+        elif t + pd.Timedelta(hours=r.get("horizon_h", 0)) < cut:
+            r["period"] = "train"
+        else:
+            r["period"] = "embargo"
     return rows
 
 
@@ -266,8 +284,8 @@ def telegram_report(res, recs, cfg):
     from html import escape as e
     live = res["live_profile"]
     L = ["🧪 <b>RESEARCH: walk-forward results</b>",
-         f"{res['signals']:,} historical signals across every coin. Learned on the first "
-         f"{int(cfg['research']['train_fraction'] * 100)}% of each coin's history, judged on the held-out rest.", ""]
+         f"{res['signals']:,} historical signals across every coin. One calendar cut for all coins: learned on the "
+         f"first {int(cfg['research']['train_fraction'] * 100)}% of time, judged on the rest (trades spanning the cut excluded).", ""]
     for mode in ("futures", "swing"):
         p = res["profiles"].get(mode, {}).get("verified", {})
         if not p.get("test"):

@@ -135,7 +135,11 @@ def permutation_test(rows, cfg, live, th, n_perm=30):
         return None
 
     def oos_avg(model):
-        sel = [r[f"r_{live}"] for r in test if _learned_score(model, r) >= th]
+        # top 10% of held-out signals by this model's score (a fixed threshold means nothing for a
+        # model fitted to shuffled outcomes, whose scores cluster around 50)
+        sc = np.array([_learned_score(model, r) for r in test])
+        cutv = np.percentile(sc, 90)
+        sel = [r[f"r_{live}"] for r, v in zip(test, sc) if v >= cutv]
         return (float(np.mean(sel)) if len(sel) >= 20 else np.nan), len(sel)
     real, n_real = oos_avg(real_model)
     ys = [r.get(f"r_{live}") for r in train]
@@ -317,7 +321,7 @@ def verdicts(V, th):
     out["1 costs included & stress"] = ("PASS" if co and co["net_2x"] > 0 else "FAIL") if co else "INCONCLUSIVE"
     p = c["leakage"].get("permutation")
     out["2 no leakage / overfit (permutation)"] = ("INCONCLUSIVE" if not p or not np.isfinite(p.get("p_value", np.nan))
-                                                  else "PASS" if p["p_value"] <= 0.05 else "FAIL")
+                                                  else "PASS (score ranks better than noise)" if p["p_value"] <= 0.05 else "FAIL (no better than noise)")
     wf = c["walk_forward"].get("futures", {})
     lo = (wf.get("ci_day") or (np.nan,))[0]
     out["3/5 walk-forward expectancy > 0 (95% CI)"] = ("PASS" if np.isfinite(lo) and lo > 0 else
@@ -361,7 +365,7 @@ def report_text(V, cfg):
                   f"{co['net_2x']:+.3f}R · at 3x {co['net_3x']:+.3f}R"]
     p = c["leakage"].get("permutation")
     if p:
-        L.append(f"<b>Permutation test</b>: real {p['real']:+.3f}R vs shuffled-outcome models avg {p['perm_mean']:+.3f}R "
+        L.append(f"<b>Permutation test</b> (top 10% by score): real {p['real']:+.3f}R vs shuffled-outcome models avg {p['perm_mean']:+.3f}R "
                  f"(95th pct {p['perm_p95']:+.3f}), p = {p['p_value']:.2f}")
     L += ["", "<b>Regimes (futures)</b>"]
     for k, v in c["regimes"].get("futures", {}).items():

@@ -122,8 +122,18 @@ The tool is built to improve **on evidence, not hunches**:
   - which setups and factors actually help, and whether a **learned score** ranks trades better than the hand-set one
 
   Results go to Telegram and to `state/research/`.
-- **The learned score is live** (`score.mode: learned`, since 20 Dec 2026). On held-out history it was the only score with a positive edge: **+0.07R per trade over 393 futures trades** (54% win) and **+0.17R over 70 swing trades**, against −0.08R for the old hand-set score. With it, the per-coin backtest gate removed most of the good trades, so the gate is off (`backtest_gate.enabled: false`). Each alert still shows that coin's own backtest.
-- **Weekly re-fit with a safety catch:** the research re-fits the weights every Monday. New weights go live only if they score at least +0.03R per trade over 100+ held-out futures trades; otherwise the previous weights stay. Signals below the score bar are still paper-traded silently in the research account, so the gap between qualifying and rejected signals stays measured.
+- **Validation status (20 Dec 2026): no validated edge.** An independent calendar walk-forward with an embargo found every variant negative after costs on out-of-sample data: the learned score at 55+ gave −0.25R per trade (95% CI −0.38 to −0.12), classic score plus per-coin gate −0.19R, no filter −0.17R. An earlier "+0.07R" result came from a per-coin train/test split that leaked market-wide information. That split has been replaced with a single calendar cut plus embargo. The live score is back to **classic + per-coin gate**, and while validation finds no edge, every alert is labelled **🧪 RESEARCH SIGNAL – not a trade recommendation** (or set `alerts.when_unvalidated: pause` to stop alerts entirely).
+- **Weekly validation** (`engine/validate.py`, runs with the research) reports PASS / FAIL for:
+  - costs, with 2× and 3× stress
+  - leakage (permutation test, weight stability)
+  - 95% CIs, per trade and clustered by day
+  - bull / bear / sideways / high-volatility regimes
+  - walk-forward folds and an untouched forward test
+  - all exit plans on identical signals
+  - threshold robustness, the fallback, and losing-trade patterns
+
+  Results are in `state/research/validation.md`.
+- **Auto-suspend:** trade alerts stop if the live verified record breaks limits derived from out-of-sample results (a run of trades that bad would happen by chance less than 1% of the time), or if its 95% CI falls entirely below zero. Paper trading continues. Alerts resume only after re-validation.
 - **Exit plans don't switch automatically.** When the research results *and* the shadow accounts agree, change `exits.live_profile`.
 - Every trade's R is measured against the **planned** risk (signal price to stop), so a fill near the stop can't inflate the results.
 

@@ -98,10 +98,10 @@ exits:
     single_1_2: {tp1_r: 1.2, tp1_frac: 1.0, be_after_r: null, tp2: null}    # all out at 1.2R
 
 score:
-  # learned = weights fitted by the weekly research on the first 70% of every coin's history.
-  # Held-out test (Dec 2026): learned score >= 55 -> +0.07R/trade over 393 futures trades (54% win)
-  # and +0.17R over 70 swing trades, vs -0.08R for the classic score at the same threshold.
-  mode: learned              # classic = hand-set weights below
+  # The learned score FAILED independent validation (20 Dec 2026): calendar walk-forward with an
+  # embargo gave -0.25R/trade (95% CI -0.38 to -0.12) at score >= 55, worse than no filter (-0.17R).
+  # An earlier +0.07R result came from a per-coin split that leaked market-wide information.
+  mode: classic              # classic = hand-set weights below; learned = research weights (only after validation PASSES)
   fallback: pause            # if learned weights are missing: pause trade alerts (validation: classic+gate was not profitable)
   weights:                   # classic weights (points added to the setup's base score)
     trend_align: 15
@@ -133,10 +133,7 @@ research:
   swing_coins: 100
 
 backtest_gate:               # a live signal is only sent if ITS OWN history passes this
-  # With the learned score the per-coin gate removed most good trades on held-out data
-  # (28 trades, -0.03R with the gate vs 393 trades, +0.07R without), so it is off; the per-coin
-  # backtest is still shown in every alert as information.
-  enabled: false
+  enabled: true              # per-coin gate back on with the classic score
   min_trades: 15             # fewer trades than this = too easy to "pass" by luck
   min_profit_factor: 1.3
   min_expectancy_r: 0.15
@@ -177,5 +174,8 @@ news:
 
 alerts:
   timezone: Australia/Adelaide   # dates in the daily reports
+  # While the latest validation finds no positive out-of-sample edge, trade alerts are either
+  # labelled RESEARCH ONLY (label) or not sent at all (pause). Paper trading continues either way.
+  when_unvalidated: label
   telegram: true             # needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env
   console: true

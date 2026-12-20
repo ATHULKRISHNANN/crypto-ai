@@ -168,7 +168,12 @@ def futures_update(store, book, cfg):
 
     ret = (acct["equity"] / acct["start"] - 1) * 100
     dd = (acct["peak"] - acct["equity"]) / acct["peak"] * 100
-    L = [f"📈 <b>FUTURES PAPER UPDATE</b> · {_today(cfg)}", "",
+    from .scanner import validation_status
+    ok_v, wf = validation_status("futures")
+    vline = ("✅ Validated out-of-sample edge" if ok_v else
+             f"🧪 No validated edge yet (out-of-sample {wf['avg']:+.2f}R/trade over {wf['n']} trades) - research only"
+             if wf.get("n") else "🧪 Not yet validated - research only")
+    L = [f"📈 <b>FUTURES PAPER UPDATE</b> · {_today(cfg)}", vline, "",
          f"💰 <b>Account</b> ${acct['equity']:,.2f} ({ret:+.2f}%) · drawdown from peak {dd:.1f}%"]
     if time.time() < acct.get("paused_until", 0):
         L.append("⏸ Paused after a losing streak - resumes within 24h")

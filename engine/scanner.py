@@ -55,8 +55,19 @@ def _e(x):
     return html.escape(str(x), quote=False)
 
 
+def validation_status(mode):
+    """From the latest independent validation: is there a positive out-of-sample edge for this mode?"""
+    try:
+        V = json.loads((STATE_DIR / "research" / "validation.json").read_text())
+        w = V["checks"]["walk_forward"][mode]
+        lo = (w.get("ci_day") or w.get("ci") or [None])[0]
+        return (lo is not None and lo > 0), w
+    except Exception:
+        return False, {}
+
+
 def format_signal(coin, tf, mode, sig, plan, st, verified, gate_msg, news_notes, funding=None,
-                  fut_symbol=None, mult=1, paper_line=None, source=None):
+                  fut_symbol=None, mult=1, paper_line=None, source=None, research_note=None):
     """Returns (caption, details): a short card for the chart photo + the full reasoning (Telegram HTML)."""
     long = sig.direction == "long"
     head = "🟢 <b>LONG</b>" if long else "🔴 <b>SHORT</b>"
@@ -69,7 +80,9 @@ def format_signal(coin, tf, mode, sig, plan, st, verified, gate_msg, news_notes,
         rr = f"  {abs(v - sig.price) / risk:.1f}R" if show_r and risk else ""
         return f"{name:<6}{_f(v * mult):>12}  {pct:+5.1f}%{rr}"
 
-    if verified and gate_msg == "learned":
+    if research_note:
+        verdict = "🧪 <b>RESEARCH SIGNAL - not a trade recommendation</b>\n" + _e(research_note)
+    elif verified and gate_msg == "learned":
         verdict = "✅ <b>High-quality setup</b> - passes the score tested on held-out history"
     else:
         verdict = "✅ <b>Verified</b> by this coin's backtest" if verified else f"⚠️ <b>Unverified</b> - {_e(gate_msg)}"
@@ -354,6 +367,16 @@ class Scanner:
                                          "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
                                 profile=prof_name)
         to_tg = (ok or cfg["backtest_gate"]["show_unverified"]) and not self.alerts_paused
+        validated, wf = validation_status(mode)
+        research_note = None
+        if not validated:
+            if cfg["alerts"].get("when_unvalidated", "label") == "pause":
+                to_tg = False
+            elif wf.get("n"):
+                research_note = (f"Out-of-sample test of this strategy: {wf['avg']:+.2f}R per trade over {wf['n']} trades "
+                                 f"(after costs). No validated edge - paper-trade only, do not risk money.")
+            else:
+                research_note = "Not yet validated out-of-sample. Paper-trade only, do not risk money."
         st.add_signal({"id": sid, "created_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
                        "bar_time": str(s.time), "symbol": coin["symbol"], "data_symbol": dsym, "exchange": ex_id,
                        "tf": tf, "mode": mode, "setup": s.setup, "direction": s.direction, "price": s.price,
@@ -372,7 +395,7 @@ class Scanner:
         paper_line = (f"📝 Paper trade #{pos['id']} opened in the '{account}' account (fills at the next candle open)."
                       if pos else f"📝 Not paper-traded: {reason}.")
         caption, details = format_signal(coin, tf, mode, s, plan, stt, ok, why, notes, funding, coin.get("futures"),
-                                         mult, paper_line, ex_id)
+                                         mult, paper_line, ex_id, research_note=research_note)
         img = None
         if cfg["scan"]["chart"]:
             try:
