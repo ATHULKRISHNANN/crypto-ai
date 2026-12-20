@@ -1756,7 +1756,7 @@
   {
    "id": 990,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.47,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1774,12 +1774,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400"
+   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400",
+   "entry": 175.1,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 991,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1797,12 +1799,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400"
+   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400",
+   "entry": 175.1,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 992,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.97,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1820,12 +1824,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400"
+   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400",
+   "entry": 175.1,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 993,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.11,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1843,12 +1849,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400"
+   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400",
+   "entry": 175.1,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 994,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.99,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1866,12 +1874,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400"
+   "signal_id": "TAO-4h-futures-resistance_reject-short-202612200400",
+   "entry": 175.1,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 995,
    "account": "swing",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.07,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1889,12 +1899,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400"
+   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
+   "entry": 0.05103,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 996,
    "account": "shadow_swing_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.35,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1912,12 +1924,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400"
+   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
+   "entry": 0.05103,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 997,
    "account": "shadow_swing_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.35,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1935,12 +1949,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400"
+   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
+   "entry": 0.05103,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 998,
    "account": "shadow_swing_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.12,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1958,12 +1974,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400"
+   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
+   "entry": 0.05103,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 999,
    "account": "shadow_swing_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.38,
    "signal_bar": "2026-12-20 04:00:00",
@@ -1981,12 +1999,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400"
+   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
+   "entry": 0.05103,
+   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 1000,
    "account": "shadow_swing_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.12,
    "signal_bar": "2026-12-20 04:00:00",
@@ -2004,7 +2024,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400"
+   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
+   "entry": 0.05103,
+   "entry_time": "2026-12-20 09:00:00"
   }
  ],
  "next_id": 1001
