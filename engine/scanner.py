@@ -1,5 +1,6 @@
 """Orchestration: scan the universe, gate every live signal on its own backtest, add news
 context, paper-trade it, alert verified signals to Telegram, and keep the permanent record."""
+import copy
 import html
 import math
 import time
@@ -13,7 +14,7 @@ from .backtest import backtest_setups, get_profile, passes_gate, targets
 from .charts import plot_signal
 from .indicators import add_indicators, btc_regime
 from .news import fetch_news, news_adjust, news_for
-from .paper import PaperBook, account_for, shadow_account
+from .paper import PaperBook, account_for, reject_code, shadow_account
 from .signals import _f, detect_signals, gate_enabled, invalidation, plain_story, score_from
 from .config import STATE_DIR
 from .storage import Store
@@ -339,6 +340,7 @@ class Scanner:
                 if s.direction == "short" and funding < -0.0005:
                     adj -= 5; notes.append(f"Funding {funding:+.4%}: shorts are crowded - squeeze risk")
         s.score = int(max(0, min(100, s.score + adj)))
+        cand = self._candidate(coin, tf, mode, s, df, src, dsym)
         below = s.score < cfg["scan"]["min_confluence"]
         if below and gate_enabled(cfg):
             return 0, 0
@@ -367,6 +369,11 @@ class Scanner:
                                          "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
                                 profile=prof_name)
         to_tg = (ok or cfg["backtest_gate"]["show_unverified"]) and not self.alerts_paused
+        policy = cfg["alerts"].get("trade_signals", "all")
+        if policy == "none":
+            to_tg = False
+        elif policy == "candidate":
+            to_tg = cand and not self.alerts_paused
         validated, wf = validation_status(mode)
         research_note = None
         if not validated:
@@ -386,7 +393,10 @@ class Scanner:
                        "sent_to_telegram": int(bool(to_tg)), "score_classic": s.score_classic,
                        "score_learned": score_from(s.setup, s.features, {}, self.learned) if self.learned else "",
                        "features": ";".join(sorted(s.features)),
-                       "paper_status": f"opened #{pos['id']} in {account}" if pos else f"not opened ({account}): {reason}"})
+                       "paper_status": f"opened #{pos['id']} in {account}" if pos
+                       else f"{reject_code(reason)} ({account}): {reason}",
+                       "detect_delay_min": round((pd.Timestamp.now(tz="UTC").tz_localize(None) - s.time
+                                                  - (df.index[-1] - df.index[-2])).total_seconds() / 60, 1)})
         if not to_tg:
             return 0, int(pos is not None)
         mult = coin.get("fut_mult", 1) if (mode == "futures" and src != "futures") else 1
@@ -410,6 +420,36 @@ class Scanner:
         else:
             self.alert.send(caption + "\n\n" + details, html=True)
         return 1, int(pos is not None)
+
+    def _candidate(self, coin, tf, mode, s, df, src, dsym):
+        """Candidate strategy (config `candidate`): 4h breakout/breakdown with directional momentum,
+        paper-traded in its own account with its own exit plan, independent of score and gate."""
+        c = self.cfg.get("candidate", {})
+        if not c.get("enabled") or mode != "futures" or tf not in c.get("timeframes", []) \
+                or s.setup not in c.get("setups", []) or "pdi" not in df:
+            return False
+        d = 1 if s.direction == "long" else -1
+        di = d * (df["pdi"].iat[s.idx] - df["ndi"].iat[s.idx])
+        if not (di > c.get("min_di_align", 15)):
+            return False
+        sid = f"{coin['symbol']}-{tf}-{mode}-{s.setup}-{s.direction}-{s.time:%Y%m%d%H%M}"
+        if not self.store.once("cand:" + sid):
+            return False
+        acc = c["account"]
+        ok, why = self.paper.can_open(acc, coin["symbol"])
+        prof = get_profile(self.cfg, c.get("exit_profile", "fixed_2r"))
+        tp1, tp2 = targets(s, prof)
+        sig = copy.copy(s)
+        sig.tp1, sig.tp2 = tp1, (tp2 if tp2 is not None else tp1)
+        pid = ""
+        if ok:
+            pid = self.paper.open(acc, sig, {"symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf,
+                                             "verified": 1, "signal_id": "cand:" + sid,
+                                             "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
+                                  profile=prof["name"])["id"]
+        print(f"[candidate] {coin['symbol']} {tf} {s.setup} {s.direction} DI {di:+.1f} -> "
+              + (f"paper #{pid}" if ok else f"not opened ({reject_code(why)})"))
+        return True
 
     def _alert_gate(self):
         """Returns (paused, reason). Paper trading always continues; only Telegram trade alerts pause."""

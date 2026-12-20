@@ -15,7 +15,8 @@ from .config import STATE_DIR
 
 SIGNAL_COLS = ["id", "created_utc", "bar_time", "symbol", "data_symbol", "exchange", "tf", "mode", "setup",
                "direction", "price", "stop", "tp1", "tp2", "score", "verified", "bt_n", "bt_win_rate",
-               "bt_pf", "bt_avg_r", "sent_to_telegram", "score_classic", "score_learned", "features", "paper_status"]
+               "bt_pf", "bt_avg_r", "sent_to_telegram", "score_classic", "score_learned", "features", "paper_status",
+               "detect_delay_min"]
 TRADE_COLS = ["id", "signal_id", "symbol", "tf", "mode", "setup", "direction", "verified", "signal_bar",
               "entry_time", "entry", "stop", "tp1", "tp2", "exit_time", "exit_reason", "r", "pnl_usd",
               "risk_usd", "equity_after", "bars", "mfe_r", "mae_r", "profile"]

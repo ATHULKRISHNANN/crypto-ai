@@ -20,6 +20,18 @@ def atr(df: pd.DataFrame, n: int = 14) -> pd.Series:
     return tr.ewm(alpha=1 / n, adjust=False).mean()
 
 
+def directional_index(df: pd.DataFrame, n: int = 14):
+    """Wilder's +DI / -DI (causal). Used by the candidate strategy's momentum filter."""
+    h, l, c = df["high"], df["low"], df["close"]
+    up, dn = h.diff(), -l.diff()
+    pdm = pd.Series(np.where((up > dn) & (up > 0), up, 0.0), index=df.index)
+    ndm = pd.Series(np.where((dn > up) & (dn > 0), dn, 0.0), index=df.index)
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    a = tr.ewm(alpha=1 / n, adjust=False).mean()
+    return (100 * pdm.ewm(alpha=1 / n, adjust=False).mean() / a,
+            100 * ndm.ewm(alpha=1 / n, adjust=False).mean() / a)
+
+
 def bb_width(close: pd.Series, n: int = 20, k: float = 2.0) -> pd.Series:
     mid = close.rolling(n).mean()
     sd = close.rolling(n).std()
@@ -41,6 +53,7 @@ def add_indicators(df: pd.DataFrame, a: dict) -> pd.DataFrame:
     df["vol_sma"] = df["volume"].rolling(a["volume_sma"]).mean()
     df["bbw"] = bb_width(df["close"])
     df["bbw_pct"] = rolling_pct_rank(df["bbw"], a["squeeze_lookback"])
+    df["pdi"], df["ndi"] = directional_index(df)
     return df
 
 

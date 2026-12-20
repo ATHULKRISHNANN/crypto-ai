@@ -27,6 +27,8 @@ def shadow_account(mode, profile):
 def mode_of(account):
     if account.startswith("shadow_"):
         return account.split("_")[1]
+    if account.startswith("candidate_"):
+        return account.split("_", 1)[1]
     return account.replace("_research", "")
 
 
@@ -38,13 +40,33 @@ def account_for(mode, verified):
     return mode if verified else f"{mode}_research"
 
 
+# Standard rejection codes, written into signals.csv (paper_status) so every signal can be traced
+# from detection to its final outcome.
+REJECT_CODES = {
+    "already holding this coin": "DUP_COIN",
+    "paused after": "LOSS_STREAK_PAUSE",
+    "max open positions": "MAX_POSITIONS",
+    "daily loss limit": "DAILY_LOSS_LIMIT",
+    "max drawdown": "MAX_DRAWDOWN",
+    "max total open risk": "MAX_OPEN_RISK",
+}
+
+
+def reject_code(reason):
+    for k, v in REJECT_CODES.items():
+        if reason.startswith(k):
+            return v
+    return "OTHER" if reason else ""
+
+
 class PaperBook:
     def __init__(self, cfg, store):
         self.cfg = cfg
         self.p = cfg["paper"]
         self.store = store
         shadows = [shadow_account(m, pr) for m in ("swing", "futures") for pr in cfg.get("exits", {}).get("profiles", {})]
-        self.book = store.load_paper({a: float(self.p["start_equity"]) for a in list(ACCOUNTS) + shadows})
+        extra = [cfg["candidate"]["account"]] if cfg.get("candidate", {}).get("enabled") else []
+        self.book = store.load_paper({a: float(self.p["start_equity"]) for a in list(ACCOUNTS) + shadows + extra})
 
     # ------------------------------------------------------------------ limits
     def _roll_day(self, acct):
