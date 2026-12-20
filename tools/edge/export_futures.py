@@ -76,8 +76,15 @@ def read_zip(content):
     with z.open(z.namelist()[0]) as f:
         df = pd.read_csv(f, header=None, low_memory=False)
     if not str(df.iloc[0, 0]).replace(".", "").lstrip("-").isdigit():
-        df.columns = [str(c) for c in df.iloc[0]]
+        df.columns = [str(c).strip() for c in df.iloc[0]]
         df = df.iloc[1:].reset_index(drop=True)
+    return df
+
+
+def read_zip_pos(content):
+    """Positional columns (some monthly files have a header row, older ones do not)."""
+    df = read_zip(content)
+    df.columns = range(df.shape[1])
     return df
 
 
@@ -123,7 +130,7 @@ def monthly_klines(kind, sym, tf, cols):
     for k in keys:
         r = get(f"{BASE}/{k}")
         if r is not None:
-            frames.append(read_zip(r.content).iloc[:, :len(cols)])
+            frames.append(read_zip_pos(r.content).iloc[:, :len(cols)])
     if not frames:
         return None
     df = pd.concat(frames)
@@ -231,7 +238,7 @@ def export_m1(sym):
     for k in keys:
         r = get(f"{BASE}/{k}")
         if r is not None:
-            frames.append(read_zip(r.content).iloc[:, :6])
+            frames.append(read_zip_pos(r.content).iloc[:, :6])
     if not frames:
         return sym, 0
     df = pd.concat(frames)
