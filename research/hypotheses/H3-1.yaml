@@ -1,0 +1,10 @@
+id: H3-1
+title: Market-neutral cross-sectional momentum with turnover-aware construction
+status: registered
+rationale: >
+  Cross-sectional momentum in crypto (Liu, Tsyvinski & Wu 2022 JF) from slow information diffusion and attention;
+  v2 B3 near-miss (val Sharpe +1.02). Construction changes target costs and risk, not the signal.
+data: [spot_history (prices, liquidity), futures (funding)]
+grid: {lookback: [14, 28], rebalance_days: [7, 14], exit_rank_buffer: [5, 8], min_hold_days: [0, 28], beta_neutral: [false, true]}
+selection: best full-development net Sharpe; development gates in PROTOCOL_v3 s3
+holdout_gates: PROTOCOL_v3 s7 (market-neutral)

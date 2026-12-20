@@ -1,0 +1,4 @@
+id: H3-3
+title: Equal-weight z-score combination of credible features (conditional)
+status: registered
+condition: built only if >= 3 features are credible (PROTOCOL_v3 s5) with pairwise |corr| < 0.7
