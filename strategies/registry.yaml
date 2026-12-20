@@ -1,0 +1,37 @@
+# Strategy lifecycle registry (engine/lifecycle.py). Automated code can only move a strategy DOWN.
+# `approved` (the only status that can allow trade alerts) requires: forward_testing, a passed AND independently
+# reproduced validation, >= 90 shadow days, and a named human via `python -m engine.lifecycle approve`.
+strategies:
+- id: live_signal_engine
+  version: 3
+  summary: Existing scanner (classic score + backtest gate). Alerts paused.
+  status: validation_failed
+  shadow: false
+  validation_evidence: docs/edge/RESULTS.md
+  validated_independently: false
+  approval: {approved_by: null, approved_at: null}
+  history:
+  - {at: "2026-12-20", from: discovered, to: validation_failed, evidence: docs/edge/RESULTS.md,
+     note: "calendar walk-forward -0.25R; all variants negative after costs"}
+- id: v1_daily_shadows
+  version: 1
+  summary: The four v1 daily shadow portfolios (tsmom30, volbreak, volbreak_bull, squeeze) - engine/portfolio_shadow.py, unchanged.
+  status: validation_failed
+  shadow: false
+  validation_evidence: docs/edge/RESULTS.md
+  validated_independently: false
+  approval: {approved_by: null, approved_at: null}
+  history:
+  - {at: "2026-12-20", from: discovered, to: validation_failed, evidence: docs/edge/RESULTS.md,
+     note: "0 of 28 v1 hypotheses passed; tracked forward for information only"}
+- id: candidate_4h_breakout_di15
+  version: 1
+  summary: Other session's candidate (4h breakout + DI>15, 2R). Kept isolated on branch research/candidate, paper only.
+  status: validation_failed
+  shadow: false
+  validation_evidence: docs/edge/RESULTS.md
+  validated_independently: false
+  approval: {approved_by: null, approved_at: null}
+  history:
+  - {at: "2026-12-20", from: discovered, to: validation_failed, evidence: docs/edge/RESULTS.md,
+     note: "independent check: +0.040R 2019-23 (mostly 2019-20), -0.032R in 2024 - not stable"}

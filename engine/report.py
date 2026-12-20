@@ -321,9 +321,21 @@ def weekly_report(store, book, cfg):
             L.append(f"{e(n)}: {v['days']} days · total {v['total']*100:+.2f}% · Sharpe {v['sharpe']:+.2f} · "
                      f"max DD {v['max_dd']*100:.1f}% · avg {v['avg_positions']:.0f} positions{cis}")
         L.append("<i>None of these passed validation; they are watched, not recommended.</i>")
+    try:
+        from .shadow_v2 import summary as v2_summary
+        v2 = v2_summary()
+    except Exception:
+        v2 = ""
+    if v2:
+        L += ["", v2]
     st = store.kv_get("suspension") or {}
-    L += ["", "🛑 Alerts SUSPENDED since " + st.get("since", "?") + ": " + e(st.get("reason", "")) if st.get("active")
-          else "🟢 Alerts active - live record inside the validated safety limits."]
+    from .lifecycle import alerts_permitted
+    if not alerts_permitted("live_signal_engine"):
+        L += ["", "⏸ Trade alerts OFF: no strategy has passed independent validation and human approval. "
+                  "Paper trading and shadow portfolios continue."]
+    else:
+        L += ["", "🛑 Alerts SUSPENDED since " + st.get("since", "?") + ": " + e(st.get("reason", "")) if st.get("active")
+              else "🟢 Alerts active - approved strategy, live record inside the validated safety limits."]
     # losing trades this week
     sig = {s["id"]: s for s in store.signals()}
     losers = [t for t in T if t["mode"] in ("futures", "swing") and t["exit_time"] >= wk and t["r"] < -0.05]

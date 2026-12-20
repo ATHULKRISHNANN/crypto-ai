@@ -1,0 +1,206 @@
+[
+ {
+  "name": "A1 base (v1 r10, SMA5 exit)",
+  "gross_sharpe": 2.6927484805274853,
+  "net_sharpe": -2.0319314883563906,
+  "gross_total": 3.363957169969714,
+  "cost_total": 6.028537685967213,
+  "turnover_per_day": 1.7210438146161504,
+  "breakeven_cost_bps_per_side": 10.704287319248403,
+  "model_cost_bps_per_side": 19.183121616881625,
+  "gross_sharpe_by_year": {
+   "2019": 2.97,
+   "2020": 2.13,
+   "2021": 2.63,
+   "2022": 3.06,
+   "2023": 3.36
+  }
+ },
+ {
+  "name": "A1 microstructure: delay 1 bar",
+  "gross_sharpe": 1.4009170831054663,
+  "net_sharpe": -3.402334671723782,
+  "gross_total": 1.7010906596376092,
+  "cost_total": 6.015357611346526,
+  "turnover_per_day": 1.719419018014646,
+  "breakeven_cost_bps_per_side": 5.418074354205643,
+  "model_cost_bps_per_side": 19.159269743069117,
+  "gross_sharpe_by_year": {
+   "2019": 1.96,
+   "2020": 0.14,
+   "2021": 0.57,
+   "2022": 3.0,
+   "2023": 2.57
+  }
+ },
+ {
+  "name": "A2 fixed hold 6",
+  "gross_sharpe": 1.47435108473461,
+  "net_sharpe": -2.406732327843056,
+  "gross_total": 2.2607413711820934,
+  "cost_total": 6.083635109092257,
+  "turnover_per_day": 1.7228043110544773,
+  "breakeven_cost_bps_per_side": 7.186445872210184,
+  "model_cost_bps_per_side": 19.338662517999087,
+  "gross_sharpe_by_year": {
+   "2019": 2.01,
+   "2020": 1.54,
+   "2021": 0.16,
+   "2022": 1.83,
+   "2023": 3.06
+  }
+ },
+ {
+  "name": "A2 fixed hold 12",
+  "gross_sharpe": 0.8718906845708689,
+  "net_sharpe": -1.9695580886142376,
+  "gross_total": 1.7752756465220467,
+  "cost_total": 5.8803790737667985,
+  "turnover_per_day": 1.6434834157281273,
+  "breakeven_cost_bps_per_side": 5.915612203605213,
+  "model_cost_bps_per_side": 19.59472731952874,
+  "gross_sharpe_by_year": {
+   "2019": 0.95,
+   "2020": 0.57,
+   "2021": 0.26,
+   "2022": 1.45,
+   "2023": 1.66
+  }
+ },
+ {
+  "name": "A2 fixed hold 24",
+  "gross_sharpe": 1.657723112885564,
+  "net_sharpe": -0.5720648409886697,
+  "gross_total": 4.189070977576198,
+  "cost_total": 5.649107096882024,
+  "turnover_per_day": 1.5236153625577946,
+  "breakeven_cost_bps_per_side": 15.05710929110092,
+  "model_cost_bps_per_side": 20.305032645711307,
+  "gross_sharpe_by_year": {
+   "2019": 0.71,
+   "2020": 2.14,
+   "2021": 2.03,
+   "2022": 1.52,
+   "2023": 1.76
+  }
+ },
+ {
+  "name": "A2 fixed hold 48",
+  "gross_sharpe": 1.0557300076679792,
+  "net_sharpe": -0.6766142601528631,
+  "gross_total": 3.142571811340014,
+  "cost_total": 5.1792414746827475,
+  "turnover_per_day": 1.3314885776186893,
+  "breakeven_cost_bps_per_side": 12.925489293588337,
+  "model_cost_bps_per_side": 21.302370876093057,
+  "gross_sharpe_by_year": {
+   "2019": 0.19,
+   "2020": 1.04,
+   "2021": 1.98,
+   "2022": 0.34,
+   "2023": 1.46
+  }
+ },
+ {
+  "name": "A3 cooldown 24",
+  "gross_sharpe": 2.4615703849661315,
+  "net_sharpe": -2.026142011998631,
+  "gross_total": 2.749204380358811,
+  "cost_total": 5.117410915572768,
+  "turnover_per_day": 1.4552559869452955,
+  "breakeven_cost_bps_per_side": 10.345866243967734,
+  "model_cost_bps_per_side": 19.2579530376808,
+  "gross_sharpe_by_year": {
+   "2019": 2.56,
+   "2020": 1.98,
+   "2021": 2.19,
+   "2022": 3.16,
+   "2023": 3.01
+  }
+ },
+ {
+  "name": "A3 cooldown 24 + hold 24",
+  "gross_sharpe": 1.657723112885564,
+  "net_sharpe": -0.5720648409886697,
+  "gross_total": 4.189070977576198,
+  "cost_total": 5.649107096882024,
+  "turnover_per_day": 1.5236153625577946,
+  "breakeven_cost_bps_per_side": 15.05710929110092,
+  "model_cost_bps_per_side": 20.305032645711307,
+  "gross_sharpe_by_year": {
+   "2019": 0.71,
+   "2020": 2.14,
+   "2021": 2.03,
+   "2022": 1.52,
+   "2023": 1.76
+  }
+ },
+ {
+  "name": "A4 top 5",
+  "gross_sharpe": 0.9295765913004432,
+  "net_sharpe": -1.076061571624996,
+  "gross_total": 0.35234754098335147,
+  "cost_total": 0.7636665236256115,
+  "turnover_per_day": 0.36853482183114544,
+  "breakeven_cost_bps_per_side": 5.235907220494982,
+  "model_cost_bps_per_side": 11.348133873568232,
+  "gross_sharpe_by_year": {
+   "2019": 0.45,
+   "2020": 0.72,
+   "2021": 0.38,
+   "2022": 1.73,
+   "2023": 1.84
+  }
+ },
+ {
+  "name": "A4 top 5 hold 24 cd 24",
+  "gross_sharpe": 0.3887827552382628,
+  "net_sharpe": -0.4469220355228783,
+  "gross_total": 0.337134825375992,
+  "cost_total": 0.7255062678226202,
+  "turnover_per_day": 0.3186812581884103,
+  "breakeven_cost_bps_per_side": 5.793570822380598,
+  "model_cost_bps_per_side": 12.467629056190347,
+  "gross_sharpe_by_year": {
+   "2019": 0.62,
+   "2020": -0.03,
+   "2021": 0.5,
+   "2022": 0.08,
+   "2023": 1.03
+  }
+ },
+ {
+  "name": "A4 top 10",
+  "gross_sharpe": 1.499946222214186,
+  "net_sharpe": -1.0764180734798128,
+  "gross_total": 0.9507219737792014,
+  "cost_total": 1.6425371905889539,
+  "turnover_per_day": 0.6605272200069293,
+  "breakeven_cost_bps_per_side": 7.882464784361914,
+  "model_cost_bps_per_side": 13.618325776520958,
+  "gross_sharpe_by_year": {
+   "2019": 0.57,
+   "2020": 0.76,
+   "2021": 2.02,
+   "2022": 2.58,
+   "2023": 1.68
+  }
+ },
+ {
+  "name": "A4 top 10 hold 24 cd 24",
+  "gross_sharpe": 0.6130840446257626,
+  "net_sharpe": -0.37941648891856306,
+  "gross_total": 0.949014856699075,
+  "cost_total": 1.5379660703297593,
+  "turnover_per_day": 0.5664153627673126,
+  "breakeven_cost_bps_per_side": 9.175657916376888,
+  "model_cost_bps_per_side": 14.869999609305447,
+  "gross_sharpe_by_year": {
+   "2019": -0.02,
+   "2020": 0.63,
+   "2021": 0.64,
+   "2022": 0.4,
+   "2023": 1.58
+  }
+ }
+]
