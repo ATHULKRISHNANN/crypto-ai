@@ -241,6 +241,19 @@ def futures_update(store, book, cfg):
           (f"{rs_['n']} trades · win {rs_['wr']:.0%} · {rs_['total']:+.1f}R - "
            + ("the filter is helping" if s and rs_["avg"] < s["avg"] else "compare with the verified account above"))
           if rs_ else "No closed trades yet."]
+    # candidate strategy vs the original, side by side (same market, same limits)
+    cand = cfg.get("candidate", {})
+    if cand.get("enabled"):
+        ca = book["accounts"].get(cand["account"])
+        ct = [float(t["r"]) for t in store.trades() if t["mode"] == cand["account"] and t["exit_reason"] != "cancelled"]
+        cs = _stats(ct)
+        if ca:
+            L += ["", "<b>🆚 Candidate strategy vs original</b> (4h momentum breakouts, 2R target)",
+                  f"Candidate: ${ca['equity']:,.2f} ({(ca['equity'] / ca['start'] - 1) * 100:+.2f}%) · "
+                  + (f"{cs['n']} trades · win {cs['wr']:.0%} · avg {cs['avg']:+.2f}R · total {cs['total']:+.1f}R" if cs else "no closed trades yet"),
+                  f"Original: ${acct['equity']:,.2f} ({ret:+.2f}%)"
+                  + (f" · {s['n']} trades · avg {s['avg']:+.2f}R" if s else ""),
+                  "<i>Judge after 50+ candidate trades; a few weeks of results prove nothing either way.</i>"]
     # shadow accounts: every exit plan on the same live signals
     live = cfg.get("exits", {}).get("live_profile", "current")
     sh = []

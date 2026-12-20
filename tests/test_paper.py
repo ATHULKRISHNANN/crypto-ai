@@ -80,3 +80,29 @@ def test_costs_are_charged(cfg):
     df = _frame([[100, 100.05, 99.95, 100]] * 4)
     t = simulate(_sig(), df, cfg, "futures", "15m", entry_idx=0, max_hold=4)
     assert t.exit_reason == "time" and t.r < 0   # flat price still loses fees + slippage + funding
+
+
+def test_candidate_account_and_telegram_policy(tmp_path, monkeypatch):
+    """The candidate strategy trades in its own account; trade_signals=none sends no signal cards."""
+    import main as M
+    from engine.scanner import Scanner, analyze
+    cfg = load_config()
+    cfg["news"]["enabled"] = False
+    cfg["alerts"]["telegram"] = False
+    cfg["alerts"]["trade_signals"] = "none"
+    sc = Scanner.__new__(Scanner)
+    sc.cfg, sc.store = cfg, Store(tmp_path)
+    sc.paper = PaperBook(cfg, sc.store)
+    assert cfg["candidate"]["account"] in sc.paper.book["accounts"]
+    df, sigs = analyze(M.synthetic(7, n=1400), cfg)
+    assert {"pdi", "ndi"} <= set(df.columns)
+    coin = {"symbol": "TST"}
+    hits = 0
+    for s in sigs:
+        if s.setup in ("breakout", "breakdown"):
+            hits += sc._candidate(coin, "4h", "futures", s, df, "spot", "TST/USDT")
+            break
+    for s in sigs:
+        assert sc._candidate(coin, "1h", "futures", s, df, "spot", "TST/USDT") is False   # 4h only
+    if hits:
+        assert any(p["account"] == cfg["candidate"]["account"] for p in sc.paper.book["positions"])

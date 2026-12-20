@@ -165,6 +165,8 @@ def outcomes(sig_df, data_dir, cfg, latency_min=0, profile="current", mode="futu
     mfe = np.full(len(sig_df), np.nan)
     mae = np.full(len(sig_df), np.nan)
     reason = np.empty(len(sig_df), dtype=object)
+    entry_t = np.empty(len(sig_df), dtype=object)
+    exit_t = np.empty(len(sig_df), dtype=object)
     cache = {}
     for k, (idx, r) in enumerate(sig_df.iterrows()):
         key = r["coin"]
@@ -187,6 +189,9 @@ def outcomes(sig_df, data_dir, cfg, latency_min=0, profile="current", mode="futu
             reason[k] = "cancelled"
             continue
         out[k], mfe[k], mae[k], reason[k] = t.r, t.mfe_r, t.mae_r, t.exit_reason
+        entry_t[k], exit_t[k] = f.index[e], f.index[min(t.exit_idx, len(f) - 1)] + pd.Timedelta(minutes=15)
+    if extra is not None:
+        extra["entry_time"], extra["exit_time"] = entry_t, exit_t
     return out, mfe, mae, reason
 
 
@@ -219,3 +224,69 @@ if __name__ == "__main__":
     df = generate(a.data_dir, cfg, a.coins)
     df.to_pickle(a.out)
     print(len(df), "signals ->", a.out)
+
+
+def portfolio(trades, start_equity=10000.0, risk_pct=0.5, max_open_risk_pct=2.0, max_positions=6,
+              daily_loss_pct=2.0, loss_pause=4, pause_h=24):
+    """Replays trades (rows with coin, known, entry_time, exit_time, r) through the scanner's paper
+    limits: one position per coin, 0.5% risk, 2% total open risk, daily loss stop, loss-streak pause.
+    Returns (taken trades with pnl, equity series)."""
+    tr = trades.dropna(subset=["r"]).sort_values("known")
+    eq, peak, open_, taken, streak, paused_until = start_equity, start_equity, [], [], 0, pd.Timestamp.min
+    day, day_start = None, eq
+    events = []
+    for _, x in tr.iterrows():
+        now = x["known"]
+        # close positions that exited before this signal
+        still = []
+        for o in sorted(open_, key=lambda o: o["exit_time"]):
+            if o["exit_time"] <= now:
+                eq += o["pnl"]; peak = max(peak, eq)
+                streak = streak + 1 if o["pnl"] < 0 else (0 if o["pnl"] > 0 else streak)
+                if streak >= loss_pause:
+                    paused_until, streak = o["exit_time"] + pd.Timedelta(hours=pause_h), 0
+                events.append((o["exit_time"], eq))
+            else:
+                still.append(o)
+        open_ = still
+        if day != now.date():
+            day, day_start = now.date(), eq
+        if now < paused_until or (day_start - eq) / day_start >= daily_loss_pct / 100:
+            continue
+        if any(o["coin"] == x["coin"] for o in open_) or len(open_) >= max_positions:
+            continue
+        risk = eq * risk_pct / 100
+        if (sum(o["risk"] for o in open_) + risk) / eq > max_open_risk_pct / 100 * 1.02:
+            continue
+        o = {"coin": x["coin"], "exit_time": x["exit_time"], "risk": risk, "pnl": x["r"] * risk}
+        open_.append(o)
+        taken.append({**x.to_dict(), "risk_usd": risk, "pnl": o["pnl"]})
+    for o in open_:
+        eq += o["pnl"]; events.append((o["exit_time"], eq))
+    curve = pd.Series([e for _, e in events], index=[t for t, _ in events]).sort_index()
+    return pd.DataFrame(taken), curve
+
+
+def perf(taken, curve, start_equity=10000.0):
+    if len(taken) == 0:
+        return {"trades": 0}
+    r = taken["r"].values
+    daily = curve.resample("1D").last().ffill()
+    daily = pd.concat([pd.Series([start_equity], index=[daily.index[0] - pd.Timedelta(days=1)]), daily])
+    dr = daily.pct_change().dropna()
+    dd = (daily / daily.cummax() - 1).min()
+    net = daily.iloc[-1] - start_equity
+    w, l = r[r > 0], r[r <= 0]
+    streak_l = streak_w = mx_l = mx_w = 0
+    for v in r:
+        streak_l, streak_w = (streak_l + 1, 0) if v <= 0 else (0, streak_w + 1)
+        mx_l, mx_w = max(mx_l, streak_l), max(mx_w, streak_w)
+    ann = np.sqrt(365)
+    return {"trades": len(r), "net_usd": round(net, 0), "return_pct": round(100 * net / start_equity, 1),
+            "win": round(float((r > 0).mean()), 3), "pf": round(float(w.sum() / -l.sum()), 2) if l.sum() < 0 else 99,
+            "avg_win_R": round(float(w.mean()), 2) if len(w) else 0, "avg_loss_R": round(float(l.mean()), 2) if len(l) else 0,
+            "exp_R": round(float(r.mean()), 3), "max_dd_pct": round(100 * dd, 1),
+            "sharpe": round(float(dr.mean() / dr.std() * ann), 2) if dr.std() > 0 else 0,
+            "sortino": round(float(dr.mean() / dr[dr < 0].std() * ann), 2) if (dr < 0).any() else 0,
+            "recovery": round(float(net / (-dd * start_equity)), 2) if dd < 0 else 99,
+            "max_consec_loss": mx_l, "max_consec_win": mx_w}

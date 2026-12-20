@@ -1,5 +1,6 @@
 """Orchestration: scan the universe, gate every live signal on its own backtest, add news
 context, paper-trade it, alert verified signals to Telegram, and keep the permanent record."""
+import copy
 import html
 import math
 import time
@@ -326,6 +327,7 @@ class Scanner:
                 if s.direction == "short" and funding < -0.0005:
                     adj -= 5; notes.append(f"Funding {funding:+.4%}: shorts are crowded - squeeze risk")
         s.score = int(max(0, min(100, s.score + adj)))
+        cand = self._candidate(coin, tf, mode, s, df, src, dsym)
         below = s.score < cfg["scan"]["min_confluence"]
         if below and gate_enabled(cfg):
             return 0, 0
@@ -355,7 +357,13 @@ class Scanner:
                                          "verified": int(ok), "signal_id": sid,
                                          "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
                                 profile=prof_name)
-        to_tg = ok or cfg["backtest_gate"]["show_unverified"]
+        policy = cfg["alerts"].get("trade_signals", "all")
+        if policy == "none":
+            to_tg = False
+        elif policy == "candidate":
+            to_tg = cand
+        else:
+            to_tg = (ok or cfg["backtest_gate"]["show_unverified"]) and not below
         st.add_signal({"id": sid, "created_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
                        "bar_time": str(s.time), "symbol": coin["symbol"], "data_symbol": dsym, "exchange": ex_id,
                        "tf": tf, "mode": mode, "setup": s.setup, "direction": s.direction, "price": s.price,
@@ -391,6 +399,36 @@ class Scanner:
         else:
             self.alert.send(caption + "\n\n" + details, html=True)
         return 1, int(pos is not None)
+
+    def _candidate(self, coin, tf, mode, s, df, src, dsym):
+        """Candidate strategy (config `candidate`): 4h breakout/breakdown with directional momentum,
+        paper-traded in its own account with its own exit plan, independent of score and gate."""
+        c = self.cfg.get("candidate", {})
+        if not c.get("enabled") or mode != "futures" or tf not in c.get("timeframes", []) \
+                or s.setup not in c.get("setups", []) or "pdi" not in df:
+            return False
+        d = 1 if s.direction == "long" else -1
+        di = d * (df["pdi"].iat[s.idx] - df["ndi"].iat[s.idx])
+        if not (di > c.get("min_di_align", 15)):
+            return False
+        sid = f"{coin['symbol']}-{tf}-{mode}-{s.setup}-{s.direction}-{s.time:%Y%m%d%H%M}"
+        if not self.store.once("cand:" + sid):
+            return False
+        acc = c["account"]
+        ok, why = self.paper.can_open(acc, coin["symbol"])
+        prof = get_profile(self.cfg, c.get("exit_profile", "fixed_2r"))
+        tp1, tp2 = targets(s, prof)
+        sig = copy.copy(s)
+        sig.tp1, sig.tp2 = tp1, (tp2 if tp2 is not None else tp1)
+        pid = ""
+        if ok:
+            pid = self.paper.open(acc, sig, {"symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf,
+                                             "verified": 1, "signal_id": "cand:" + sid,
+                                             "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
+                                  profile=prof["name"])["id"]
+        print(f"[candidate] {coin['symbol']} {tf} {s.setup} {s.direction} DI {di:+.1f} -> "
+              + (f"paper #{pid}" if ok else f"not opened ({reject_code(why)})"))
+        return True
 
     def _zone_watch(self, coin, tf, df):
         _, _, trend, zones = current_zones(df, self.cfg["analysis"])

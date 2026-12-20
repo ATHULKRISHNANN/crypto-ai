@@ -27,6 +27,8 @@ def shadow_account(mode, profile):
 def mode_of(account):
     if account.startswith("shadow_"):
         return account.split("_")[1]
+    if account.startswith("candidate_"):
+        return account.split("_", 1)[1]
     return account.replace("_research", "")
 
 
@@ -63,7 +65,8 @@ class PaperBook:
         self.p = cfg["paper"]
         self.store = store
         shadows = [shadow_account(m, pr) for m in ("swing", "futures") for pr in cfg.get("exits", {}).get("profiles", {})]
-        self.book = store.load_paper({a: float(self.p["start_equity"]) for a in list(ACCOUNTS) + shadows})
+        extra = [cfg["candidate"]["account"]] if cfg.get("candidate", {}).get("enabled") else []
+        self.book = store.load_paper({a: float(self.p["start_equity"]) for a in list(ACCOUNTS) + shadows + extra})
 
     # ------------------------------------------------------------------ limits
     def _roll_day(self, acct):
