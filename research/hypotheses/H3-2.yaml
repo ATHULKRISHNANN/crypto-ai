@@ -1,0 +1,36 @@
+id: H3-2
+title: 1h pullback reversal with realistic retail execution
+status: dev_failed
+rationale: 'Short-horizon reversal as compensation for liquidity provision; gross
+  effect survived v2 random-timing test (p=0.003) but net was ~+2bps/trade at taker
+  costs. Test whether maker execution at public fee schedules helps.
+
+  '
+data:
+- futures (perp 1h
+- 1m
+- spreads)
+- data-usdc (USDC-M 1h/1m)
+grid:
+  exit:
+  - sma5
+  - hold24
+  method:
+  - market
+  - postonly_entry
+  - postonly_both
+  trade_through_bp:
+  - 1
+  - 3
+fee_schedules:
+- binance_usdtm_bnb
+- binance_usdcm_promo
+- bybit_vip0
+- okx_regular
+- hyperliquid_tier0
+selection: best full-development net per trade among configs passing PROTOCOL_v3 s4
+  gates
+holdout_gates: PROTOCOL_v3 s7 (directional; per-trade Newey-West t)
+selected: null
+dev:
+  passing_configs: 0

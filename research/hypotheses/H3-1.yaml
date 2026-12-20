@@ -1,0 +1,92 @@
+id: H3-1
+title: Market-neutral cross-sectional momentum with turnover-aware construction
+status: rejected_holdout
+rationale: 'Cross-sectional momentum in crypto (Liu, Tsyvinski & Wu 2022 JF) from
+  slow information diffusion and attention; v2 B3 near-miss (val Sharpe +1.02). Construction
+  changes target costs and risk, not the signal.
+
+  '
+data:
+- spot_history (prices
+- liquidity)
+- futures (funding)
+grid:
+  lookback:
+  - 14
+  - 28
+  rebalance_days:
+  - 7
+  - 14
+  exit_rank_buffer:
+  - 5
+  - 8
+  min_hold_days:
+  - 0
+  - 28
+  beta_neutral:
+  - false
+  - true
+selection: best full-development net Sharpe; development gates in PROTOCOL_v3 s3
+holdout_gates: PROTOCOL_v3 s7 (market-neutral)
+selected:
+  L: 14
+  beta: false
+  hold: 0
+  m: 8
+  reb: 14
+dev:
+  wf_oos_sharpe: 0.357
+  plateau: 0.875
+  dev_sharpe: 1.257
+  sharpe_2x: 1.092
+  deflated_sharpe: 0.593
+holdout:
+  name: H3-1
+  days: 334
+  net_sharpe: -0.054
+  gross_sharpe: 0.1656
+  net_return: -0.0121
+  ann_vol: 0.2455
+  mdd: -0.155
+  p_boot_one_sided: 0.6885
+  sharpe_2x: -0.2438
+  beta_btc: -0.1206
+  alpha_t: -0.2196
+  max_coin_profit_share: 0.1333
+  turnover_per_day: 0.0767
+  fees_slip_ann: 0.0469
+  funding_ann: 0.0069
+  K: 2
+  alpha: 0.025
+  verdict: failed
+  gates:
+    net_sharpe>0: false
+    p_one_sided<0.0250: false
+    sharpe_2x>0: false
+    coin_share<=30%: true
+    '|beta|<0.3': true
+holdout_before_correction:
+  name: H3-1
+  days: 334
+  net_sharpe: 0.005
+  gross_sharpe: 0.2799
+  net_return: 0.0011
+  ann_vol: 0.2443
+  mdd: -0.155
+  p_boot_one_sided: 0.638
+  sharpe_2x: -0.238
+  beta_btc: -0.121
+  alpha_t: -0.1598
+  max_coin_profit_share: 0.134
+  turnover_per_day: 0.0773
+  fees_slip_ann: 0.0599
+  funding_ann: 0.0069
+  K: 2
+  alpha: 0.025
+  verdict: failed
+  gates:
+    net_sharpe>0: true
+    p_one_sided<0.0250: false
+    sharpe_2x>0: false
+    coin_share<=30%: true
+    '|beta|<0.3': true

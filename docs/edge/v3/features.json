@@ -1,0 +1,995 @@
+{
+ "tests": [
+  {
+   "feature": "mom7",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.011510385486066787,
+   "disc_t": -1.2399331331790984,
+   "disc_n": 1441,
+   "disc_p": 0.21500012751061126,
+   "disc_ic_by_year": {
+    "2020": -0.0066,
+    "2021": -0.0117,
+    "2022": 0.006,
+    "2023": -0.0333
+   },
+   "check_ic": -0.013927346048089081,
+   "check_t": -0.9689143533411979,
+   "check_n": 703,
+   "check_p": 0.3325879233915683,
+   "check_ic_by_year": {
+    "2024": -0.019,
+    "2025": -0.0092
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom7",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": -0.011731784263357133,
+   "disc_t": -0.6937717908888262,
+   "disc_n": 1442,
+   "disc_p": 0.48782533589801713,
+   "disc_ic_by_year": {
+    "2020": -0.0174,
+    "2021": -0.0587,
+    "2022": 0.0569,
+    "2023": -0.0274
+   },
+   "check_ic": 0.03300793152890376,
+   "check_t": 1.3074517435425659,
+   "check_n": 697,
+   "check_p": 0.19105933377800088,
+   "check_ic_by_year": {
+    "2024": 0.0184,
+    "2025": 0.0469
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom7",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.03141893440883256,
+   "disc_t": 1.5568737475859564,
+   "disc_n": 1442,
+   "disc_p": 0.11950046346743948,
+   "disc_ic_by_year": {
+    "2020": 0.0331,
+    "2021": 0.004,
+    "2022": 0.0349,
+    "2023": 0.0538
+   },
+   "check_ic": 0.07718581656756555,
+   "check_t": 2.346938538049959,
+   "check_n": 676,
+   "check_p": 0.018928376846711448,
+   "check_ic_by_year": {
+    "2024": 0.0669,
+    "2025": 0.0876
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom28",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": 0.0005966931078173921,
+   "disc_t": 0.06492157861740247,
+   "disc_n": 1441,
+   "disc_p": 0.9482364395835752,
+   "disc_ic_by_year": {
+    "2020": 0.0133,
+    "2021": -0.0011,
+    "2022": 0.002,
+    "2023": -0.0114
+   },
+   "check_ic": 0.006852505149718772,
+   "check_t": 0.4837604833887736,
+   "check_n": 703,
+   "check_p": 0.6285558628206604,
+   "check_ic_by_year": {
+    "2024": 0.0077,
+    "2025": 0.0061
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom28",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": 0.03370982938858811,
+   "disc_t": 1.797082121452819,
+   "disc_n": 1442,
+   "disc_p": 0.0723225835660628,
+   "disc_ic_by_year": {
+    "2020": 0.0722,
+    "2021": 0.0099,
+    "2022": 0.041,
+    "2023": 0.0134
+   },
+   "check_ic": 0.025425849223216092,
+   "check_t": 0.9750262428880794,
+   "check_n": 697,
+   "check_p": 0.3295472426718953,
+   "check_ic_by_year": {
+    "2024": 0.0148,
+    "2025": 0.0356
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom28",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.009451619828800857,
+   "disc_t": 0.28560266829099984,
+   "disc_n": 1442,
+   "disc_p": 0.7751824595496799,
+   "disc_ic_by_year": {
+    "2020": 0.0463,
+    "2021": -0.0045,
+    "2022": -0.0481,
+    "2023": 0.0451
+   },
+   "check_ic": -0.00457801867793815,
+   "check_t": -0.12566659137017466,
+   "check_n": 676,
+   "check_p": 0.8999958483920438,
+   "check_ic_by_year": {
+    "2024": 0.0082,
+    "2025": -0.0175
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom90",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.013015358505405198,
+   "disc_t": -1.404363417383865,
+   "disc_n": 1441,
+   "disc_p": 0.16021065863965056,
+   "disc_ic_by_year": {
+    "2020": -0.0121,
+    "2021": -0.0067,
+    "2022": -0.0231,
+    "2023": -0.0102
+   },
+   "check_ic": -0.005561875298717404,
+   "check_t": -0.3792687580906331,
+   "check_n": 703,
+   "check_p": 0.7044882970684487,
+   "check_ic_by_year": {
+    "2024": -0.0158,
+    "2025": 0.004
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom90",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": 0.014836551773490157,
+   "disc_t": 0.7381610878835972,
+   "disc_n": 1442,
+   "disc_p": 0.46041656570031675,
+   "disc_ic_by_year": {
+    "2020": 0.0383,
+    "2021": 0.0031,
+    "2022": 0.0061,
+    "2023": 0.0127
+   },
+   "check_ic": 0.0034928493173914756,
+   "check_t": 0.1201344189522977,
+   "check_n": 697,
+   "check_p": 0.9043766674437448,
+   "check_ic_by_year": {
+    "2024": 0.0111,
+    "2025": -0.0038
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "mom90",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.008810352435854384,
+   "disc_t": 0.2206383100829318,
+   "disc_n": 1442,
+   "disc_p": 0.8253740689493874,
+   "disc_ic_by_year": {
+    "2020": 0.0221,
+    "2021": 0.0004,
+    "2022": -0.0473,
+    "2023": 0.06
+   },
+   "check_ic": -0.04606091558392218,
+   "check_t": -1.018472013117994,
+   "check_n": 676,
+   "check_p": 0.3084536944958556,
+   "check_ic_by_year": {
+    "2024": -0.0064,
+    "2025": -0.0862
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "volume_change",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.009428188113339269,
+   "disc_t": -1.08637028194529,
+   "disc_n": 1441,
+   "disc_p": 0.27731520401789833,
+   "disc_ic_by_year": {
+    "2020": -0.0023,
+    "2021": -0.0107,
+    "2022": -0.0049,
+    "2023": -0.0194
+   },
+   "check_ic": 0.010508171576283032,
+   "check_t": 0.8480967723519566,
+   "check_n": 703,
+   "check_p": 0.396384079006733,
+   "check_ic_by_year": {
+    "2024": 0.0193,
+    "2025": 0.0023
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "volume_change",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": 0.011809931937009237,
+   "disc_t": 0.6597138694857955,
+   "disc_n": 1442,
+   "disc_p": 0.5094374645293442,
+   "disc_ic_by_year": {
+    "2020": 0.0193,
+    "2021": -0.015,
+    "2022": 0.0294,
+    "2023": 0.014
+   },
+   "check_ic": 0.060268747062991304,
+   "check_t": 2.510681101689525,
+   "check_n": 697,
+   "check_p": 0.012049849638249732,
+   "check_ic_by_year": {
+    "2024": 0.0613,
+    "2025": 0.0593
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "volume_change",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": -0.011080062277163807,
+   "disc_t": -0.38867181731076206,
+   "disc_n": 1442,
+   "disc_p": 0.6975189328704723,
+   "disc_ic_by_year": {
+    "2020": -0.0089,
+    "2021": -0.0864,
+    "2022": -0.014,
+    "2023": 0.065
+   },
+   "check_ic": 0.03348344926086227,
+   "check_t": 1.1186357457655944,
+   "check_n": 676,
+   "check_p": 0.2632955672521722,
+   "check_ic_by_year": {
+    "2024": 0.0321,
+    "2025": 0.0348
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "volatility30",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.06520113690035272,
+   "disc_t": -6.485197042915529,
+   "disc_n": 1441,
+   "disc_p": 8.861600342413567e-11,
+   "disc_ic_by_year": {
+    "2020": -0.0498,
+    "2021": -0.0781,
+    "2022": -0.0988,
+    "2023": -0.0339
+   },
+   "check_ic": -0.08510676002936066,
+   "check_t": -4.986522024788003,
+   "check_n": 703,
+   "check_p": 6.147590125848978e-07,
+   "check_ic_by_year": {
+    "2024": -0.0786,
+    "2025": -0.0912
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "volatility30",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": -0.07400509504627767,
+   "disc_t": -3.4171989136236616,
+   "disc_n": 1442,
+   "disc_p": 0.0006326903406606021,
+   "disc_ic_by_year": {
+    "2020": -0.0535,
+    "2021": -0.0606,
+    "2022": -0.1377,
+    "2023": -0.0439
+   },
+   "check_ic": -0.142917180717839,
+   "check_t": -4.257158824896594,
+   "check_n": 697,
+   "check_p": 2.070412738408578e-05,
+   "check_ic_by_year": {
+    "2024": -0.0697,
+    "2025": -0.2126
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "volatility30",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": -0.11793707142793781,
+   "disc_t": -2.8110073738213806,
+   "disc_n": 1442,
+   "disc_p": 0.004938665405050724,
+   "disc_ic_by_year": {
+    "2020": -0.1119,
+    "2021": -0.0971,
+    "2022": -0.1864,
+    "2023": -0.0767
+   },
+   "check_ic": -0.2378605509736953,
+   "check_t": -3.554363049547764,
+   "check_n": 676,
+   "check_p": 0.0003788957851889041,
+   "check_ic_by_year": {
+    "2024": -0.1199,
+    "2025": -0.3573
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "funding7",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.02425041960815729,
+   "disc_t": -3.022271808547506,
+   "disc_n": 1437,
+   "disc_p": 0.002508851600402595,
+   "disc_ic_by_year": {
+    "2020": -0.0003,
+    "2021": -0.0695,
+    "2022": -0.0006,
+    "2023": -0.025
+   },
+   "check_ic": -0.044951752002289014,
+   "check_t": -3.8194197896280158,
+   "check_n": 703,
+   "check_p": 0.00013376594737035674,
+   "check_ic_by_year": {
+    "2024": -0.0803,
+    "2025": -0.0118
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "funding7",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": -0.03792655144979313,
+   "disc_t": -2.3095655263535133,
+   "disc_n": 1438,
+   "disc_p": 0.020912220020641525,
+   "disc_ic_by_year": {
+    "2020": 0.0132,
+    "2021": -0.1249,
+    "2022": 0.008,
+    "2023": -0.0449
+   },
+   "check_ic": -0.09460496518087694,
+   "check_t": -3.889108653595377,
+   "check_n": 697,
+   "check_p": 0.00010061306868736075,
+   "check_ic_by_year": {
+    "2024": -0.1435,
+    "2025": -0.0481
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "funding7",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": -0.0415864576852436,
+   "disc_t": -1.6603085958911008,
+   "disc_n": 1438,
+   "disc_p": 0.09685238735283264,
+   "disc_ic_by_year": {
+    "2020": 0.0546,
+    "2021": -0.1778,
+    "2022": 0.016,
+    "2023": -0.0536
+   },
+   "check_ic": -0.12256753678641565,
+   "check_t": -3.2818574474869306,
+   "check_n": 676,
+   "check_p": 0.0010312572575805756,
+   "check_ic_by_year": {
+    "2024": -0.1866,
+    "2025": -0.0578
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "oi_change7",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.03140155625948463,
+   "disc_t": -2.7794907746781568,
+   "disc_n": 748,
+   "disc_p": 0.005444419996755379,
+   "disc_ic_by_year": {
+    "2022": -0.0136,
+    "2023": -0.0448
+   },
+   "check_ic": -0.022056511197136197,
+   "check_t": -1.5760007836397445,
+   "check_n": 640,
+   "check_p": 0.11502562261508409,
+   "check_ic_by_year": {
+    "2024": -0.0228,
+    "2025": -0.0215
+   },
+   "bh_disc": true,
+   "credible": false
+  },
+  {
+   "feature": "oi_change7",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": -0.00785535455228082,
+   "disc_t": -0.3718078630307813,
+   "disc_n": 749,
+   "disc_p": 0.7100359088857648,
+   "disc_ic_by_year": {
+    "2022": 0.0068,
+    "2023": -0.0189
+   },
+   "check_ic": -0.021598669469331925,
+   "check_t": -0.902530313661805,
+   "check_n": 634,
+   "check_p": 0.3667752259253616,
+   "check_ic_by_year": {
+    "2024": -0.0522,
+    "2025": 0.0021
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "oi_change7",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.006493989102063163,
+   "disc_t": 0.26475256057211144,
+   "disc_n": 749,
+   "disc_p": 0.7912000842589986,
+   "disc_ic_by_year": {
+    "2022": -0.0172,
+    "2023": 0.0399
+   },
+   "check_ic": -0.006988199402555028,
+   "check_t": -0.2388502930573812,
+   "check_n": 613,
+   "check_p": 0.8112216704131083,
+   "check_ic_by_year": {
+    "2024": -0.0319,
+    "2025": 0.0136
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "orderflow7",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": 0.013164064419856441,
+   "disc_t": 1.6461330543612123,
+   "disc_n": 1441,
+   "disc_p": 0.09973636844128597,
+   "disc_ic_by_year": {
+    "2020": 0.03,
+    "2021": -0.0016,
+    "2022": 0.0424,
+    "2023": -0.0172
+   },
+   "check_ic": 0.020226753972884003,
+   "check_t": 1.7482485026182468,
+   "check_n": 703,
+   "check_p": 0.08042100622654491,
+   "check_ic_by_year": {
+    "2024": 0.0187,
+    "2025": 0.0217
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "orderflow7",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": 0.031182759027346428,
+   "disc_t": 1.9505045587614545,
+   "disc_n": 1442,
+   "disc_p": 0.05111601055856663,
+   "disc_ic_by_year": {
+    "2020": 0.0537,
+    "2021": 0.0145,
+    "2022": 0.0604,
+    "2023": -0.0027
+   },
+   "check_ic": 0.033276771896064664,
+   "check_t": 1.667876585527931,
+   "check_n": 697,
+   "check_p": 0.09534022861647595,
+   "check_ic_by_year": {
+    "2024": 0.0194,
+    "2025": 0.0465
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "orderflow7",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.050426678450681287,
+   "disc_t": 2.3327484276353565,
+   "disc_n": 1442,
+   "disc_p": 0.01966135286183479,
+   "disc_ic_by_year": {
+    "2020": 0.0063,
+    "2021": 0.0599,
+    "2022": 0.0672,
+    "2023": 0.0667
+   },
+   "check_ic": 0.029864776501049687,
+   "check_t": 0.9705124098431895,
+   "check_n": 676,
+   "check_p": 0.33179114219808836,
+   "check_ic_by_year": {
+    "2024": -0.0154,
+    "2025": 0.0757
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "premium7",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.024917496276669653,
+   "disc_t": -3.0883371733442804,
+   "disc_n": 1431,
+   "disc_p": 0.0020127996014136507,
+   "disc_ic_by_year": {
+    "2020": -0.0073,
+    "2021": -0.0486,
+    "2022": 0.0005,
+    "2023": -0.0435
+   },
+   "check_ic": -0.026250949702962083,
+   "check_t": -2.113355800807759,
+   "check_n": 703,
+   "check_p": 0.034570326001083895,
+   "check_ic_by_year": {
+    "2024": -0.0652,
+    "2025": 0.0102
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "premium7",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": -0.039723689924932255,
+   "disc_t": -2.440928291321049,
+   "disc_n": 1432,
+   "disc_p": 0.014649563354021788,
+   "disc_ic_by_year": {
+    "2020": 0.0124,
+    "2021": -0.0967,
+    "2022": 0.0142,
+    "2023": -0.0866
+   },
+   "check_ic": -0.07341206490923767,
+   "check_t": -3.463780529908736,
+   "check_n": 697,
+   "check_p": 0.0005326408873316257,
+   "check_ic_by_year": {
+    "2024": -0.1202,
+    "2025": -0.0289
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "premium7",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": -0.03842333421628412,
+   "disc_t": -1.431260579653304,
+   "disc_n": 1432,
+   "disc_p": 0.15235554723379585,
+   "disc_ic_by_year": {
+    "2020": 0.0737,
+    "2021": -0.1571,
+    "2022": 0.0389,
+    "2023": -0.1046
+   },
+   "check_ic": -0.09160086155109441,
+   "check_t": -2.628714114961192,
+   "check_n": 676,
+   "check_p": 0.008570838056313645,
+   "check_ic_by_year": {
+    "2024": -0.1724,
+    "2025": -0.0098
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "rel_strength28",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": -0.004143365361660406,
+   "disc_t": -0.4573731051342069,
+   "disc_n": 1441,
+   "disc_p": 0.6474028921279671,
+   "disc_ic_by_year": {
+    "2020": 0.0014,
+    "2021": -0.002,
+    "2022": 0.0019,
+    "2023": -0.0176
+   },
+   "check_ic": 0.01187268369930909,
+   "check_t": 0.8713291603320028,
+   "check_n": 703,
+   "check_p": 0.38357445291914916,
+   "check_ic_by_year": {
+    "2024": 0.0134,
+    "2025": 0.0104
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "rel_strength28",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": 0.028611672743250056,
+   "disc_t": 1.5508845227489518,
+   "disc_n": 1442,
+   "disc_p": 0.12092936011658217,
+   "disc_ic_by_year": {
+    "2020": 0.0447,
+    "2021": 0.0233,
+    "2022": 0.0338,
+    "2023": 0.0134
+   },
+   "check_ic": 0.028787916025235633,
+   "check_t": 1.0739756632047939,
+   "check_n": 697,
+   "check_p": 0.2828335892958975,
+   "check_ic_by_year": {
+    "2024": 0.0302,
+    "2025": 0.0274
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "rel_strength28",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.005636358332227861,
+   "disc_t": 0.1723747277258527,
+   "disc_n": 1442,
+   "disc_p": 0.8631429391349514,
+   "disc_ic_by_year": {
+    "2020": 0.0247,
+    "2021": 0.0084,
+    "2022": -0.0583,
+    "2023": 0.0481
+   },
+   "check_ic": 0.004208485714635089,
+   "check_t": 0.11317501295163693,
+   "check_n": 676,
+   "check_p": 0.909891805147585,
+   "check_ic_by_year": {
+    "2024": 0.0208,
+    "2025": -0.0126
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "structure365",
+   "horizon": 1,
+   "diagnostic": false,
+   "disc_ic": 0.023704128758319603,
+   "disc_t": 2.620041156352675,
+   "disc_n": 1441,
+   "disc_p": 0.008791915567676778,
+   "disc_ic_by_year": {
+    "2020": 0.0449,
+    "2021": 0.0242,
+    "2022": 0.0118,
+    "2023": 0.0147
+   },
+   "check_ic": 0.04889171044517601,
+   "check_t": 3.0870250920513604,
+   "check_n": 703,
+   "check_p": 0.0020217053038926736,
+   "check_ic_by_year": {
+    "2024": 0.0448,
+    "2025": 0.0527
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "structure365",
+   "horizon": 7,
+   "diagnostic": false,
+   "disc_ic": 0.056217320362631974,
+   "disc_t": 3.063561462452813,
+   "disc_n": 1442,
+   "disc_p": 0.002187192709892649,
+   "disc_ic_by_year": {
+    "2020": 0.1221,
+    "2021": 0.0267,
+    "2022": 0.0617,
+    "2023": 0.0171
+   },
+   "check_ic": 0.08900040341128357,
+   "check_t": 2.917215781854922,
+   "check_n": 697,
+   "check_p": 0.0035317135291423885,
+   "check_ic_by_year": {
+    "2024": 0.0527,
+    "2025": 0.1236
+   },
+   "bh_disc": true,
+   "credible": true
+  },
+  {
+   "feature": "structure365",
+   "horizon": 28,
+   "diagnostic": false,
+   "disc_ic": 0.07621310411006979,
+   "disc_t": 2.1700673099839283,
+   "disc_n": 1442,
+   "disc_p": 0.030001747203686202,
+   "disc_ic_by_year": {
+    "2020": 0.2011,
+    "2021": 0.0654,
+    "2022": 0.0019,
+    "2023": 0.041
+   },
+   "check_ic": 0.08625486949944701,
+   "check_t": 1.4513154365184895,
+   "check_n": 676,
+   "check_p": 0.14669204482186005,
+   "check_ic_by_year": {
+    "2024": 0.0595,
+    "2025": 0.1134
+   },
+   "bh_disc": false,
+   "credible": false
+  },
+  {
+   "feature": "corr_btc90",
+   "horizon": 1,
+   "diagnostic": true,
+   "disc_ic": 0.07413775533216806,
+   "disc_t": 8.417917710921403,
+   "disc_n": 1441,
+   "disc_p": 0.0,
+   "disc_ic_by_year": {
+    "2020": 0.0974,
+    "2021": 0.0631,
+    "2022": 0.0804,
+    "2023": 0.0567
+   },
+   "check_ic": 0.04367792765625583,
+   "check_t": 3.847921339653984,
+   "check_n": 703,
+   "check_p": 0.00011912428654148322,
+   "check_ic_by_year": {
+    "2024": 0.0716,
+    "2025": 0.0175
+   },
+   "bh_disc": NaN,
+   "credible": NaN
+  },
+  {
+   "feature": "corr_btc90",
+   "horizon": 7,
+   "diagnostic": true,
+   "disc_ic": 0.10256704380896045,
+   "disc_t": 5.379906879355904,
+   "disc_n": 1442,
+   "disc_p": 7.45243775579496e-08,
+   "disc_ic_by_year": {
+    "2020": 0.1718,
+    "2021": 0.0262,
+    "2022": 0.1169,
+    "2023": 0.0983
+   },
+   "check_ic": 0.05030773724545351,
+   "check_t": 2.0758655328049103,
+   "check_n": 697,
+   "check_p": 0.03790638929466672,
+   "check_ic_by_year": {
+    "2024": 0.0574,
+    "2025": 0.0436
+   },
+   "bh_disc": NaN,
+   "credible": NaN
+  },
+  {
+   "feature": "corr_btc90",
+   "horizon": 28,
+   "diagnostic": true,
+   "disc_ic": 0.13146698761568384,
+   "disc_t": 3.8251016046859276,
+   "disc_n": 1442,
+   "disc_p": 0.00013071816404264247,
+   "disc_ic_by_year": {
+    "2020": 0.2004,
+    "2021": 0.0209,
+    "2022": 0.1791,
+    "2023": 0.1287
+   },
+   "check_ic": 0.07283182215375719,
+   "check_t": 1.4866222515488792,
+   "check_n": 676,
+   "check_p": 0.13711460748495852,
+   "check_ic_by_year": {
+    "2024": 0.1043,
+    "2025": 0.041
+   },
+   "bh_disc": NaN,
+   "credible": NaN
+  }
+ ],
+ "credible": [
+  {
+   "feature": "volatility30",
+   "horizon": 1,
+   "disc_ic": -0.06520113690035272,
+   "disc_t": -6.485197042915529,
+   "check_ic": -0.08510676002936066,
+   "check_t": -4.986522024788003
+  },
+  {
+   "feature": "volatility30",
+   "horizon": 7,
+   "disc_ic": -0.07400509504627767,
+   "disc_t": -3.4171989136236616,
+   "check_ic": -0.142917180717839,
+   "check_t": -4.257158824896594
+  },
+  {
+   "feature": "volatility30",
+   "horizon": 28,
+   "disc_ic": -0.11793707142793781,
+   "disc_t": -2.8110073738213806,
+   "check_ic": -0.2378605509736953,
+   "check_t": -3.554363049547764
+  },
+  {
+   "feature": "funding7",
+   "horizon": 1,
+   "disc_ic": -0.02425041960815729,
+   "disc_t": -3.022271808547506,
+   "check_ic": -0.044951752002289014,
+   "check_t": -3.8194197896280158
+  },
+  {
+   "feature": "premium7",
+   "horizon": 1,
+   "disc_ic": -0.024917496276669653,
+   "disc_t": -3.0883371733442804,
+   "check_ic": -0.026250949702962083,
+   "check_t": -2.113355800807759
+  },
+  {
+   "feature": "structure365",
+   "horizon": 1,
+   "disc_ic": 0.023704128758319603,
+   "disc_t": 2.620041156352675,
+   "check_ic": 0.04889171044517601,
+   "check_t": 3.0870250920513604
+  },
+  {
+   "feature": "structure365",
+   "horizon": 7,
+   "disc_ic": 0.056217320362631974,
+   "disc_t": 3.063561462452813,
+   "check_ic": 0.08900040341128357,
+   "check_t": 2.917215781854922
+  }
+ ],
+ "credible_features": [
+  "funding7",
+  "premium7",
+  "structure365",
+  "volatility30"
+ ],
+ "distinct_credible_features": [
+  "funding7",
+  "structure365",
+  "volatility30"
+ ],
+ "credible_feature_corr": {
+  "funding7": {
+   "funding7": 1.0,
+   "premium7": 0.802,
+   "structure365": -0.123,
+   "volatility30": 0.094
+  },
+  "premium7": {
+   "funding7": 0.802,
+   "premium7": 1.0,
+   "structure365": -0.123,
+   "volatility30": 0.051
+  },
+  "structure365": {
+   "funding7": -0.123,
+   "premium7": -0.123,
+   "structure365": 1.0,
+   "volatility30": -0.107
+  },
+  "volatility30": {
+   "funding7": 0.094,
+   "premium7": 0.051,
+   "structure365": -0.107,
+   "volatility30": 1.0
+  }
+ },
+ "H3_3_qualifies": true,
+ "ml_considered": true
+}

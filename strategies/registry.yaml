@@ -252,3 +252,29 @@ strategies:
     to: validation_failed
     evidence: docs/edge/v2/evidence/A_pullback_1h_perp8.json
     note: PROTOCOL_v2 single validation run
+- id: H3-3_feature_combo
+  version: 1
+  summary: 'Cycle 3 H3-3: market-neutral low-vol + low-funding + 52w-high. Passed
+    development; REJECTED at the 2026 holdout (net Sharpe +0.82, p=0.25 vs 0.025).
+    PAPER-ONLY forward tracking to gather the data the holdout could not provide.'
+  status: validation_failed
+  shadow: true
+  builder: tools.edge.v3_live:combo_live
+  params: {}
+  order_type: market
+  forward_start: '2026-12-21'
+  protocol: docs/edge/PROTOCOL_v3.md
+  validation_evidence: docs/edge/v3/holdout.json
+  validated_independently: false
+  approval:
+    approved_by: null
+    approved_at: null
+  expected:
+    val_mdd: -0.33
+    val_sharpe: 0.82
+  history:
+  - at: '2026-12-20'
+    from: discovered
+    to: validation_failed
+    evidence: docs/edge/v3/holdout.json
+    note: holdout p=0.25 (alpha 0.025); forward paper tracking only

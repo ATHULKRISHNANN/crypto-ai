@@ -1,0 +1,353 @@
+{
+ "streams": {
+  "H3-1 mnm (selected)": {
+   "sharpe": 1.3120981149865936,
+   "ann_net": 0.3683442852896696,
+   "ann_vol": 0.28072922373905945,
+   "mdd": -0.28928335309919806,
+   "beta_btc": -0.010492563513551727,
+   "alpha_t_btc": 3.261520986858103,
+   "beta_ew10": -0.025885857902994757,
+   "turnover_per_day": 0.0723511632476701,
+   "cost_ann": 0.04572341395736563,
+   "by_year": {
+    "2019": -0.58,
+    "2020": 2.82,
+    "2021": 0.82,
+    "2022": 1.55,
+    "2023": 1.21,
+    "2024": 0.85,
+    "2025": 1.4
+   }
+  },
+  "H3-3 feature combo": {
+   "sharpe": 1.2706159196103124,
+   "ann_net": 0.2729900105929377,
+   "ann_vol": 0.21484856783209635,
+   "mdd": -0.3261633491485605,
+   "beta_btc": 0.003656528738528158,
+   "alpha_t_btc": 2.9699029867011406,
+   "beta_ew10": -0.03411619339297629,
+   "turnover_per_day": 0.0628336777140474,
+   "cost_ann": -0.0008017408846833895,
+   "by_year": {
+    "2020": 2.19,
+    "2021": 1.24,
+    "2022": -0.03,
+    "2023": 0.12,
+    "2024": 2.54,
+    "2025": 1.81
+   }
+  },
+  "v2 B1 tsmom L/S": {
+   "sharpe": 0.9353596816539,
+   "ann_net": 0.5252780616290263,
+   "ann_vol": 0.5615786867146457,
+   "mdd": -0.5423237540175183,
+   "beta_btc": -0.0632898292496705,
+   "alpha_t_btc": 2.538805634584508,
+   "beta_ew10": -0.023355840670283807,
+   "turnover_per_day": 0.06822588651180932,
+   "cost_ann": 0.12002725617638582,
+   "by_year": {
+    "2019": -0.4,
+    "2020": 1.02,
+    "2021": 1.87,
+    "2022": 0.92,
+    "2023": 0.79,
+    "2024": 0.49,
+    "2025": 0.82
+   }
+  },
+  "v2 B2 tsmom long": {
+   "sharpe": 1.0729094219180269,
+   "ann_net": 0.491054481143051,
+   "ann_vol": 0.457684936968117,
+   "mdd": -0.4971672480626532,
+   "beta_btc": 0.4914301323495527,
+   "alpha_t_btc": 1.7880645677368578,
+   "beta_ew10": 0.43877609551948094,
+   "turnover_per_day": 0.03377632572078575,
+   "cost_ann": 0.10326199940010544,
+   "by_year": {
+    "2019": -2.43,
+    "2020": 1.79,
+    "2021": 2.09,
+    "2022": -0.87,
+    "2023": 1.74,
+    "2024": 1.36,
+    "2025": 0.56
+   }
+  },
+  "v2 B4 vol-managed EW10": {
+   "sharpe": 0.5703193148567725,
+   "ann_net": 0.45806070680891386,
+   "ann_vol": 0.8031653406722675,
+   "mdd": -1.8476861095868604,
+   "beta_btc": 0.8879813512868373,
+   "alpha_t_btc": -0.27271560084130436,
+   "beta_ew10": 0.8207643057195221,
+   "turnover_per_day": 0.025099454831265435,
+   "cost_ann": 0.0832271030753796,
+   "by_year": {
+    "2020": 1.45,
+    "2021": 0.92,
+    "2022": -1.7,
+    "2023": 1.54,
+    "2024": 1.43,
+    "2025": 0.13
+   }
+  },
+  "v1 tsmom30_1d": {
+   "sharpe": 0.7635910604217626,
+   "ann_net": 0.5003621619716621,
+   "ann_vol": 0.6552750390965703,
+   "mdd": -0.5587092542319616,
+   "beta_btc": -0.24074342439796978,
+   "alpha_t_btc": 2.5780906314126986,
+   "beta_ew10": -0.19435692356735174,
+   "turnover_per_day": 0.19070549973680376,
+   "cost_ann": 0.21057727067710758,
+   "by_year": {
+    "2019": 1.08,
+    "2020": 0.56,
+    "2021": 1.87,
+    "2022": 0.44,
+    "2023": 0.81,
+    "2024": 0.31,
+    "2025": 0.31
+   }
+  },
+  "v1 volbreak_1d": {
+   "sharpe": 0.701558060511341,
+   "ann_net": 0.40206801336691866,
+   "ann_vol": 0.5731072536945345,
+   "mdd": -0.9738254210094901,
+   "beta_btc": 0.00471797590088019,
+   "alpha_t_btc": 1.8254375953923718,
+   "beta_ew10": 0.030529298770680866,
+   "turnover_per_day": 0.16067312222986055,
+   "cost_ann": 0.16909523054834064,
+   "by_year": {
+    "2019": 0.01,
+    "2020": 1.77,
+    "2021": 1.79,
+    "2022": -1.1,
+    "2023": 0.43,
+    "2024": 0.99,
+    "2025": -0.56
+   }
+  },
+  "v1 volbreak_bull_1d": {
+   "sharpe": 0.9943259869138065,
+   "ann_net": 0.38747160116146334,
+   "ann_vol": 0.38968266570614274,
+   "mdd": -0.7147336058120968,
+   "beta_btc": 0.23613438480394336,
+   "alpha_t_btc": 1.8444722438173347,
+   "beta_ew10": 0.22573253480067096,
+   "turnover_per_day": 0.06964329209914775,
+   "cost_ann": 0.10506462426410988,
+   "by_year": {
+    "2019": -0.18,
+    "2020": 2.25,
+    "2021": 2.09,
+    "2022": NaN,
+    "2023": -0.84,
+    "2024": 1.38,
+    "2025": -0.69
+   }
+  },
+  "v1 squeeze_1d": {
+   "sharpe": 0.29405865146964116,
+   "ann_net": 0.20674812869462575,
+   "ann_vol": 0.7030846658016812,
+   "mdd": -1.0150022161413634,
+   "beta_btc": -0.10325814892507118,
+   "alpha_t_btc": 1.0258538664436778,
+   "beta_ew10": -0.10906123892022368,
+   "turnover_per_day": 0.1350916929755719,
+   "cost_ann": 0.17451198279135494,
+   "by_year": {
+    "2019": -1.14,
+    "2020": 1.09,
+    "2021": 0.29,
+    "2022": 0.51,
+    "2023": 0.28,
+    "2024": -0.22,
+    "2025": 0.33
+   }
+  },
+  "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": {
+   "sharpe": 1.1892067107137754,
+   "ann_net": 0.1273425650253076,
+   "ann_vol": 0.10708194284312031,
+   "mdd": -0.12189915523133521,
+   "beta_btc": -0.004653514548336741,
+   "alpha_t_btc": 2.632453521903485,
+   "beta_ew10": -0.00044708231191616506,
+   "turnover_per_day": null,
+   "cost_ann": null,
+   "by_year": {
+    "2021": 1.32,
+    "2022": 1.51,
+    "2023": 2.16,
+    "2024": 1.76,
+    "2025": -0.23
+   }
+  }
+ },
+ "correlation_2021_2025": {
+  "H3-1 mnm (selected)": {
+   "H3-1 mnm (selected)": 1.0,
+   "H3-3 feature combo": 0.1,
+   "v2 B1 tsmom L/S": 0.346,
+   "v2 B2 tsmom long": 0.09,
+   "v2 B4 vol-managed EW10": -0.088,
+   "v1 tsmom30_1d": 0.331,
+   "v1 volbreak_1d": 0.14,
+   "v1 volbreak_bull_1d": 0.008,
+   "v1 squeeze_1d": 0.331,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": -0.035
+  },
+  "H3-3 feature combo": {
+   "H3-1 mnm (selected)": 0.1,
+   "H3-3 feature combo": 1.0,
+   "v2 B1 tsmom L/S": 0.037,
+   "v2 B2 tsmom long": -0.045,
+   "v2 B4 vol-managed EW10": -0.108,
+   "v1 tsmom30_1d": 0.039,
+   "v1 volbreak_1d": -0.081,
+   "v1 volbreak_bull_1d": -0.045,
+   "v1 squeeze_1d": 0.085,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.021
+  },
+  "v2 B1 tsmom L/S": {
+   "H3-1 mnm (selected)": 0.346,
+   "H3-3 feature combo": 0.037,
+   "v2 B1 tsmom L/S": 1.0,
+   "v2 B2 tsmom long": 0.577,
+   "v2 B4 vol-managed EW10": 0.027,
+   "v1 tsmom30_1d": 0.733,
+   "v1 volbreak_1d": 0.421,
+   "v1 volbreak_bull_1d": 0.357,
+   "v1 squeeze_1d": 0.624,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": -0.002
+  },
+  "v2 B2 tsmom long": {
+   "H3-1 mnm (selected)": 0.09,
+   "H3-3 feature combo": -0.045,
+   "v2 B1 tsmom L/S": 0.577,
+   "v2 B2 tsmom long": 1.0,
+   "v2 B4 vol-managed EW10": 0.713,
+   "v1 tsmom30_1d": 0.243,
+   "v1 volbreak_1d": 0.329,
+   "v1 volbreak_bull_1d": 0.605,
+   "v1 squeeze_1d": 0.203,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.002
+  },
+  "v2 B4 vol-managed EW10": {
+   "H3-1 mnm (selected)": -0.088,
+   "H3-3 feature combo": -0.108,
+   "v2 B1 tsmom L/S": 0.027,
+   "v2 B2 tsmom long": 0.713,
+   "v2 B4 vol-managed EW10": 1.0,
+   "v1 tsmom30_1d": -0.194,
+   "v1 volbreak_1d": 0.126,
+   "v1 volbreak_bull_1d": 0.461,
+   "v1 squeeze_1d": -0.157,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.012
+  },
+  "v1 tsmom30_1d": {
+   "H3-1 mnm (selected)": 0.331,
+   "H3-3 feature combo": 0.039,
+   "v2 B1 tsmom L/S": 0.733,
+   "v2 B2 tsmom long": 0.243,
+   "v2 B4 vol-managed EW10": -0.194,
+   "v1 tsmom30_1d": 1.0,
+   "v1 volbreak_1d": 0.544,
+   "v1 volbreak_bull_1d": 0.284,
+   "v1 squeeze_1d": 0.836,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": -0.005
+  },
+  "v1 volbreak_1d": {
+   "H3-1 mnm (selected)": 0.14,
+   "H3-3 feature combo": -0.081,
+   "v2 B1 tsmom L/S": 0.421,
+   "v2 B2 tsmom long": 0.329,
+   "v2 B4 vol-managed EW10": 0.126,
+   "v1 tsmom30_1d": 0.544,
+   "v1 volbreak_1d": 1.0,
+   "v1 volbreak_bull_1d": 0.525,
+   "v1 squeeze_1d": 0.569,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.041
+  },
+  "v1 volbreak_bull_1d": {
+   "H3-1 mnm (selected)": 0.008,
+   "H3-3 feature combo": -0.045,
+   "v2 B1 tsmom L/S": 0.357,
+   "v2 B2 tsmom long": 0.605,
+   "v2 B4 vol-managed EW10": 0.461,
+   "v1 tsmom30_1d": 0.284,
+   "v1 volbreak_1d": 0.525,
+   "v1 volbreak_bull_1d": 1.0,
+   "v1 squeeze_1d": 0.263,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": -0.007
+  },
+  "v1 squeeze_1d": {
+   "H3-1 mnm (selected)": 0.331,
+   "H3-3 feature combo": 0.085,
+   "v2 B1 tsmom L/S": 0.624,
+   "v2 B2 tsmom long": 0.203,
+   "v2 B4 vol-managed EW10": -0.157,
+   "v1 tsmom30_1d": 0.836,
+   "v1 volbreak_1d": 0.569,
+   "v1 volbreak_bull_1d": 0.263,
+   "v1 squeeze_1d": 1.0,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.041
+  },
+  "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": {
+   "H3-1 mnm (selected)": -0.035,
+   "H3-3 feature combo": 0.021,
+   "v2 B1 tsmom L/S": -0.002,
+   "v2 B2 tsmom long": 0.002,
+   "v2 B4 vol-managed EW10": 0.012,
+   "v1 tsmom30_1d": -0.005,
+   "v1 volbreak_1d": 0.041,
+   "v1 volbreak_bull_1d": -0.007,
+   "v1 squeeze_1d": 0.041,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 1.0
+  }
+ },
+ "inverse_vol_diagnostic": {
+  "weights": {
+   "H3-1 mnm (selected)": 0.1161,
+   "H3-3 feature combo": 0.1544,
+   "v2 B1 tsmom L/S": 0.0622,
+   "v2 B2 tsmom long": 0.0739,
+   "v2 B4 vol-managed EW10": 0.0392,
+   "v1 tsmom30_1d": 0.0526,
+   "v1 volbreak_1d": 0.0604,
+   "v1 volbreak_bull_1d": 0.086,
+   "v1 squeeze_1d": 0.0459,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.3093
+  },
+  "marginal_risk_contribution": {
+   "H3-1 mnm (selected)": 0.0777,
+   "H3-3 feature combo": 0.0351,
+   "v2 B1 tsmom L/S": 0.1441,
+   "v2 B2 tsmom long": 0.13,
+   "v2 B4 vol-managed EW10": 0.0626,
+   "v1 tsmom30_1d": 0.1333,
+   "v1 volbreak_1d": 0.1264,
+   "v1 volbreak_bull_1d": 0.1207,
+   "v1 squeeze_1d": 0.1327,
+   "H3-2 pullback (USDT-M, Hyperliquid fees, post-only both) 2021+": 0.0374
+  },
+  "note": "diagnostic only - most streams failed validation; no combination is proposed"
+ },
+ "benchmarks": {
+  "btc_buy_hold_sharpe": 1.0388319278277656,
+  "ew10_sharpe": 0.6611472049152949
+ }
+}

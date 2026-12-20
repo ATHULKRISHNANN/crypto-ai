@@ -1,0 +1,10 @@
+# Pinned research environment (cycle 3). Production scanner uses requirements.txt.
+# python 3.13.18
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+numba==0.68.1
+PyYAML==6.0.3
+ccxt==4.5.97
+requests==2.34.2
+pytest==9.1.1

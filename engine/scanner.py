@@ -329,6 +329,11 @@ class Scanner:
                 rows_v2 = v2_update(daily_v2)
                 suspended = v2_monitor()
                 print(f"[shadow_v2] {len(rows_v2)} strategy-day(s) recorded; suspended: {suspended or 'none'}")
+                from .integrity import check_and_update
+                viol = check_and_update()
+                if viol:
+                    st.kv_set("integrity_violation", viol)
+                print(f"[integrity] ledger hash chain {'VIOLATION ' + str(viol) if viol else 'ok'}")
             except Exception as e:
                 print(f"[shadow_v2] skipped: {type(e).__name__} {e}")
         for account, text in events:

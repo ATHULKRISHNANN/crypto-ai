@@ -100,6 +100,28 @@ def forward_days(sid, ledger):
     return int(d.loc[d["strategy_id"] == sid, "date"].nunique()) if len(d) else 0
 
 
+def forward_evidence(sid, ledger, block=7, n=2000, seed=11):
+    """Forward (shadow) record: days, net Sharpe and one-sided block-bootstrap p that mean daily net > 0."""
+    import numpy as np
+    import pandas as pd
+    if not Path(ledger).exists():
+        return {"days": 0, "sharpe": float("nan"), "p": 1.0}
+    d = pd.read_csv(ledger)
+    if "net" not in d.columns:
+        return {"days": 0, "sharpe": float("nan"), "p": 1.0}
+    x = d.loc[d["strategy_id"] == sid].groupby("date")["net"].sum().astype(float).values
+    if len(x) < 3 * block or x.std() == 0:
+        return {"days": int(len(x)), "sharpe": float("nan"), "p": 1.0}
+    rng = np.random.default_rng(seed)
+    nb = int(np.ceil(len(x) / block))
+    idx = (rng.integers(0, len(x) - block, size=(n, nb))[:, :, None] + np.arange(block)).reshape(n, -1)[:, :len(x)]
+    p = float(((x[idx].mean(axis=1) - x.mean()) >= x.mean()).mean())
+    return {"days": int(len(x)), "sharpe": float(x.mean() / x.std() * np.sqrt(365)), "p": p}
+
+
+FORWARD_P = 0.05
+
+
 def approve(reg, sid, approved_by, ledger, evidence=None):
     s = get(reg, sid)
     if not approved_by or not str(approved_by).strip():
@@ -114,6 +136,9 @@ def approve(reg, sid, approved_by, ledger, evidence=None):
     days = forward_days(sid, ledger)
     if days < MIN_FORWARD_DAYS:
         raise ValueError(f"{sid}: only {days} forward-test days (< {MIN_FORWARD_DAYS})")
+    fe = forward_evidence(sid, ledger)
+    if not (fe["sharpe"] > 0 and fe["p"] < FORWARD_P):
+        raise ValueError(f"{sid}: forward record not statistically credible (Sharpe {fe['sharpe']:.2f}, p {fe['p']:.3f})")
     s.setdefault("history", []).append({"at": _now(), "from": s["status"], "to": "approved",
                                         "evidence": ev, "note": f"approved by {approved_by}"})
     s["status"] = "approved"
@@ -133,8 +158,10 @@ def alerts_permitted(sid, reg=None, ledger=None):
         return False
     if _validation(s.get("validation_evidence")).get("verdict") != "passed" or not s.get("validated_independently"):
         return False
-    if ledger is not None and forward_days(sid, ledger) < MIN_FORWARD_DAYS:
-        return False
+    if ledger is not None:
+        fe = forward_evidence(sid, ledger)
+        if fe["days"] < MIN_FORWARD_DAYS or not (fe["sharpe"] > 0 and fe["p"] < FORWARD_P):
+            return False
     return True
 
 
