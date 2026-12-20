@@ -308,8 +308,11 @@ def validate(rows, cfg, btc_daily):
     V["checks"]["loser_patterns"] = loser_patterns(oos_q, key)
 
     # 11 safety limits for live deterioration -------------------------------------------------------
-    fut = [r[key] for r in oos_q if r["mode"] == "futures" and r.get(key) is not None]
+    live_set = oos_q if cfg.get("score", {}).get("mode") == "learned" else fb      # limits from the strategy that is LIVE
+    fut = [r[key] for r in live_set if r["mode"] == "futures" and r.get(key) is not None]
     V["safety"] = safety_limits(fut)
+    if V["safety"]:
+        V["safety"]["strategy"] = "learned score" if live_set is oos_q else "classic score + per-coin gate"
     V["verdicts"] = verdicts(V, th)
     return V
 
