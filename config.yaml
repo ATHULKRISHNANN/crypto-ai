@@ -176,6 +176,6 @@ alerts:
   timezone: Australia/Adelaide   # dates in the daily reports
   # While the latest validation finds no positive out-of-sample edge, trade alerts are either
   # labelled RESEARCH ONLY (label) or not sent at all (pause). Paper trading continues either way.
-  when_unvalidated: label
+  when_unvalidated: pause     # edge programme (20 Dec 2026): no strategy passed validation -> do not send trade alerts
   telegram: true             # needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env
   console: true

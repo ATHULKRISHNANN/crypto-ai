@@ -1,0 +1,1421 @@
+{
+ "validation": [
+  {
+   "tf": "1d",
+   "family": "trend",
+   "which": null,
+   "params": "{\"long_only\": true, \"n\": 20}",
+   "sharpe": -0.7616325504614738,
+   "gross_sharpe": -0.3089262884255706,
+   "ann_ret_15vol": -0.11424488256922107,
+   "mdd_15vol": -0.357498313436314,
+   "cost_share": 1.466142965110983,
+   "turnover_day": 0.39958086509257024,
+   "days": 731,
+   "p_boot": 0.844,
+   "ci_daily": [
+    -0.0036327231034651683,
+    0.0012023894450918482
+   ],
+   "p_perm": 0.9602649006622517,
+   "perm_mean_sharpe": -0.05978010250187104,
+   "sharpe_2x_cost": -1.2124871128563404,
+   "pnl_2024": 0.23029539104681035,
+   "pnl_2025": -1.1589876918343982,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": 0.25,
+   "regime_sharpe": {
+    "bull": -1.1447438883040995,
+    "bear": 0.4824940329191986,
+    "sideways": 0.11020576337772894,
+    "highvol": -0.6982137331625834
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "trend+bear_shorts",
+   "which": "bear_shorts",
+   "params": "{\"long_only\": true, \"n\": 20}",
+   "sharpe": -0.8156964564527678,
+   "gross_sharpe": -0.6584051281975033,
+   "ann_ret_15vol": -0.12235446846791519,
+   "mdd_15vol": -0.35520496465657636,
+   "cost_share": 0.23998732070667939,
+   "turnover_day": 0.054523218659934224,
+   "days": 731,
+   "p_boot": 0.901,
+   "ci_daily": [
+    -0.0013733978804659028,
+    0.00016460804367483424
+   ],
+   "p_perm": 0.847682119205298,
+   "perm_mean_sharpe": -0.1665262815360786,
+   "sharpe_2x_cost": -0.9710742887796701,
+   "pnl_2024": -0.35583598634081015,
+   "pnl_2025": -0.037653143990738575,
+   "top_coin_share": NaN,
+   "top_coin": "OMUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": NaN,
+    "bear": -2.0639068403207093,
+    "sideways": 1.407794146438593,
+    "highvol": -1.0283832949941099
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "trend+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"long_only\": true, \"n\": 20}",
+   "sharpe": -1.0725397745387617,
+   "gross_sharpe": -0.6627782717154027,
+   "ann_ret_15vol": -0.16088096618081424,
+   "mdd_15vol": -0.4314736997122408,
+   "cost_share": 0.6187388866662273,
+   "turnover_day": 0.2964477320890785,
+   "days": 731,
+   "p_boot": 0.928,
+   "ci_daily": [
+    -0.0036968920463290294,
+    0.0005182828361625474
+   ],
+   "p_perm": 0.9602649006622517,
+   "perm_mean_sharpe": -0.005889693326157399,
+   "sharpe_2x_cost": -1.4808632990799495,
+   "pnl_2024": 0.09264579339178688,
+   "pnl_2025": -1.2283078572744648,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -1.2725353363449443,
+    "bear": NaN,
+    "sideways": -0.4642149225882309,
+    "highvol": -0.5118204212523526
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "tsmom",
+   "which": null,
+   "params": "{\"L\": 30}",
+   "sharpe": 0.3105225794458937,
+   "gross_sharpe": 0.614992230775937,
+   "ann_ret_15vol": 0.04657838691688405,
+   "mdd_15vol": -0.13744403247267323,
+   "cost_share": 0.49533054577780045,
+   "turnover_day": 0.2157683802763844,
+   "days": 731,
+   "p_boot": 0.312,
+   "ci_daily": [
+    -0.0015037027764435945,
+    0.0024159785545593963
+   ],
+   "p_perm": 0.18543046357615894,
+   "perm_mean_sharpe": -0.20114980034756952,
+   "sharpe_2x_cost": 0.007549845094589473,
+   "pnl_2024": 0.1580584258166474,
+   "pnl_2025": 0.19054443651219166,
+   "top_coin_share": 0.10055532812447296,
+   "top_coin": "TRXUSDT",
+   "val_plateau": 0.8,
+   "regime_sharpe": {
+    "bull": 0.8385937060762154,
+    "bear": -1.217115274125385,
+    "sideways": -0.6477592880677212,
+    "highvol": -0.22790275393696247
+   },
+   "gates": {
+    "sharpe>0": true,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": true,
+    "2024>0 & 2025>0": true,
+    "top coin<30%": true,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "tsmom+bear_shorts",
+   "which": "bear_shorts",
+   "params": "{\"L\": 30}",
+   "sharpe": -1.1990251060278023,
+   "gross_sharpe": -1.044759701779965,
+   "ann_ret_15vol": -0.17985376590417035,
+   "mdd_15vol": -0.4830926960317012,
+   "cost_share": 0.15177757438853293,
+   "turnover_day": 0.05935722626268283,
+   "days": 731,
+   "p_boot": 0.944,
+   "ci_daily": [
+    -0.0019142783936409648,
+    3.228374084157741e-05
+   ],
+   "p_perm": 0.9536423841059603,
+   "perm_mean_sharpe": -0.19589089936502038,
+   "sharpe_2x_cost": -1.3497316523515295,
+   "pnl_2024": -0.542139445061564,
+   "pnl_2025": -0.07725570660339062,
+   "top_coin_share": NaN,
+   "top_coin": "OMUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": NaN,
+    "bear": -2.782136053220635,
+    "sideways": -2.742373205075764,
+    "highvol": -1.5815913547194695
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "tsmom+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"L\": 30}",
+   "sharpe": -0.4227673075292366,
+   "gross_sharpe": -0.08346976322387181,
+   "ann_ret_15vol": -0.06341509612938549,
+   "mdd_15vol": -0.2742824031199511,
+   "cost_share": 4.061150256166964,
+   "turnover_day": 0.2255711440615924,
+   "days": 731,
+   "p_boot": 0.7115,
+   "ci_daily": [
+    -0.002729950722303933,
+    0.0015618399213038372
+   ],
+   "p_perm": 0.7615894039735099,
+   "perm_mean_sharpe": 0.006384914285676333,
+   "sharpe_2x_cost": -0.761726641422994,
+   "pnl_2024": 0.04040024183800592,
+   "pnl_2025": -0.48318922329914515,
+   "top_coin_share": NaN,
+   "top_coin": "BNBUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -0.49023885610992124,
+    "bear": NaN,
+    "sideways": -0.3373482419126173,
+    "highvol": -0.26506930538918005
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "tsmom+highvol",
+   "which": "highvol",
+   "params": "{\"L\": 30}",
+   "sharpe": -0.028010284887395962,
+   "gross_sharpe": 0.2085959998229396,
+   "ann_ret_15vol": -0.004201542733109395,
+   "mdd_15vol": -0.2900659175918838,
+   "cost_share": 1.1339243976865132,
+   "turnover_day": 0.0792537174595051,
+   "days": 731,
+   "p_boot": 0.4975,
+   "ci_daily": [
+    -0.000986011433974333,
+    0.001047536159404449
+   ],
+   "p_perm": 0.40397350993377484,
+   "perm_mean_sharpe": -0.1722973413758923,
+   "sharpe_2x_cost": -0.2651891590043792,
+   "pnl_2024": 0.025625352833674078,
+   "pnl_2025": -0.039501961026349314,
+   "top_coin_share": 0.2653998144524514,
+   "top_coin": "ARBUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": 0.5911204061946198,
+    "bear": -0.5698518411353043,
+    "sideways": -2.1528502974567885,
+    "highvol": 0.016342310115210243
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": true,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbreak",
+   "which": null,
+   "params": "{\"H\": 10, \"k\": 1.5}",
+   "sharpe": 0.251551216224813,
+   "gross_sharpe": 0.5203066049517078,
+   "ann_ret_15vol": 0.03773268243372196,
+   "mdd_15vol": -0.16970287131151757,
+   "cost_share": 0.5180209758761373,
+   "turnover_day": 0.16631246596570567,
+   "days": 731,
+   "p_boot": 0.3705,
+   "ci_daily": [
+    -0.0015399157393958874,
+    0.0022108381103426705
+   ],
+   "p_perm": 0.2251655629139073,
+   "perm_mean_sharpe": -0.2385936043327771,
+   "sharpe_2x_cost": -0.01793554409745966,
+   "pnl_2024": 0.4940206278822883,
+   "pnl_2025": -0.2538723574971189,
+   "top_coin_share": 0.21633997723531495,
+   "top_coin": "TRXUSDT",
+   "val_plateau": 0.6666666666666666,
+   "regime_sharpe": {
+    "bull": 0.7961265724558565,
+    "bear": -0.7239664922854282,
+    "sideways": -1.4462580511728529,
+    "highvol": -0.48183527334136117
+   },
+   "gates": {
+    "sharpe>0": true,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": true,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbreak+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"H\": 10, \"k\": 1.5}",
+   "sharpe": 0.4736753875175396,
+   "gross_sharpe": 0.7005829955784298,
+   "ann_ret_15vol": 0.07105130812763095,
+   "mdd_15vol": -0.155536803488752,
+   "cost_share": 0.3265007130287897,
+   "turnover_day": 0.08437814330565656,
+   "days": 731,
+   "p_boot": 0.252,
+   "ci_daily": [
+    -0.0009920661743856847,
+    0.002033866990734333
+   ],
+   "p_perm": 0.2251655629139073,
+   "perm_mean_sharpe": -0.008243914272576107,
+   "sharpe_2x_cost": 0.2448657886748949,
+   "pnl_2024": 0.5545018624352723,
+   "pnl_2025": -0.2136424466611376,
+   "top_coin_share": 0.19724939355323312,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": 0.5697698850331487,
+    "bear": NaN,
+    "sideways": -0.03386480536602938,
+    "highvol": 0.910044095591387
+   },
+   "gates": {
+    "sharpe>0": true,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": true,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": true,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbreak+highvol",
+   "which": "highvol",
+   "params": "{\"H\": 10, \"k\": 1.5}",
+   "sharpe": -0.2810321043981212,
+   "gross_sharpe": -0.10948167272500868,
+   "ann_ret_15vol": -0.04215481565971819,
+   "mdd_15vol": -0.28388514891749217,
+   "cost_share": 1.5544190636372457,
+   "turnover_day": 0.048620190436942705,
+   "days": 731,
+   "p_boot": 0.62,
+   "ci_daily": [
+    -0.0011634585334261212,
+    0.0008665372370399628
+   ],
+   "p_perm": 0.6490066225165563,
+   "perm_mean_sharpe": -0.05833424294785292,
+   "sharpe_2x_cost": -0.4520846503738088,
+   "pnl_2024": -0.13082361463973297,
+   "pnl_2025": -0.0020717287382681724,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": 0.06506834078217981,
+    "bear": -1.820837144473508,
+    "sideways": -1.2198217782905523,
+    "highvol": -0.5748517338792739
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "squeeze",
+   "which": null,
+   "params": "{\"N\": 20, \"p\": 0.2}",
+   "sharpe": 0.07572009741508955,
+   "gross_sharpe": 0.2823911082748052,
+   "ann_ret_15vol": 0.011358014612263434,
+   "mdd_15vol": -0.20561521234086752,
+   "cost_share": 0.7319350337552245,
+   "turnover_day": 0.1540659063095239,
+   "days": 731,
+   "p_boot": 0.4605,
+   "ci_daily": [
+    -0.0020620797893481308,
+    0.002459516283910211
+   ],
+   "p_perm": 0.44370860927152317,
+   "perm_mean_sharpe": -0.017455529289513407,
+   "sharpe_2x_cost": -0.13042902346821442,
+   "pnl_2024": -0.13418163730187427,
+   "pnl_2025": 0.2337079760891496,
+   "top_coin_share": 0.3406479493771457,
+   "top_coin": "ARBUSDT",
+   "val_plateau": 1.0,
+   "regime_sharpe": {
+    "bull": 0.3907465043396656,
+    "bear": -0.39582004107003255,
+    "sideways": -0.7693980702005758,
+    "highvol": -2.2467474950687536
+   },
+   "gates": {
+    "sharpe>0": true,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbo",
+   "which": null,
+   "params": "{\"N\": 20, \"m\": 1.5}",
+   "sharpe": -0.05065480644720252,
+   "gross_sharpe": 0.17833285028829698,
+   "ann_ret_15vol": -0.0075982209670803795,
+   "mdd_15vol": -0.20860015222741074,
+   "cost_share": 1.2838217688375848,
+   "turnover_day": 0.16099955560016876,
+   "days": 731,
+   "p_boot": 0.527,
+   "ci_daily": [
+    -0.002255309020944464,
+    0.002042588450430969
+   ],
+   "p_perm": 0.3973509933774834,
+   "perm_mean_sharpe": -0.17205684421269282,
+   "sharpe_2x_cost": -0.2779924658239808,
+   "pnl_2024": -0.05530265599288109,
+   "pnl_2025": -0.007124746311424651,
+   "top_coin_share": 0.3635125019322944,
+   "top_coin": "SUIUSDT",
+   "val_plateau": 0.0,
+   "regime_sharpe": {
+    "bull": 0.2032067860308499,
+    "bear": -0.21189817765321134,
+    "sideways": -1.0221275920648656,
+    "highvol": -1.4865993513633498
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbo+bear_shorts",
+   "which": "bear_shorts",
+   "params": "{\"N\": 20, \"m\": 1.5}",
+   "sharpe": -0.8007883431227466,
+   "gross_sharpe": -0.7390841293017583,
+   "ann_ret_15vol": -0.12011825146841203,
+   "mdd_15vol": -0.37218276196279837,
+   "cost_share": 0.08705246031189234,
+   "turnover_day": 0.020333131468969028,
+   "days": 731,
+   "p_boot": 0.885,
+   "ci_daily": [
+    -0.0013906758956901168,
+    0.00018484387299931348
+   ],
+   "p_perm": 0.8940397350993378,
+   "perm_mean_sharpe": -0.08256162773631744,
+   "sharpe_2x_cost": -0.8581776260828944,
+   "pnl_2024": -0.2916874134897577,
+   "pnl_2025": -0.08672895483385129,
+   "top_coin_share": NaN,
+   "top_coin": "SHIBUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": NaN,
+    "bear": -1.9314683001227233,
+    "sideways": -2.2710814828332224,
+    "highvol": -2.2188309147487986
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbo+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"N\": 20, \"m\": 1.5}",
+   "sharpe": -0.2622325716445956,
+   "gross_sharpe": -0.05077797282056563,
+   "ann_ret_15vol": -0.03933488574668935,
+   "mdd_15vol": -0.26332554435059763,
+   "cost_share": 4.156493853559559,
+   "turnover_day": 0.09554148639165394,
+   "days": 731,
+   "p_boot": 0.6305,
+   "ci_daily": [
+    -0.0022872962095059654,
+    0.0015540940213983425
+   ],
+   "p_perm": 0.6688741721854304,
+   "perm_mean_sharpe": 0.058426648991151284,
+   "sharpe_2x_cost": -0.4735863845291181,
+   "pnl_2024": 0.1950678222688465,
+   "pnl_2025": -0.44698078201873176,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -0.37582182080188575,
+    "bear": NaN,
+    "sideways": 1.02986554859651,
+    "highvol": -0.0038756438250329545
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbo+highvol",
+   "which": "highvol",
+   "params": "{\"N\": 20, \"m\": 1.5}",
+   "sharpe": -0.5875378255399378,
+   "gross_sharpe": -0.3955327973083038,
+   "ann_ret_15vol": -0.08813067383099069,
+   "mdd_15vol": -0.36076716835406625,
+   "cost_share": 0.47862135456074767,
+   "turnover_day": 0.06562577172035639,
+   "days": 731,
+   "p_boot": 0.787,
+   "ci_daily": [
+    -0.0015007126575487615,
+    0.0005714214843221464
+   ],
+   "p_perm": 0.7682119205298014,
+   "perm_mean_sharpe": -0.10432724920185582,
+   "sharpe_2x_cost": -0.7806933570870768,
+   "pnl_2024": -0.19829210662853755,
+   "pnl_2025": -0.11319101126476266,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": 0.11084650019079684,
+    "bear": -1.2408845163207287,
+    "sideways": -3.1840530173627277,
+    "highvol": -1.2104600102003191
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "volbo_m3.5",
+   "which": null,
+   "params": "{\"N\": 20, \"m\": 3.5}",
+   "sharpe": -0.0947247050867016,
+   "gross_sharpe": 0.0687335643005654,
+   "ann_ret_15vol": -0.014208705763005241,
+   "mdd_15vol": -0.277364580847988,
+   "cost_share": 2.3771232912813494,
+   "turnover_day": 0.06784252983974869,
+   "days": 731,
+   "p_boot": 0.5465,
+   "ci_daily": [
+    -0.002017532785727712,
+    0.0017804943831734783
+   ],
+   "p_perm": 0.3841059602649007,
+   "perm_mean_sharpe": -0.20855523632634557,
+   "sharpe_2x_cost": -0.25625119295053644,
+   "pnl_2024": -0.18744924284812886,
+   "pnl_2025": 0.09824142708333991,
+   "top_coin_share": 1.5735188011517462,
+   "top_coin": "XRPUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": 0.7533356976428788,
+    "bear": -0.6731218106637379,
+    "sideways": -3.6358431707764445,
+    "highvol": -1.0127292595061894
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "1d",
+   "family": "htf",
+   "which": null,
+   "params": "{\"kind\": \"sma10w\"}",
+   "sharpe": -0.023823181633571784,
+   "gross_sharpe": 0.15545344776191708,
+   "ann_ret_15vol": -0.0035734772450357675,
+   "mdd_15vol": -0.19324509791883576,
+   "cost_share": 1.153116266521222,
+   "turnover_day": 0.09906931042324411,
+   "days": 731,
+   "p_boot": 0.4975,
+   "ci_daily": [
+    -0.00197130684355114,
+    0.0019484125631866144
+   ],
+   "p_perm": 0.47019867549668876,
+   "perm_mean_sharpe": -0.060672564261041194,
+   "sharpe_2x_cost": -0.20153154185593666,
+   "pnl_2024": -0.2532160941447828,
+   "pnl_2025": 0.2269711377906804,
+   "top_coin_share": 0.4306593990687044,
+   "top_coin": "TRXUSDT",
+   "val_plateau": 0.0,
+   "regime_sharpe": {
+    "bull": 0.7233550181972291,
+    "bear": -1.1877299957016614,
+    "sideways": -1.9394504316252927,
+    "highvol": -0.5004242944938769
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "trend",
+   "which": null,
+   "params": "{\"long_only\": true, \"n\": 100}",
+   "sharpe": -1.1188424234758907,
+   "gross_sharpe": -0.0489705632684317,
+   "ann_ret_15vol": -0.1678263635213836,
+   "mdd_15vol": -0.4184346721072,
+   "cost_share": 21.946129205149575,
+   "turnover_day": 1.1123125252860075,
+   "days": 731,
+   "p_boot": 0.9375,
+   "ci_daily": [
+    -0.004409424364199243,
+    0.000747952289837511
+   ],
+   "p_perm": 0.9180327868852459,
+   "perm_mean_sharpe": -0.2344507999409598,
+   "sharpe_2x_cost": -2.175364689267427,
+   "pnl_2024": -0.09640381964335767,
+   "pnl_2025": -1.329492359465113,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": 0.125,
+   "regime_sharpe": {
+    "bull": -1.438794733883949,
+    "bear": -0.6690440990520293,
+    "sideways": 0.0003311363931214029,
+    "highvol": -1.058682878677813
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "trend+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"long_only\": true, \"n\": 100}",
+   "sharpe": -1.2456299721744533,
+   "gross_sharpe": -0.3476760127561302,
+   "ann_ret_15vol": -0.18684449582616802,
+   "mdd_15vol": -0.47480080833120275,
+   "cost_share": 2.6007858138967186,
+   "turnover_day": 0.8002473748326889,
+   "days": 731,
+   "p_boot": 0.9555,
+   "ci_daily": [
+    -0.003925682314156117,
+    0.00039621465546856304
+   ],
+   "p_perm": 0.9508196721311475,
+   "perm_mean_sharpe": -0.14136696315569672,
+   "sharpe_2x_cost": -2.129472901124354,
+   "pnl_2024": -0.13389859826081957,
+   "pnl_2025": -1.2261917049090825,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -1.5463866534502733,
+    "bear": NaN,
+    "sideways": 2.436543509277027,
+    "highvol": -0.47339673935266274
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "tsmom+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"L\": 90}",
+   "sharpe": -1.2452478834737382,
+   "gross_sharpe": -0.38904890072387766,
+   "ann_ret_15vol": -0.18678718252106075,
+   "mdd_15vol": -0.44579585936817073,
+   "cost_share": 2.209479498233452,
+   "turnover_day": 0.8062907401346694,
+   "days": 731,
+   "p_boot": 0.958,
+   "ci_daily": [
+    -0.004132128302744344,
+    0.00021615036921832938
+   ],
+   "p_perm": 0.9344262295081968,
+   "perm_mean_sharpe": -0.15499080394352502,
+   "sharpe_2x_cost": -2.092003100724813,
+   "pnl_2024": -0.273574368807612,
+   "pnl_2025": -1.1486524140167693,
+   "top_coin_share": NaN,
+   "top_coin": "TRXUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -1.5269174995606312,
+    "bear": NaN,
+    "sideways": 1.9877675369117007,
+    "highvol": -0.7519795971415298
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "volbreak+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"H\": 10, \"k\": 1.5}",
+   "sharpe": -1.1462640752161504,
+   "gross_sharpe": -0.3583254593801017,
+   "ann_ret_15vol": -0.17193961128242258,
+   "mdd_15vol": -0.43116918730600395,
+   "cost_share": 2.173869464517574,
+   "turnover_day": 0.4894609328237757,
+   "days": 731,
+   "p_boot": 0.95,
+   "ci_daily": [
+    -0.0027479553234780896,
+    0.00035274847612975255
+   ],
+   "p_perm": 0.8524590163934426,
+   "perm_mean_sharpe": -0.21058493243613585,
+   "sharpe_2x_cost": -1.9415898400716836,
+   "pnl_2024": -0.37614573299239906,
+   "pnl_2025": -0.5326078230544853,
+   "top_coin_share": NaN,
+   "top_coin": "SHIBUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -1.4206025479267386,
+    "bear": NaN,
+    "sideways": 2.5427570029081705,
+    "highvol": -1.4033519578814966
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "squeeze",
+   "which": null,
+   "params": "{\"N\": 40, \"p\": 0.1}",
+   "sharpe": -1.205146235004497,
+   "gross_sharpe": -0.8338565773159498,
+   "ann_ret_15vol": -0.18077193525067456,
+   "mdd_15vol": -0.37820293480198613,
+   "cost_share": 0.4489633222216268,
+   "turnover_day": 0.2823104382232457,
+   "days": 731,
+   "p_boot": 0.98,
+   "ci_daily": [
+    -0.0031546707453442703,
+    6.19340820534585e-05
+   ],
+   "p_perm": 0.9836065573770492,
+   "perm_mean_sharpe": -0.013171460768800602,
+   "sharpe_2x_cost": -1.5736829224002473,
+   "pnl_2024": -0.4256323880689308,
+   "pnl_2025": -0.7688206041257634,
+   "top_coin_share": NaN,
+   "top_coin": "BNBUSDT",
+   "val_plateau": 0.0,
+   "regime_sharpe": {
+    "bull": -0.9639810328048645,
+    "bear": -0.8786296851844784,
+    "sideways": -2.805589091724345,
+    "highvol": -2.394748670434529
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "volbo",
+   "which": null,
+   "params": "{\"N\": 55, \"m\": 2.5}",
+   "sharpe": -0.8288170653655458,
+   "gross_sharpe": -0.3676182386325122,
+   "ann_ret_15vol": -0.12432255980483187,
+   "mdd_15vol": -0.2571257347511435,
+   "cost_share": 1.260198467225353,
+   "turnover_day": 0.40948132337660953,
+   "days": 731,
+   "p_boot": 0.911,
+   "ci_daily": [
+    -0.0036552903637466186,
+    0.0010048464521079366
+   ],
+   "p_perm": 0.8360655737704918,
+   "perm_mean_sharpe": -0.0643872507459527,
+   "sharpe_2x_cost": -1.2830504837523917,
+   "pnl_2024": -0.25778277325915394,
+   "pnl_2025": -0.7833932034406099,
+   "top_coin_share": NaN,
+   "top_coin": "SUIUSDT",
+   "val_plateau": 0.0,
+   "regime_sharpe": {
+    "bull": -0.5895229582985162,
+    "bear": -0.8924731769356258,
+    "sideways": -1.8387368107285156,
+    "highvol": -3.062918304576679
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "volbo+bear_shorts",
+   "which": "bear_shorts",
+   "params": "{\"N\": 55, \"m\": 2.5}",
+   "sharpe": -0.5476699237533211,
+   "gross_sharpe": -0.40398638200798453,
+   "ann_ret_15vol": -0.08215048856299818,
+   "mdd_15vol": -0.26937266773892315,
+   "cost_share": 0.35562643415227707,
+   "turnover_day": 0.04699355560200377,
+   "days": 731,
+   "p_boot": 0.8745,
+   "ci_daily": [
+    -0.0010218914783263241,
+    0.00037560372928639854
+   ],
+   "p_perm": 0.8032786885245902,
+   "perm_mean_sharpe": -0.03006090629347682,
+   "sharpe_2x_cost": -0.6857902386731022,
+   "pnl_2024": -0.1996292258616551,
+   "pnl_2025": -0.05643244241041595,
+   "top_coin_share": NaN,
+   "top_coin": "TRUMPUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": NaN,
+    "bear": -1.3327074610166392,
+    "sideways": -2.186862675245667,
+    "highvol": -0.6201590175680894
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "volbo+bull_longs",
+   "which": "bull_longs",
+   "params": "{\"N\": 55, \"m\": 2.5}",
+   "sharpe": -1.1773499027188294,
+   "gross_sharpe": -0.8386803311225468,
+   "ann_ret_15vol": -0.17660248540782447,
+   "mdd_15vol": -0.43114200585817875,
+   "cost_share": 0.4056849406482719,
+   "turnover_day": 0.1890097602292774,
+   "days": 731,
+   "p_boot": 0.942,
+   "ci_daily": [
+    -0.0032469090091841323,
+    0.00043488039193891504
+   ],
+   "p_perm": 0.9672131147540983,
+   "perm_mean_sharpe": -0.036751650389795304,
+   "sharpe_2x_cost": -1.514018226463801,
+   "pnl_2024": -0.12954727930480486,
+   "pnl_2025": -0.9420741906080657,
+   "top_coin_share": NaN,
+   "top_coin": "DASHUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -1.4383684584504823,
+    "bear": NaN,
+    "sideways": 1.0780898639080383,
+    "highvol": -1.2871772034014661
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "volbo+highvol",
+   "which": "highvol",
+   "params": "{\"N\": 55, \"m\": 2.5}",
+   "sharpe": -1.4912124818928145,
+   "gross_sharpe": -1.211795824387924,
+   "ann_ret_15vol": -0.22368187228392217,
+   "mdd_15vol": -0.5096543718124529,
+   "cost_share": 0.24016195246186103,
+   "turnover_day": 0.12245578943780684,
+   "days": 731,
+   "p_boot": 0.988,
+   "ci_daily": [
+    -0.0022515086491692537,
+    -9.841613780321459e-05
+   ],
+   "p_perm": 0.9672131147540983,
+   "perm_mean_sharpe": -0.11250427626548248,
+   "sharpe_2x_cost": -1.7628466502468358,
+   "pnl_2024": -0.7100740875398388,
+   "pnl_2025": -0.16466845693786172,
+   "top_coin_share": NaN,
+   "top_coin": "APTUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -1.398610477726393,
+    "bear": -0.8499766414449308,
+    "sideways": -2.4041557547526042,
+    "highvol": -3.0687324262355546
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "volbo_m3.5",
+   "which": null,
+   "params": "{\"N\": 55, \"m\": 3.5}",
+   "sharpe": -0.8963743959663635,
+   "gross_sharpe": -0.49664403676534824,
+   "ann_ret_15vol": -0.13445615939495453,
+   "mdd_15vol": -0.2794928611536246,
+   "cost_share": 0.8090633558183086,
+   "turnover_day": 0.32314741470637603,
+   "days": 731,
+   "p_boot": 0.9035,
+   "ci_daily": [
+    -0.0036845447336948866,
+    0.0009267497022188957
+   ],
+   "p_perm": 0.8524590163934426,
+   "perm_mean_sharpe": -0.07086431608969429,
+   "sharpe_2x_cost": -1.2906036569580932,
+   "pnl_2024": -0.1687810480983536,
+   "pnl_2025": -0.9211121017008573,
+   "top_coin_share": NaN,
+   "top_coin": "FTMUSDT",
+   "val_plateau": NaN,
+   "regime_sharpe": {
+    "bull": -0.46993320205218403,
+    "bear": -1.4582384864595472,
+    "sideways": -2.274393579356363,
+    "highvol": -2.9186597298546864
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": true
+   },
+   "stage2_pass": false
+  },
+  {
+   "tf": "4h",
+   "family": "xsmom",
+   "which": null,
+   "params": "{\"L\": 14, \"q\": 0.1}",
+   "sharpe": -0.06719158617432006,
+   "gross_sharpe": 0.28449951369952814,
+   "ann_ret_15vol": -0.010078737926148012,
+   "mdd_15vol": -0.20030187716961984,
+   "cost_share": 1.2362816441559377,
+   "turnover_day": 0.17684367081368535,
+   "days": 731,
+   "p_boot": 0.5165,
+   "ci_daily": [
+    -0.0010182589355192877,
+    0.0008551683888379084
+   ],
+   "p_perm": 0.45901639344262296,
+   "perm_mean_sharpe": -0.06784239010357054,
+   "sharpe_2x_cost": -0.40931080514476387,
+   "pnl_2024": 0.0357841129420757,
+   "pnl_2025": -0.07193838779668997,
+   "top_coin_share": 1.0769521214468625,
+   "top_coin": "PENGUUSDT",
+   "val_plateau": 0.375,
+   "regime_sharpe": {
+    "bull": -0.23736234742482393,
+    "bear": -0.580209606046198,
+    "sideways": 1.3622126009860551,
+    "highvol": -0.6302343432161416
+   },
+   "gates": {
+    "sharpe>0": false,
+    "p_boot<.05": false,
+    "p_perm<.05": false,
+    "FDR q.10": false,
+    "2x cost>0": false,
+    "2024>0 & 2025>0": false,
+    "top coin<30%": false,
+    "grid plateau>=50%": false
+   },
+   "stage2_pass": false
+  }
+ ],
+ "final": [],
+ "timeframe_costs": {
+  "trend": {
+   "1d": {
+    "gross_sharpe": 1.2478138884217205,
+    "net_sharpe": 0.7424062679300508,
+    "cost_share": 0.40826778455923735,
+    "turnover_day": 0.31474858960320495
+   },
+   "1h": {
+    "gross_sharpe": 0.517305286152405,
+    "net_sharpe": -1.425845480968469,
+    "cost_share": 3.8136769831310464,
+    "turnover_day": 1.6716189082998265
+   },
+   "4h": {
+    "gross_sharpe": 1.5883492916745368,
+    "net_sharpe": 0.34682183858080357,
+    "cost_share": 0.7811471181712525,
+    "turnover_day": 0.9609477519735197
+   }
+  },
+  "tsmom": {
+   "1d": {
+    "gross_sharpe": 1.2228514352599849,
+    "net_sharpe": 0.8801326790732023,
+    "cost_share": 0.28216408382682995,
+    "turnover_day": 0.1806721121823495
+   },
+   "1h": {
+    "gross_sharpe": 0.49326433118706303,
+    "net_sharpe": -2.232915569601264,
+    "cost_share": 5.640846500818258,
+    "turnover_day": 2.441069984100774
+   },
+   "4h": {
+    "gross_sharpe": 0.8842286751920624,
+    "net_sharpe": 0.011017130542309676,
+    "cost_share": 0.9875348574428421,
+    "turnover_day": 0.5891045435238051
+   }
+  },
+  "meanrev": {
+   "1d": {
+    "gross_sharpe": -0.17526571094558832,
+    "net_sharpe": -0.24042082311427715,
+    "cost_share": 0.366893164930136,
+    "turnover_day": 0.07349896141658448
+   },
+   "1h": {
+    "gross_sharpe": 0.37361214008364346,
+    "net_sharpe": -2.6541136470346065,
+    "cost_share": 8.172820665849876,
+    "turnover_day": 1.391119052279086
+   },
+   "4h": {
+    "gross_sharpe": -0.7557817146373537,
+    "net_sharpe": -1.6626549933662307,
+    "cost_share": 1.1922839749030005,
+    "turnover_day": 0.5055812063150801
+   }
+  },
+  "volbreak": {
+   "1d": {
+    "gross_sharpe": 1.1340002743480486,
+    "net_sharpe": 0.8160866541351895,
+    "cost_share": 0.2822326085441764,
+    "turnover_day": 0.15841553172005612
+   },
+   "1h": {
+    "gross_sharpe": 0.07935898616627458,
+    "net_sharpe": -4.109150800656107,
+    "cost_share": 53.098005292484665,
+    "turnover_day": 3.0708252793158106
+   },
+   "4h": {
+    "gross_sharpe": 1.011629640817541,
+    "net_sharpe": -0.4573001926629617,
+    "cost_share": 1.4489174536244045,
+    "turnover_day": 1.0603346430248397
+   }
+  },
+  "squeeze": {
+   "1d": {
+    "gross_sharpe": 0.639757867383811,
+    "net_sharpe": 0.3618539297853432,
+    "cost_share": 0.4348759918043957,
+    "turnover_day": 0.12749577296072034
+   },
+   "1h": {
+    "gross_sharpe": -0.16875316803233345,
+    "net_sharpe": -1.1417854430134045,
+    "cost_share": 5.833283473390939,
+    "turnover_day": 0.5593077700409658
+   },
+   "4h": {
+    "gross_sharpe": 0.901545930728922,
+    "net_sharpe": 0.39211914077513416,
+    "cost_share": 0.5653326347919987,
+    "turnover_day": 0.25690936242477774
+   }
+  },
+  "srrev": {
+   "1d": {
+    "gross_sharpe": -0.8290684774575096,
+    "net_sharpe": -0.9874601482473647,
+    "cost_share": 0.18818736092499336,
+    "turnover_day": 0.2298589109981468
+   },
+   "1h": {
+    "gross_sharpe": -0.8030771363778778,
+    "net_sharpe": -4.68436959692141,
+    "cost_share": 5.0066844989721035,
+    "turnover_day": 3.374459932646342
+   },
+   "4h": {
+    "gross_sharpe": -1.1000959869272418,
+    "net_sharpe": -2.3040283966769652,
+    "cost_share": 1.1005380811732468,
+    "turnover_day": 1.2183735350541873
+   }
+  },
+  "pullback": {
+   "1d": {
+    "gross_sharpe": 0.04706553708369876,
+    "net_sharpe": -0.13262129449293902,
+    "cost_share": 3.815779439719717,
+    "turnover_day": 0.10378078229027603
+   },
+   "1h": {
+    "gross_sharpe": 2.6931711690462996,
+    "net_sharpe": -2.028580142807145,
+    "cost_share": 1.7907317206622515,
+    "turnover_day": 1.7209518499043588
+   },
+   "4h": {
+    "gross_sharpe": 1.3395219530846005,
+    "net_sharpe": -0.2353394697642159,
+    "cost_share": 1.1766444517054988,
+    "turnover_day": 0.6755446155707532
+   }
+  },
+  "volbo": {
+   "1d": {
+    "gross_sharpe": 0.8106832822862912,
+    "net_sharpe": 0.5340078189755245,
+    "cost_share": 0.3425503249102213,
+    "turnover_day": 0.1349985024762973
+   },
+   "1h": {
+    "gross_sharpe": 0.24111441756310134,
+    "net_sharpe": -1.0701363383608267,
+    "cost_share": 5.483261053672053,
+    "turnover_day": 1.1369930615924964
+   },
+   "4h": {
+    "gross_sharpe": 0.9830242005641306,
+    "net_sharpe": 0.45494852840722544,
+    "cost_share": 0.5373723811178521,
+    "turnover_day": 0.3345984269566364
+   }
+  },
+  "rsbtc": {
+   "1d": {
+    "gross_sharpe": 0.017248086532052932,
+    "net_sharpe": -0.35650370763161,
+    "cost_share": 21.605237481324288,
+    "turnover_day": 0.23767219504210615
+   },
+   "1h": {
+    "gross_sharpe": -0.7117709888548605,
+    "net_sharpe": -3.9426821698181596,
+    "cost_share": 4.6839726915097435,
+    "turnover_day": 2.3890355497930362
+   },
+   "4h": {
+    "gross_sharpe": 0.22864473408750488,
+    "net_sharpe": -0.6971709470155752,
+    "cost_share": 4.053770447462095,
+    "turnover_day": 0.5628490950622117
+   }
+  },
+  "xsmom": {
+   "1d": {
+    "gross_sharpe": 0.9802270176147657,
+    "net_sharpe": 0.6815019749265819,
+    "cost_share": 0.3052273893818823,
+    "turnover_day": 0.13417643892667083
+   },
+   "4h": {
+    "gross_sharpe": 1.177759221949309,
+    "net_sharpe": 0.7727440360768802,
+    "cost_share": 0.34357328911870233,
+    "turnover_day": 0.163656768191429
+   }
+  },
+  "funding": {
+   "1d": {
+    "gross_sharpe": 0.3464095834944196,
+    "net_sharpe": 0.31838461716987526,
+    "cost_share": 0.0797673815172577,
+    "turnover_day": 0.25195847406380756
+   }
+  },
+  "htf": {
+   "1d": {
+    "gross_sharpe": 0.5767206402064364,
+    "net_sharpe": 0.3461657758386087,
+    "cost_share": 0.40137382600878013,
+    "turnover_day": 0.08430858602985242
+   }
+  }
+ }
+}
