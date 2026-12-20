@@ -28,12 +28,12 @@
    "paused_until": 1797704677.3296332
   },
   "futures_research": {
-   "equity": 9384.55,
+   "equity": 9377.46,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-20",
    "day_start": 9365.76,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 1797789546.4377427
   },
   "shadow_swing_current": {
@@ -82,12 +82,12 @@
    "paused_until": 0
   },
   "shadow_futures_current": {
-   "equity": 9502.05,
+   "equity": 9494.89,
    "start": 10000.0,
    "peak": 10071.5,
    "day": "2026-12-20",
    "day_start": 9410.29,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 1797818386.1876209
   },
   "shadow_futures_tp2_1_5": {
@@ -504,56 +504,6 @@
    "entry_time": "2026-12-19 14:15:00"
   },
   {
-   "id": 893,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 47.43,
-   "signal_bar": "2026-12-19 12:00:00",
-   "detected_utc": "2026-12-19 16:58:56",
-   "setup": "bear_sweep",
-   "direction": "short",
-   "price": 0.283,
-   "stop": 0.2837877207184134,
-   "tp1": 0.28221227928158654,
-   "tp2": 0.2790613964079328,
-   "score": 60,
-   "profile": "current",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "TRX-4h-futures-bear_sweep-short-202612191200",
-   "entry": 0.2832,
-   "entry_time": "2026-12-19 17:00:00"
-  },
-  {
-   "id": 894,
-   "account": "shadow_futures_current",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 47.91,
-   "signal_bar": "2026-12-19 12:00:00",
-   "detected_utc": "2026-12-19 16:58:56",
-   "setup": "bear_sweep",
-   "direction": "short",
-   "price": 0.283,
-   "stop": 0.2837877207184134,
-   "tp1": 0.28221227928158654,
-   "tp2": 0.2790613964079328,
-   "score": 60,
-   "profile": "current",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "TRX-4h-futures-bear_sweep-short-202612191200",
-   "entry": 0.2832,
-   "entry_time": "2026-12-19 17:00:00"
-  },
-  {
    "id": 903,
    "account": "shadow_futures_current",
    "status": "open",
@@ -906,7 +856,7 @@
   {
    "id": 940,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.51,
    "signal_bar": "2026-12-20 03:00:00",
@@ -924,12 +874,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300",
+   "entry": 46398.99,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 941,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 03:00:00",
@@ -947,12 +899,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300",
+   "entry": 46398.99,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 942,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.97,
    "signal_bar": "2026-12-20 03:00:00",
@@ -970,12 +924,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300",
+   "entry": 46398.99,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 943,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.67,
    "signal_bar": "2026-12-20 03:00:00",
@@ -993,12 +949,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300",
+   "entry": 46398.99,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 944,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.99,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1016,12 +974,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "BTC-1h-futures-support_bounce-long-202612200300",
+   "entry": 46398.99,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 945,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.51,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1039,12 +999,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300",
+   "entry": 1544.87,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 946,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1062,12 +1024,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300",
+   "entry": 1544.87,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 947,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.97,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1085,12 +1049,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300",
+   "entry": 1544.87,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 948,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.67,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1108,12 +1074,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300",
+   "entry": 1544.87,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 949,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.99,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1131,12 +1099,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "ETH-1h-futures-support_bounce-long-202612200300",
+   "entry": 1544.87,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 950,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.51,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1154,12 +1124,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300"
+   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300",
+   "entry": 449.9,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 951,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1177,12 +1149,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300"
+   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300",
+   "entry": 449.9,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 952,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.97,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1200,12 +1174,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300"
+   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300",
+   "entry": 449.9,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 953,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.67,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1223,12 +1199,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300"
+   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300",
+   "entry": 449.9,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 954,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.99,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1246,81 +1224,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300"
-  },
-  {
-   "id": 955,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 48.61,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:37",
-   "setup": "support_bounce",
-   "direction": "long",
-   "price": 0.2818,
-   "stop": 0.28126014072771705,
-   "tp1": 0.28233985927228294,
-   "tp2": 0.28356770631637107,
-   "score": 55,
-   "profile": "tp2_1_5",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "TRX-1h-futures-support_bounce-long-202612200300"
-  },
-  {
-   "id": 956,
-   "account": "shadow_futures_late_be",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 48.97,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:37",
-   "setup": "support_bounce",
-   "direction": "long",
-   "price": 0.2818,
-   "stop": 0.28126014072771705,
-   "tp1": 0.28233985927228294,
-   "tp2": 0.28356770631637107,
-   "score": 55,
-   "profile": "late_be",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "TRX-1h-futures-support_bounce-long-202612200300"
-  },
-  {
-   "id": 957,
-   "account": "shadow_futures_single_1_2",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 48.99,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:37",
-   "setup": "support_bounce",
-   "direction": "long",
-   "price": 0.2818,
-   "stop": 0.28126014072771705,
-   "tp1": 0.28233985927228294,
-   "tp2": 0.28356770631637107,
-   "score": 55,
-   "profile": "single_1_2",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "TRX-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "BNB-1h-futures-bull_sweep-long-202612200300",
+   "entry": 449.9,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 958,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.51,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1338,12 +1249,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "HYPE-4h-futures-resistance_reject-short-202612200000"
+   "signal_id": "HYPE-4h-futures-resistance_reject-short-202612200000",
+   "entry": 65.94,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 959,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1361,12 +1274,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "HYPE-4h-futures-resistance_reject-short-202612200000"
+   "signal_id": "HYPE-4h-futures-resistance_reject-short-202612200000",
+   "entry": 65.94,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 960,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.51,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1384,12 +1299,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LTC-1h-futures-breakdown-short-202612200300"
+   "signal_id": "LTC-1h-futures-breakdown-short-202612200300",
+   "entry": 42.46,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 961,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1407,12 +1324,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LTC-1h-futures-breakdown-short-202612200300"
+   "signal_id": "LTC-1h-futures-breakdown-short-202612200300",
+   "entry": 42.46,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 962,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.97,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1430,12 +1349,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LTC-1h-futures-breakdown-short-202612200300"
+   "signal_id": "LTC-1h-futures-breakdown-short-202612200300",
+   "entry": 42.46,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 963,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.67,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1453,12 +1374,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LTC-1h-futures-breakdown-short-202612200300"
+   "signal_id": "LTC-1h-futures-breakdown-short-202612200300",
+   "entry": 42.46,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 964,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.99,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1476,12 +1399,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LTC-1h-futures-breakdown-short-202612200300"
+   "signal_id": "LTC-1h-futures-breakdown-short-202612200300",
+   "entry": 42.46,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 965,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.51,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1499,12 +1424,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300",
+   "entry": 6.026,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 966,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.61,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1522,12 +1449,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300",
+   "entry": 6.026,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 967,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.97,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1545,12 +1474,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300",
+   "entry": 6.026,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 968,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.67,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1568,12 +1499,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300"
+   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300",
+   "entry": 6.026,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 969,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.99,
    "signal_bar": "2026-12-20 03:00:00",
@@ -1591,127 +1524,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300"
-  },
-  {
-   "id": 970,
-   "account": "shadow_futures_current",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 47.51,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:50",
-   "setup": "bull_sweep",
-   "direction": "long",
-   "price": 0.04776,
-   "stop": 0.04738982566133581,
-   "tp1": 0.048130174338664185,
-   "tp2": 0.04862,
-   "score": 60,
-   "profile": "current",
-   "symbol": "HBAR",
-   "data_symbol": "HBAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "HBAR-1h-futures-bull_sweep-long-202612200300"
-  },
-  {
-   "id": 971,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 48.61,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:50",
-   "setup": "bull_sweep",
-   "direction": "long",
-   "price": 0.04776,
-   "stop": 0.04738982566133581,
-   "tp1": 0.048130174338664185,
-   "tp2": 0.04862,
-   "score": 60,
-   "profile": "tp2_1_5",
-   "symbol": "HBAR",
-   "data_symbol": "HBAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "HBAR-1h-futures-bull_sweep-long-202612200300"
-  },
-  {
-   "id": 972,
-   "account": "shadow_futures_late_be",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 48.97,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:50",
-   "setup": "bull_sweep",
-   "direction": "long",
-   "price": 0.04776,
-   "stop": 0.04738982566133581,
-   "tp1": 0.048130174338664185,
-   "tp2": 0.04862,
-   "score": 60,
-   "profile": "late_be",
-   "symbol": "HBAR",
-   "data_symbol": "HBAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "HBAR-1h-futures-bull_sweep-long-202612200300"
-  },
-  {
-   "id": 973,
-   "account": "shadow_futures_trail",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 46.67,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:50",
-   "setup": "bull_sweep",
-   "direction": "long",
-   "price": 0.04776,
-   "stop": 0.04738982566133581,
-   "tp1": 0.048130174338664185,
-   "tp2": 0.04862,
-   "score": 60,
-   "profile": "trail",
-   "symbol": "HBAR",
-   "data_symbol": "HBAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "HBAR-1h-futures-bull_sweep-long-202612200300"
-  },
-  {
-   "id": 974,
-   "account": "shadow_futures_single_1_2",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 48.99,
-   "signal_bar": "2026-12-20 03:00:00",
-   "detected_utc": "2026-12-20 04:58:50",
-   "setup": "bull_sweep",
-   "direction": "long",
-   "price": 0.04776,
-   "stop": 0.04738982566133581,
-   "tp1": 0.048130174338664185,
-   "tp2": 0.04862,
-   "score": 60,
-   "profile": "single_1_2",
-   "symbol": "HBAR",
-   "data_symbol": "HBAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "HBAR-1h-futures-bull_sweep-long-202612200300"
+   "signal_id": "AVAX-1h-futures-support_bounce-long-202612200300",
+   "entry": 6.026,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 975,
    "account": "swing_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.09,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1729,12 +1549,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000"
+   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000",
+   "entry": 0.15751,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 976,
    "account": "shadow_swing_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.5,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1752,12 +1574,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000"
+   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000",
+   "entry": 0.15751,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 977,
    "account": "shadow_swing_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.5,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1775,12 +1599,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000"
+   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000",
+   "entry": 0.15751,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 978,
    "account": "shadow_swing_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.28,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1798,12 +1624,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000"
+   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000",
+   "entry": 0.15751,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 979,
    "account": "shadow_swing_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.53,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1821,12 +1649,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000"
+   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000",
+   "entry": 0.15751,
+   "entry_time": "2026-12-20 05:00:00"
   },
   {
    "id": 980,
    "account": "shadow_swing_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.28,
    "signal_bar": "2026-12-20 00:00:00",
@@ -1844,7 +1674,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000"
+   "signal_id": "JST-4h-swing-bull_sweep-long-202612200000",
+   "entry": 0.15751,
+   "entry_time": "2026-12-20 05:00:00"
   }
  ],
  "next_id": 981
