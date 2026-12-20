@@ -144,3 +144,21 @@ def summarise(bt, period, bench=None):
     if bench is not None:
         out["alpha_ann"], out["beta"], out["alpha_t"] = alpha_t(n, bench.loc[a:b])
     return out
+
+
+def deflated_sharpe(daily, sr_trials_ann, n_trials, ppy=365):
+    """Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio: probability that the true Sharpe exceeds the
+    expected maximum Sharpe of n_trials unskilled strategies. sr_trials_ann: annual Sharpes of the trials
+    (their variance estimates the dispersion of SR under search)."""
+    from scipy.stats import norm, skew, kurtosis
+    x = pd.Series(daily).dropna().values
+    T = len(x)
+    if T < 60 or np.std(x) == 0:
+        return float("nan")
+    sr = x.mean() / x.std()
+    v = np.nanvar(np.asarray(sr_trials_ann, float) / math.sqrt(ppy))
+    g = 0.5772156649
+    sr0 = math.sqrt(max(v, 1e-12)) * ((1 - g) * norm.ppf(1 - 1 / n_trials) + g * norm.ppf(1 - 1 / (n_trials * math.e)))
+    sk, ku = skew(x), kurtosis(x, fisher=False)
+    den = math.sqrt(max(1 - sk * sr + (ku - 1) / 4 * sr ** 2, 1e-12))
+    return float(norm.cdf((sr - sr0) * math.sqrt(T - 1) / den))
