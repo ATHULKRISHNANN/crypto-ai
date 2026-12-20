@@ -1,0 +1,9 @@
+{
+ "strategy": "C1_funding_carry",
+ "verdict": "failed",
+ "failed_gates": [
+  "stage 1 (development walk-forward / plateau)"
+ ],
+ "selected": "{\"q\": 5}",
+ "validation": null
+}

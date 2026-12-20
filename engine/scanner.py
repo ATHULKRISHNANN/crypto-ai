@@ -318,6 +318,19 @@ class Scanner:
                 st.kv_set("portfolio_day", today)
             except Exception as e:
                 print(f"[portfolio] skipped: {type(e).__name__} {e}")
+            # v2 experimental shadows: separate ledger, separate code path (paper only, cannot alert)
+            try:
+                from .shadow_v2 import update as v2_update, monitor as v2_monitor
+                daily_v2 = {}
+                for c in uni:
+                    df1 = self.frames.get((c["spot"] or c["futures"], "1d"))
+                    if df1 is not None and len(df1):
+                        daily_v2[c["symbol"] + "USDT"] = df1[["open", "high", "low", "close", "volume"]]
+                rows_v2 = v2_update(daily_v2)
+                suspended = v2_monitor()
+                print(f"[shadow_v2] {len(rows_v2)} strategy-day(s) recorded; suspended: {suspended or 'none'}")
+            except Exception as e:
+                print(f"[shadow_v2] skipped: {type(e).__name__} {e}")
         for account, text in events:
             print("[paper]", text)
             if account in ("swing", "futures") or (account.endswith("_research") and cfg["paper"].get("notify_research")):
@@ -382,6 +395,10 @@ class Scanner:
                                          "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))},
                                 profile=prof_name)
         to_tg = (ok or cfg["backtest_gate"]["show_unverified"]) and not self.alerts_paused
+        # hard gate (v2): trade alerts only for a human-approved, independently validated strategy
+        from .lifecycle import alerts_permitted
+        if not alerts_permitted(cfg.get("alerts", {}).get("strategy_id", "live_signal_engine")):
+            to_tg = False
         validated, wf = validation_status(mode)
         research_note = None
         if not validated:
