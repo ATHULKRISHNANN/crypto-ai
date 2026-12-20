@@ -281,6 +281,8 @@ def weekly_report(store, book, cfg):
     for t in T:
         t["r"] = float(t["r"])
     L = [f"🗓 <b>WEEKLY COMPARISON</b> · {_today(cfg)}", ""]
+    L += ["Research status: no strategy has passed validation (docs/edge/RESULTS.md); "
+          "trade alerts stay paused until one does.", ""]
     exp = (V.get("checks", {}).get("walk_forward", {}) or {}).get("futures", {})
     if exp.get("n"):
         ci = exp.get("ci_day") or exp.get("ci")
@@ -306,6 +308,19 @@ def weekly_report(store, book, cfg):
     sh = [(n, [t for t in T if t["mode"] == f"shadow_futures_{n}" and t["exit_time"] >= since]) for n in cfg["exits"]["profiles"]]
     if any(x[1] for x in sh):
         L += ["", "<b>Exit plans, same live signals</b>"] + [line(n, rows) for n, rows in sh if rows]
+    try:
+        from .portfolio_shadow import summary as pf_summary
+        pf = pf_summary()
+    except Exception:
+        pf = {}
+    if pf:
+        L += ["", "<b>Edge-programme shadow portfolios (untouched forward test, daily)</b>"]
+        for n, v in sorted(pf.items()):
+            ci = v["ci_daily_mean"]
+            cis = f" · daily-mean CI {ci[0]*100:+.2f}% to {ci[1]*100:+.2f}%" if ci and ci[0] == ci[0] else ""
+            L.append(f"{e(n)}: {v['days']} days · total {v['total']*100:+.2f}% · Sharpe {v['sharpe']:+.2f} · "
+                     f"max DD {v['max_dd']*100:.1f}% · avg {v['avg_positions']:.0f} positions{cis}")
+        L.append("<i>None of these passed validation; they are watched, not recommended.</i>")
     st = store.kv_get("suspension") or {}
     L += ["", "🛑 Alerts SUSPENDED since " + st.get("since", "?") + ": " + e(st.get("reason", "")) if st.get("active")
           else "🟢 Alerts active - live record inside the validated safety limits."]

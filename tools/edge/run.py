@@ -64,6 +64,13 @@ def build_ctx(root, tf):
     bpd = {"1d": 1, "4h": 6, "1h": 24}[tf]
     ctx = {"tf": tf, "bars_per_day": bpd, "ppy": 365, "vol_win": 30 * bpd, "bars_per_week": 7 * bpd}
     ctx["elig"] = L.universe(P, liq_b, top_n, min_hist=200)
+    keep = ctx["elig"].columns[ctx["elig"].any()].tolist()      # pairs never eligible can never trade: drop them
+    if "BTCUSDT" not in keep:
+        keep.append("BTCUSDT")
+    P = {k: v[keep] for k, v in P.items()}
+    syms = keep
+    ctx["elig"] = ctx["elig"][keep]
+    liq_b = liq_b.reindex(columns=keep)
     ctx["slip"] = L.slippage_from_liq(liq_b)
     ctx["funding_bar"] = L.load_funding(root, syms, idx)
     ctx["funding_default"] = 0.0001 * 3 / bpd
@@ -98,7 +105,8 @@ def stats(bt, period, ctx):
             "days": int(len(net_d))}
 
 
-def run(root, quick=False):
+def run(root, quick=False, tfs=None):
+    tfs = tfs or (["1d"] if quick else ["1d", "4h", "1h"])
     OUT.mkdir(parents=True, exist_ok=True)
     reg_rows, val_rows = [], []
     started = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
@@ -110,7 +118,7 @@ def run(root, quick=False):
 
     candidates = []
     timeframe_costs = {}
-    for tf in (["1d"] if quick else ["1d", "4h", "1h"]):
+    for tf in tfs:
         t0 = time.time()
         P, ctx = build_ctx(root, tf)
         print(f"[{tf}] panel {P['close'].shape}, eligible/bar {ctx['elig'].sum(axis=1).median():.0f} ({time.time()-t0:.0f}s)", flush=True)
@@ -148,8 +156,9 @@ def run(root, quick=False):
                 candidates.append((tf, fam, prm, sig, bt, res, P, ctx, None))
             # phase-5 regime hypotheses on directional families (1d and 4h)
             if tf in ("1d", "4h") and fam in ("trend", "tsmom", "volbreak", "volbo"):
+                sig_ls = L.signals(fam, P, dict(R_p2 := scale_params(fam, prm, tf), long_only=False), ctx) if fam == "trend" else sig
                 for which in ("bear_shorts", "bull_longs", "highvol"):
-                    s2 = L.apply_regime(sig, ctx, which)
+                    s2 = L.apply_regime(sig_ls, ctx, which)      # regime filters start from the long-short signal
                     b2 = L.backtest(s2, P, ctx)
                     st2 = stats(b2, DEV, ctx)
                     log(tf, f"{fam}+{which}", prm, "dev_selected", DEV, st2)
@@ -189,7 +198,7 @@ def run(root, quick=False):
             reg[name] = L.sharpe(net_d[m], 365) if m.sum() > 30 else float("nan")
         hv = ctx["btc_highvol"].resample("1D").last().reindex(net_d.index).fillna(False).astype(bool)
         reg["highvol"] = L.sharpe(net_d[hv], 365) if hv.sum() > 30 else float("nan")
-        row = {"tf": tf, "family": fam, "params": json.dumps(prm, sort_keys=True), **vs, "p_boot": p_boot, "ci_daily": ci,
+        row = {"tf": tf, "family": fam, "which": which, "params": json.dumps(prm, sort_keys=True), **vs, "p_boot": p_boot, "ci_daily": ci,
                "p_perm": p_perm, "perm_mean_sharpe": perm_mean, "sharpe_2x_cost": sh2, "pnl_2024": float(y24), "pnl_2025": float(y25),
                "top_coin_share": top_share, "top_coin": str(contrib.idxmax()) if len(contrib) else "", "val_plateau": val_plateau,
                "regime_sharpe": reg}
@@ -197,36 +206,56 @@ def run(root, quick=False):
         log(tf, fam, prm, "validation", VAL, vs, {"p_boot": round(p_boot, 4), "p_perm": round(p_perm, 4), "sharpe_2x": round(sh2, 3)})
         print(f"[VAL] {tf} {fam:22} Sharpe {vs['sharpe']:+.2f} p_boot {p_boot:.3f} p_perm {p_perm:.3f} 2x {sh2:+.2f} "
               f"24/25 {y24:+.3f}/{y25:+.3f} top {top_share:.0%} plateau {val_plateau}", flush=True)
-    if val_rows:
-        pmax = [max(r["p_boot"], r["p_perm"]) if np.isfinite(r["p_boot"]) else np.nan for r in val_rows]
-        fdr = L.bh(pmax, q=0.10)
-        for r, ok in zip(val_rows, fdr):
-            r["fdr_pass"] = bool(ok)
-            gates = {"sharpe>0": r["sharpe"] > 0, "p_boot<.05": r["p_boot"] < 0.05, "p_perm<.05": r["p_perm"] < 0.05,
-                     "FDR q.10": bool(ok), "2x cost>0": r["sharpe_2x_cost"] > 0, "2024>0 & 2025>0": r["pnl_2024"] > 0 and r["pnl_2025"] > 0,
-                     "top coin<30%": (r["top_coin_share"] < 0.3) if np.isfinite(r["top_coin_share"]) else False,
-                     "grid plateau>=50%": (r["val_plateau"] >= 0.5) if np.isfinite(r["val_plateau"]) else True}
-            r["gates"] = gates
-            r["stage2_pass"] = all(gates.values())
+    pd.DataFrame(reg_rows).to_csv(OUT / "registry.csv", index=False, mode="a", header=not (OUT / "registry.csv").exists())
+    tag = "_".join(tfs)
+    (OUT / f"stage_{tag}.json").write_text(json.dumps({"run": started, "validation": val_rows,
+                                                       "timeframe_costs": timeframe_costs}, indent=1, default=str))
+    return val_rows, timeframe_costs
 
-    # ------------------------------------------------------------------ final test (only stage-2 survivors)
-    finals = []
-    for r in val_rows:
-        if not r.get("stage2_pass"):
+
+def finalize(root):
+    """BH-FDR across EVERY validated hypothesis from all timeframes, the gates, then the final test once."""
+    rows, tfc = [], {}
+    for f in sorted(OUT.glob("stage_*.json")):
+        d = json.loads(f.read_text())
+        rows += d["validation"]
+        for k, v in d["timeframe_costs"].items():
+            tfc.setdefault(k, {}).update(v)
+    pmax = [max(r["p_boot"], r["p_perm"]) if np.isfinite(r["p_boot"]) else np.nan for r in rows]
+    fdr = L.bh(pmax, q=0.10)
+    for r, ok in zip(rows, fdr):
+        gates = {"sharpe>0": r["sharpe"] > 0, "p_boot<.05": r["p_boot"] < 0.05, "p_perm<.05": r["p_perm"] < 0.05,
+                 "FDR q.10": bool(ok), "2x cost>0": r["sharpe_2x_cost"] > 0, "2024>0 & 2025>0": r["pnl_2024"] > 0 and r["pnl_2025"] > 0,
+                 "top coin<30%": bool(np.isfinite(r["top_coin_share"]) and r["top_coin_share"] < 0.3),
+                 "grid plateau>=50%": (r["val_plateau"] >= 0.5) if np.isfinite(r["val_plateau"]) else True}
+        r["gates"], r["stage2_pass"] = gates, all(gates.values())
+    finals, rng, built = [], np.random.default_rng(13), {}
+    for r in rows:
+        if not r["stage2_pass"]:
             continue
-        c = next(c for c in candidates if c[0] == r["tf"] and c[1] == r["family"])
-        tf, fam, prm, sig, bt, res, P, ctx, which = c
+        tf = r["tf"]
+        if tf not in built:
+            built[tf] = build_ctx(root, tf)
+        P, ctx = built[tf]
+        base = r["family"].split("+")[0].replace("_m3.5", "")
+        prm = json.loads(r["params"])
+        sig = L.signals(base, P, scale_params(base, prm, tf), ctx)
+        if r.get("which"):
+            if base == "trend":
+                sig = L.signals(base, P, dict(scale_params(base, prm, tf), long_only=False), ctx)
+            sig = L.apply_regime(sig, ctx, r["which"])
+        bt = L.backtest(sig, P, ctx)
         ts = stats(bt, TEST, ctx)
         p_b, ci = L.block_boot_p(bt["net"].loc[TEST[0]:TEST[1]].resample("1D").sum(), 7, rng=rng)
-        finals.append({"tf": tf, "family": fam, "params": json.dumps(prm), **ts, "p_boot": p_b, "ci_daily": ci,
+        finals.append({"tf": tf, "family": r["family"], "params": r["params"], **ts, "p_boot": p_b, "ci_daily": ci,
                        "pass": bool(ts["sharpe"] > 0)})
-        log(tf, fam, prm, "final_test", TEST, ts, {"p_boot": round(p_b, 4)})
-
-    pd.DataFrame(reg_rows).to_csv(OUT / "registry.csv", index=False, mode="a", header=not (OUT / "registry.csv").exists())
-    (OUT / "results.json").write_text(json.dumps({"run": started, "validation": val_rows, "final": finals,
-                                                  "timeframe_costs": timeframe_costs}, indent=1, default=str))
-    return val_rows, finals, timeframe_costs
+    (OUT / "results.json").write_text(json.dumps({"validation": rows, "final": finals, "timeframe_costs": tfc}, indent=1, default=str))
+    return rows, finals, tfc
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], quick="--quick" in sys.argv)
+    if sys.argv[2:3] == ["--finalize"]:
+        finalize(sys.argv[1])
+    else:
+        tfs = [a.split("=")[1] for a in sys.argv[2:] if a.startswith("--tf=")]
+        run(sys.argv[1], quick="--quick" in sys.argv, tfs=tfs or None)

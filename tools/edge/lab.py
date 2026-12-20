@@ -32,7 +32,7 @@ def load_panel(root, tf, symbols=None, start="2018-06-01"):
         s = f.name[:-7]
         for k in cols:
             cols[k][s] = df[k]
-    P = {k: pd.DataFrame(v).sort_index() for k, v in cols.items()}
+    P = {k: pd.DataFrame(v).sort_index().astype("float32") for k, v in cols.items()}
     full = pd.date_range(P["close"].index.min(), P["close"].index.max(), freq={"1d": "1D", "4h": "4h", "1h": "1h"}[tf])
     return {k: v.reindex(full) for k, v in P.items()}
 
@@ -76,7 +76,9 @@ def to_bars(daily, index):
 
 
 def universe(P, liq_bars, top_n, min_hist):
-    hist = P["close"].notna().cumsum()
+    ok = P["close"].notna()
+    cnt = ok.cumsum()
+    hist = cnt - cnt.where(~ok).ffill().fillna(0)          # consecutive bars; a gap (e.g. a relisted ticker) resets it
     rank = liq_bars.rank(axis=1, ascending=False)
     elig = (rank <= top_n) & (hist >= min_hist) & P["close"].notna()
     return elig.reindex(columns=P["close"].columns).fillna(False)

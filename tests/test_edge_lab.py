@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "edge"))
 import lab as L  # noqa: E402
@@ -74,8 +75,23 @@ def test_costs_and_delisting(root):
 
 def test_pipeline_quick(root, monkeypatch, tmp_path):
     monkeypatch.setattr(R, "OUT", tmp_path)
-    val, fin, tfc = R.run(root, quick=True)
+    val, tfc = R.run(root, quick=True)
+    rows, fin, _ = R.finalize(root)
     reg = pd.read_csv(tmp_path / "registry.csv")
     assert len(reg) > 40 and {"dev", "dev_selected"} <= set(reg["stage"])
     # random-walk data must not produce a validated edge
-    assert not any(r.get("stage2_pass") for r in val)
+    assert not any(r.get("stage2_pass") for r in rows)
+
+
+def test_portfolio_shadow_forward_only(root, tmp_path, monkeypatch):
+    import engine.portfolio_shadow as PS
+    monkeypatch.setattr(PS, "START", "2026-06-01")
+    frames = {}
+    for s in ("BTCUSDT", "ETHUSDT", "AAAUSDT", "BBBUSDT", "CCCUSDT"):
+        d = pd.read_csv(Path(root) / "spot_1d" / f"{s}.csv.gz", index_col=0, parse_dates=True)
+        frames[s] = d[["open", "high", "low", "close", "volume"]].loc["2025-01-01":]
+    new = PS.update(frames, store_root=tmp_path)
+    assert new and min(r["date"] for r in new) >= "2026-06-01"
+    assert PS.update(frames, store_root=tmp_path) == []              # append-only, nothing recorded twice
+    sm = PS.summary(store_root=tmp_path)
+    assert set(sm) == set(PS.STRATS)

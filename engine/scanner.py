@@ -303,6 +303,21 @@ class Scanner:
             scanned += 1
 
         events += self.paper.update(self._get_df)      # fills for anything opened this run whose candle already closed
+        # edge-programme shadow portfolios: once a day, from the same 1d candles (untouched forward test)
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        if st.kv_get("portfolio_day") != today and not only:
+            try:
+                from .portfolio_shadow import update as pf_update
+                daily = {}
+                for c in uni:
+                    df1 = self.frames.get((c["spot"] or c["futures"], "1d"))
+                    if df1 is not None and len(df1):
+                        daily[c["symbol"] + "USDT"] = df1[["open", "high", "low", "close", "volume"]]
+                newrows = pf_update(daily)
+                print(f"[portfolio] {len(newrows)} shadow-portfolio day(s) recorded")
+                st.kv_set("portfolio_day", today)
+            except Exception as e:
+                print(f"[portfolio] skipped: {type(e).__name__} {e}")
         for account, text in events:
             print("[paper]", text)
             if account in ("swing", "futures") or (account.endswith("_research") and cfg["paper"].get("notify_research")):
