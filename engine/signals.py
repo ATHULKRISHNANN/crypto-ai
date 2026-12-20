@@ -37,19 +37,34 @@ DEFAULT_WEIGHTS = {"trend_align": 15, "counter_trend": -10, "structure_align": 1
 FEATURES = list(DEFAULT_WEIGHTS)
 
 
-def active_weights(cfg):
-    """(classic weights, learned model or None). Learned weights come from the research workflow."""
-    sc = cfg.get("score", {})
-    w = {**DEFAULT_WEIGHTS, **(sc.get("weights") or {})}
-    learned = None
-    if sc.get("mode") == "learned":
+_LEARNED_CACHE = {}
+
+
+def load_learned():
+    """Learned weights from the research workflow, or None (loaded once per process)."""
+    if "w" not in _LEARNED_CACHE:
         try:
             import json
             from .config import STATE_DIR
-            learned = json.loads((STATE_DIR / "research" / "score_weights.json").read_text())
+            _LEARNED_CACHE["w"] = json.loads((STATE_DIR / "research" / "score_weights.json").read_text())
         except Exception as e:
-            print(f"[score] learned weights unavailable, using classic: {e}")
-    return w, learned
+            print(f"[score] learned weights unavailable - using the classic score with the per-coin gate ON: {e}")
+            _LEARNED_CACHE["w"] = None
+    return _LEARNED_CACHE["w"]
+
+
+def active_weights(cfg):
+    """(classic weights, learned model or None)."""
+    sc = cfg.get("score", {})
+    w = {**DEFAULT_WEIGHTS, **(sc.get("weights") or {})}
+    return w, (load_learned() if sc.get("mode") == "learned" else None)
+
+
+def gate_enabled(cfg):
+    """The per-coin gate may only be off while the learned score is actually in use."""
+    if cfg["backtest_gate"].get("enabled", True):
+        return True
+    return not (cfg.get("score", {}).get("mode") == "learned" and load_learned())
 
 
 def score_from(setup, f, weights, learned):

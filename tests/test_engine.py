@@ -227,3 +227,15 @@ def test_research_pipeline_runs(cfg, monkeypatch):
     recs = recommend(res, c)
     txt = telegram_report(res, recs, c)
     assert "RESEARCH" in txt
+
+
+def test_gate_cannot_be_off_without_learned_weights(cfg):
+    import engine.signals as S
+    c = json.loads(json.dumps(cfg))
+    c["score"]["mode"] = "learned"
+    c["backtest_gate"]["enabled"] = False
+    S._LEARNED_CACHE["w"] = None
+    assert S.gate_enabled(c) is True            # weights missing -> gate stays ON
+    S._LEARNED_CACHE["w"] = {"intercept": 50, "setup": {}, "weights": {}}
+    assert S.gate_enabled(c) is False
+    S._LEARNED_CACHE.clear()

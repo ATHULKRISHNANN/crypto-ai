@@ -56,7 +56,12 @@ jobs:
           STATE_DIR: ${{ inputs.test_only && format('{0}/test-state', runner.temp) || format('{0}/state', github.workspace) }}
           TEST_ONLY: ${{ inputs.test_only }}
         run: |
-          if [ -n "$TEST_ONLY" ]; then python main.py scan --only $TEST_ONLY; else python main.py scan; fi
+          if [ -n "$TEST_ONLY" ]; then
+            mkdir -p "$STATE_DIR" && cp -r state/research "$STATE_DIR/" 2>/dev/null || true
+            python main.py scan --only $TEST_ONLY
+          else
+            python main.py scan
+          fi
 
       - name: Save state
         if: always() && !inputs.test_only

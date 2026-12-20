@@ -14,7 +14,7 @@ from .charts import plot_signal
 from .indicators import add_indicators, btc_regime
 from .news import fetch_news, news_adjust, news_for
 from .paper import PaperBook, account_for, shadow_account
-from .signals import _f, detect_signals, invalidation, plain_story, score_from
+from .signals import _f, detect_signals, gate_enabled, invalidation, plain_story, score_from
 from .config import STATE_DIR
 from .storage import Store
 from .zones import current_zones
@@ -308,7 +308,7 @@ class Scanner:
         prior = [x for x in sigs if x.setup == s.setup and x.direction == s.direction and x.idx < s.idx]
         bt = backtest_setups(prior, df, cfg, mode, tf, min_score=cfg["scan"]["min_confluence"])
         stt, trades = bt.get((s.setup, s.direction), ({"n": 0}, []))
-        if cfg["backtest_gate"].get("enabled", True):
+        if gate_enabled(cfg):
             ok, why = passes_gate(stt, cfg)
         else:
             ok, why = True, "learned"          # quality comes from the held-out-tested learned score
@@ -324,7 +324,7 @@ class Scanner:
                     adj -= 5; notes.append(f"Funding {funding:+.4%}: shorts are crowded - squeeze risk")
         s.score = int(max(0, min(100, s.score + adj)))
         below = s.score < cfg["scan"]["min_confluence"]
-        if below and cfg["backtest_gate"].get("enabled", True):
+        if below and gate_enabled(cfg):
             return 0, 0
         if below:
             ok, why = False, f"score {s.score} below {cfg['scan']['min_confluence']}"
