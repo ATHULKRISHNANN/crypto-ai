@@ -2,19 +2,19 @@
  "H3-1": {
   "name": "H3-1",
   "days": 334,
-  "net_sharpe": 0.0050481764114190895,
-  "gross_sharpe": 0.27988790618517523,
-  "net_return": 0.0011286996451827583,
-  "ann_vol": 0.2443375770899824,
+  "net_sharpe": -0.05402368908717569,
+  "gross_sharpe": 0.16560390146256304,
+  "net_return": -0.012135446999913948,
+  "ann_vol": 0.24548103077039987,
   "mdd": -0.15502790938422784,
-  "p_boot_one_sided": 0.638,
-  "sharpe_2x": -0.23795603914982882,
-  "beta_btc": -0.12099382686224892,
-  "alpha_t": -0.15980478973730566,
-  "max_coin_profit_share": 0.13399226525788416,
-  "turnover_per_day": 0.07734030591890743,
-  "fees_slip_ann": 0.05994502542539204,
-  "funding_ann": 0.006894400677034298,
+  "p_boot_one_sided": 0.6885,
+  "sharpe_2x": -0.24378605611061757,
+  "beta_btc": -0.12057291965943527,
+  "alpha_t": -0.2196236395135653,
+  "max_coin_profit_share": 0.13330829818496084,
+  "turnover_per_day": 0.07670995408977402,
+  "fees_slip_ann": 0.04692597117474724,
+  "funding_ann": 0.006852501400714728,
   "monthly_net": {
    "2026-01-31": -0.101,
    "2026-02-28": 0.0193,
@@ -26,12 +26,12 @@
    "2026-08-31": -0.0634,
    "2026-09-30": 0.1435,
    "2026-10-31": -0.1192,
-   "2026-11-30": 0.0224
+   "2026-11-30": 0.0091
   },
   "K": 2,
   "alpha": 0.025,
   "gates": {
-   "net_sharpe>0": true,
+   "net_sharpe>0": false,
    "p_one_sided<0.0250": false,
    "sharpe_2x>0": false,
    "coin_share<=30%": true,
@@ -39,30 +39,30 @@
   },
   "verdict": "failed",
   "guard": {
-   "at": "2026-12-20T12:52:07Z",
+   "at": "2026-12-20T12:55:16Z",
    "cycle": "cycle3",
    "hypothesis": "H3-1",
-   "registration_commit": "5961dd921579d0d4b78a9e3480a92b7ae42c59f1",
-   "evaluation_index": 1,
-   "max": 3
+   "type": "correction",
+   "reason": "panel-end delisting artifact: 2% exit slippage charged on all positions on 2026-11-30",
+   "git_commit": "f8e3d162472474cb0df58270a8a5669f5da050d2"
   }
  },
  "H3-3": {
   "name": "H3-3",
   "days": 334,
-  "net_sharpe": 0.8157175091409686,
-  "gross_sharpe": 1.173891425239303,
-  "net_return": 0.10452895420521886,
-  "ann_vol": 0.14003713551309566,
-  "mdd": -0.08160230436191344,
-  "p_boot_one_sided": 0.2525,
-  "sharpe_2x": 0.32740561049382955,
-  "beta_btc": 0.007826445965464222,
-  "alpha_t": 0.8613955472807557,
-  "max_coin_profit_share": 0.1443037678203533,
-  "turnover_per_day": 0.07397094219011985,
-  "fees_slip_ann": 0.06672886764165296,
-  "funding_ann": -0.018521294761639974,
+  "net_sharpe": 0.7989411036993619,
+  "gross_sharpe": 0.9914686290175299,
+  "net_return": 0.10261065972097105,
+  "ann_vol": 0.1403537796066184,
+  "mdd": -0.08352059884616124,
+  "p_boot_one_sided": 0.261,
+  "sharpe_2x": 0.4727856111426811,
+  "beta_btc": 0.007887318631240753,
+  "alpha_t": 0.843967412875484,
+  "max_coin_profit_share": 0.1429996369037554,
+  "turnover_per_day": 0.07162810956365243,
+  "fees_slip_ann": 0.04551158247924185,
+  "funding_ann": -0.018595211942527293,
   "monthly_net": {
    "2026-01-31": 0.0121,
    "2026-02-28": 0.0011,
@@ -74,7 +74,7 @@
    "2026-08-31": -0.0091,
    "2026-09-30": -0.0143,
    "2026-10-31": -0.0067,
-   "2026-11-30": -0.0158
+   "2026-11-30": -0.0178
   },
   "K": 2,
   "alpha": 0.025,
@@ -87,12 +87,12 @@
   },
   "verdict": "failed",
   "guard": {
-   "at": "2026-12-20T12:52:08Z",
+   "at": "2026-12-20T12:55:17Z",
    "cycle": "cycle3",
    "hypothesis": "H3-3",
-   "registration_commit": "5961dd921579d0d4b78a9e3480a92b7ae42c59f1",
-   "evaluation_index": 2,
-   "max": 3
+   "type": "correction",
+   "reason": "panel-end delisting artifact: 2% exit slippage charged on all positions on 2026-11-30",
+   "git_commit": "f8e3d162472474cb0df58270a8a5669f5da050d2"
   }
  }
 }

@@ -51,7 +51,13 @@ def test_approval_needs_validation_independence_and_forward_days(tmp_path):
     reg["strategies"][0]["validated_independently"] = True
     with pytest.raises(ValueError):
         L.approve(reg, "s1", "Athul", ledger=led)                       # only 30 forward days
-    pd.DataFrame({"date": pd.date_range("2027-01-01", periods=95).strftime("%Y-%m-%d"), "strategy_id": "s1"}).to_csv(led, index=False)
+    rng = np.random.default_rng(0)
+    pd.DataFrame({"date": pd.date_range("2027-01-01", periods=95).strftime("%Y-%m-%d"), "strategy_id": "s1",
+                  "net": rng.normal(0.0, 0.01, 95)}).to_csv(led, index=False)
+    with pytest.raises(ValueError):
+        L.approve(reg, "s1", "Athul", ledger=led)                       # 95 days but no credible forward edge
+    pd.DataFrame({"date": pd.date_range("2027-01-01", periods=95).strftime("%Y-%m-%d"), "strategy_id": "s1",
+                  "net": rng.normal(0.004, 0.01, 95)}).to_csv(led, index=False)
     L.approve(reg, "s1", "Athul", ledger=led)
     assert L.alerts_permitted("s1", reg, ledger=led)
     L.suspend(reg, "s1", "test")                                        # automatic transitions only go down

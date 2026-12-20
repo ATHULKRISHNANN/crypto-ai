@@ -1,0 +1,19 @@
+name: live-builder-check
+# Research only: verifies experimental live builders against real exchange data. Writes nothing to state.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["research/edge-v3"]
+    paths: ["tools/edge/v3_live.py", "tools/edge/check_live_builders.py", ".github/workflows/live-builder-check.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - run: python tools/edge/check_live_builders.py

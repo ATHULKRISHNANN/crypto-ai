@@ -1,2 +1,4 @@
 {"at": "2026-12-20T12:52:07Z", "cycle": "cycle3", "hypothesis": "H3-1", "registration_commit": "5961dd921579d0d4b78a9e3480a92b7ae42c59f1", "evaluation_index": 1, "max": 3}
 {"at": "2026-12-20T12:52:08Z", "cycle": "cycle3", "hypothesis": "H3-3", "registration_commit": "5961dd921579d0d4b78a9e3480a92b7ae42c59f1", "evaluation_index": 2, "max": 3}
+{"at": "2026-12-20T12:55:16Z", "cycle": "cycle3", "hypothesis": "H3-1", "type": "correction", "reason": "panel-end delisting artifact: 2% exit slippage charged on all positions on 2026-11-30", "git_commit": "f8e3d162472474cb0df58270a8a5669f5da050d2"}
+{"at": "2026-12-20T12:55:17Z", "cycle": "cycle3", "hypothesis": "H3-3", "type": "correction", "reason": "panel-end delisting artifact: 2% exit slippage charged on all positions on 2026-11-30", "git_commit": "f8e3d162472474cb0df58270a8a5669f5da050d2"}

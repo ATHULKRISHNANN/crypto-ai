@@ -21,7 +21,7 @@ def raw_panel(root):
             for k in cols:
                 cols[k][f.name[:-7]] = df[k]
     P = {k: pd.DataFrame(v).sort_index() for k, v in cols.items()}
-    idx = pd.date_range("2019-01-01", "2026-11-30")
+    idx = pd.date_range("2019-01-01", "2026-12-01")   # one day past the holdout end so 11-30 can be priced
     P = {k: v.reindex(idx) for k, v in P.items()}
     fund = {}
     for f in sorted((Path(root) / "funding").glob("*.csv.gz")):

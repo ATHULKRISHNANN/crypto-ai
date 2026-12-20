@@ -43,6 +43,31 @@ dev:
 holdout:
   name: H3-1
   days: 334
+  net_sharpe: -0.054
+  gross_sharpe: 0.1656
+  net_return: -0.0121
+  ann_vol: 0.2455
+  mdd: -0.155
+  p_boot_one_sided: 0.6885
+  sharpe_2x: -0.2438
+  beta_btc: -0.1206
+  alpha_t: -0.2196
+  max_coin_profit_share: 0.1333
+  turnover_per_day: 0.0767
+  fees_slip_ann: 0.0469
+  funding_ann: 0.0069
+  K: 2
+  alpha: 0.025
+  verdict: failed
+  gates:
+    net_sharpe>0: false
+    p_one_sided<0.0250: false
+    sharpe_2x>0: false
+    coin_share<=30%: true
+    '|beta|<0.3': true
+holdout_before_correction:
+  name: H3-1
+  days: 334
   net_sharpe: 0.005
   gross_sharpe: 0.2799
   net_return: 0.0011
