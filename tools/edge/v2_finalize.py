@@ -11,12 +11,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.edge import v2_common as C                                  # noqa: E402
 
 V2 = Path("docs/edge/v2")
-DIRECTIONAL = {"B1_tsmom_ls", "B2_tsmom_long", "B4_volmanaged_ew10", "C4b_orderflow_ts", "C3_oi_price"}
+DIRECTIONAL = {"A_pullback_1h_perp8", "B1_tsmom_ls", "B2_tsmom_long", "B4_volmanaged_ew10", "C4b_orderflow_ts", "C3_oi_price"}
 
 
 def collect():
     fams = {}
-    for f in sorted(V2.glob("lowfreq*.json")) + [V2 / "futures_families.json"]:
+    for f in sorted(V2.glob("lowfreq*.json")) + [V2 / "futures_families.json", V2 / "pullback_validation.json"]:
         if f.exists():
             for k, v in json.loads(f.read_text())["families"].items():
                 fams[k] = v

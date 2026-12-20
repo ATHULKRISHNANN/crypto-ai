@@ -92,3 +92,4 @@ run,section,strategy,params,period,sharpe,gross_sharpe,breakeven_bps,p_boot,p_pe
 2026-12-20 12:19,C,C2_xs_basis,"{""q"": 5}",dev,-1.0537,-0.0393,3.723,,,-2.2502,,,,,
 2026-12-20 12:19,C,C3_oi_price,"{""h"": 24}",dev,0.2561,0.8881,16.8856,,,-0.7502,,,,,
 2026-12-20 12:19,C,C3_oi_price,"{""h"": 72}",dev,0.1969,0.6138,20.1238,,,-1.3335,,,,,
+2026-12-20 12:26,A,A_pullback_1h_perp8,"r10,sma5,market",val,0.2789,1.7399,,0.4,0.0033,0.3197,-1.166,1.15,-0.4,,single validation run

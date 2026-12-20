@@ -1,0 +1,55 @@
+{
+ "strategy": "A_pullback_1h_perp8",
+ "verdict": "failed",
+ "failed_gates": [
+  "p_boot<0.05",
+  "BH_FDR_q0.10",
+  "sharpe_2x_costs>0",
+  "positive_2025",
+  "coin_share<=30%",
+  "alpha_t_vs_BTC>2"
+ ],
+ "selected": "r10 SMA5 exit, 8 liquid perps, market execution",
+ "validation": {
+  "trades": 1848,
+  "market_mean_bps": 2.1069034947494005,
+  "gross_mean_bps": 13.097014469433752,
+  "ref_mean_bps": 13.083191926666373,
+  "limit_both_per_signal_bps": 3.9016035506171454,
+  "fill_rate": 0.9778138528138528,
+  "sharpe": 0.2788661114892157,
+  "gross_sharpe": 1.7399256692752227,
+  "sharpe_limit_both": 0.5114351231797545,
+  "by_year": {
+   "2024": 1.15,
+   "2025": -0.4
+  },
+  "p_boot": 0.4,
+  "p_perm": 0.0033222591362126247,
+  "sharpe_2x": -1.1659682956737651,
+  "alpha_ann": 0.021193892341167607,
+  "beta": 0.0065146132539094055,
+  "alpha_t": 0.31971862994309785,
+  "grid_total_return": {
+   "sma5_exit": 0.3893557658296892,
+   "hold_6": -0.7411841656272675,
+   "hold_12": 0.8570118587606446,
+   "hold_24": 1.4955719013374171,
+   "hold_48": 1.024686598899525
+  },
+  "grid_val_positive": 0.8,
+  "per_coin_bps": {
+   "ADAUSDT": -2.942521578840948,
+   "BNBUSDT": 3.5299367241015767,
+   "BTCUSDT": -6.818466441262298,
+   "DOGEUSDT": 12.60730238258461,
+   "ETHUSDT": -2.5069777897097096,
+   "LINKUSDT": 14.916714027962122,
+   "SOLUSDT": 3.0068961956597304,
+   "XRPUSDT": -4.736720494594272
+  },
+  "max_coin_profit_share": 0.4504275973300645,
+  "ann_return": 0.024301445712694346,
+  "mdd": -0.12329009362320856
+ }
+}

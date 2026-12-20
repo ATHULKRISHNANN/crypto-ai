@@ -1,5 +1,5 @@
 {
- "n_validated_hypotheses": 5,
+ "n_validated_hypotheses": 6,
  "families": {
   "B1_tsmom_ls": {
    "selected": "{\"L\": 30, \"reb\": 7, \"u\": 10}",
@@ -125,6 +125,54 @@
     "positive_2025": false,
     "coin_share<=30%": true,
     "grid_val_positive>=50%": false
+   }
+  },
+  "C1_funding_carry": {
+   "selected": "{\"q\": 5}",
+   "verdict": "failed",
+   "failed_gates": [
+    "stage 1 (development walk-forward / plateau)"
+   ],
+   "gates": {}
+  },
+  "C2_xs_basis": {
+   "selected": "{\"q\": 3}",
+   "verdict": "failed",
+   "failed_gates": [
+    "stage 1 (development walk-forward / plateau)"
+   ],
+   "gates": {}
+  },
+  "C3_oi_price": {
+   "selected": "{\"h\": 24}",
+   "verdict": "failed",
+   "failed_gates": [
+    "stage 1 (development walk-forward / plateau)"
+   ],
+   "gates": {}
+  },
+  "A_pullback_1h_perp8": {
+   "selected": "r10 SMA5 exit, 8 liquid perps, market execution",
+   "verdict": "failed",
+   "failed_gates": [
+    "p_boot<0.05",
+    "BH_FDR_q0.10",
+    "sharpe_2x_costs>0",
+    "positive_2025",
+    "coin_share<=30%",
+    "alpha_t_vs_BTC>2"
+   ],
+   "gates": {
+    "net_sharpe>0": true,
+    "p_boot<0.05": false,
+    "p_perm<0.05": true,
+    "BH_FDR_q0.10": false,
+    "sharpe_2x_costs>0": false,
+    "positive_2024": true,
+    "positive_2025": false,
+    "coin_share<=30%": false,
+    "grid_val_positive>=50%": true,
+    "alpha_t_vs_BTC>2": false
    }
   }
  },
