@@ -13,7 +13,7 @@ from .backtest import backtest_setups, get_profile, passes_gate, targets
 from .charts import plot_signal
 from .indicators import add_indicators, btc_regime
 from .news import fetch_news, news_adjust, news_for
-from .paper import PaperBook, account_for, shadow_account
+from .paper import PaperBook, account_for, reject_code, shadow_account
 from .signals import _f, detect_signals, gate_enabled, invalidation, plain_story, score_from
 from .config import STATE_DIR
 from .storage import Store
@@ -243,6 +243,10 @@ class Scanner:
                      key=lambda t: self.md.timeframe_ex.parse_timeframe(t))
         sent = traded = scanned = 0
         watch = []
+        # Advance open paper positions FIRST, so exits that already happened free their coin and their
+        # risk before new signals are checked against the limits (previously a closed-but-not-yet-
+        # processed position could block a new signal - e.g. XLM 18 Dec 2026).
+        events = self.paper.update(self._get_df)
         for coin in uni:
             if time.time() - t0 > budget:
                 print(f"[scan] time budget reached after {scanned} coins")
@@ -286,7 +290,6 @@ class Scanner:
                     watch += self._zone_watch(coin, tf, df)
             scanned += 1
 
-        events = self.paper.update(self._get_df)
         for account, text in events:
             print("[paper]", text)
             if account in ("swing", "futures") or (account.endswith("_research") and cfg["paper"].get("notify_research")):
@@ -337,6 +340,8 @@ class Scanner:
             return 0, 0
         account = account_for(mode, ok)
         can, reason = self.paper.can_open(account, coin["symbol"])
+        bar_close = s.time + (df.index[-1] - df.index[-2])
+        delay_min = round((pd.Timestamp.now(tz="UTC").tz_localize(None) - bar_close).total_seconds() / 60, 1)
         pos = None
         if can:
             pos = self.paper.open(account, s, {
@@ -359,7 +364,10 @@ class Scanner:
                        "bt_pf": round(min(stt.get("profit_factor", 0), 99), 2), "bt_avg_r": round(stt.get("avg_r", 0), 3),
                        "sent_to_telegram": int(bool(to_tg)), "score_classic": s.score_classic,
                        "score_learned": score_from(s.setup, s.features, {}, self.learned) if self.learned else "",
-                       "features": ";".join(sorted(s.features))})
+                       "features": ";".join(sorted(s.features)),
+                       "paper_account": account, "paper_id": pos["id"] if pos else "",
+                       "paper_status": "OPENED" if pos else reject_code(reason),
+                       "paper_reason": "" if pos else reason, "detect_delay_min": delay_min})
         if not to_tg:
             return 0, int(pos is not None)
         mult = coin.get("fut_mult", 1) if (mode == "futures" and src != "futures") else 1
