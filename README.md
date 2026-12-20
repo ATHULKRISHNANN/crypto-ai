@@ -122,7 +122,9 @@ The tool is built to improve **on evidence, not hunches**:
   - which setups and factors actually help, and whether a **learned score** ranks trades better than the hand-set one
 
   Results go to Telegram and to `state/research/`.
-- **Nothing switches automatically.** When the research results *and* the shadow accounts agree, change `exits.live_profile` (or set `score.mode: learned`) in `config.yaml`.
+- **The learned score is live** (`score.mode: learned`, since 20 Dec 2026). On held-out history it was the only score with a positive edge: **+0.07R per trade over 393 futures trades** (54% win) and **+0.17R over 70 swing trades**, against −0.08R for the old hand-set score. With it, the per-coin backtest gate removed most of the good trades, so the gate is off (`backtest_gate.enabled: false`). Each alert still shows that coin's own backtest.
+- **Weekly re-fit with a safety catch:** the research re-fits the weights every Monday. New weights go live only if they score at least +0.03R per trade over 100+ held-out futures trades; otherwise the previous weights stay. Signals below the score bar are still paper-traded silently in the research account, so the gap between qualifying and rejected signals stays measured.
+- **Exit plans don't switch automatically.** When the research results *and* the shadow accounts agree, change `exits.live_profile`.
 - Every trade's R is measured against the **planned** risk (signal price to stop), so a fill near the stop can't inflate the results.
 
 ## Data sources and GitHub's US location

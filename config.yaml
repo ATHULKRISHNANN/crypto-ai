@@ -98,7 +98,10 @@ exits:
     single_1_2: {tp1_r: 1.2, tp1_frac: 1.0, be_after_r: null, tp2: null}    # all out at 1.2R
 
 score:
-  mode: classic              # classic = hand-set weights; learned = weights fitted by the research workflow
+  # learned = weights fitted by the weekly research on the first 70% of every coin's history.
+  # Held-out test (Dec 2026): learned score >= 55 -> +0.07R/trade over 393 futures trades (54% win)
+  # and +0.17R over 70 swing trades, vs -0.08R for the classic score at the same threshold.
+  mode: learned              # classic = hand-set weights below
   weights:                   # classic weights (points added to the setup's base score)
     trend_align: 15
     counter_trend: -10
@@ -119,10 +122,16 @@ score:
 
 research:
   train_fraction: 0.7        # first 70% of each coin's history to learn on, last 30% held out
+  promote_min_trades: 100    # new learned weights go live only if, on held-out futures data, they give
+  promote_min_avg_r: 0.03    # at least this many trades at score >= min_confluence with at least this avg R
   futures_coins: 30
   swing_coins: 100
 
 backtest_gate:               # a live signal is only sent if ITS OWN history passes this
+  # With the learned score the per-coin gate removed most good trades on held-out data
+  # (28 trades, -0.03R with the gate vs 393 trades, +0.07R without), so it is off; the per-coin
+  # backtest is still shown in every alert as information.
+  enabled: false
   min_trades: 15             # fewer trades than this = too easy to "pass" by luck
   min_profit_factor: 1.3
   min_expectancy_r: 0.15

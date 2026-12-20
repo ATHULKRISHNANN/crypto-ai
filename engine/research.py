@@ -240,7 +240,10 @@ def recommend(res, cfg):
     cl, le = sc.get("classic"), sc.get("learned")
     adopt = bool(le and le["rank_corr"] > 0.05 and le["high"].get("avg", -9) > max(0, le["low"].get("avg", 9))
                  and (not cl or le["rank_corr"] > cl["rank_corr"]))
-    recs["learned_score"] = {"adopt": adopt}
+    rc = cfg.get("research", {})
+    lf = res.get("learned_live", {}).get("futures", {}).get("no_gate", {})
+    promote = bool(lf.get("n", 0) >= rc.get("promote_min_trades", 100) and lf.get("avg", -9) >= rc.get("promote_min_avg_r", 0.03))
+    recs["learned_score"] = {"adopt": adopt, "promote": promote, "held_out": lf}
     return recs
 
 
@@ -298,7 +301,12 @@ def telegram_report(res, recs, cfg):
             L.append(f"Learned score - low/mid/high thirds: {l_['low'].get('avg', 0):+.2f} / {l_['mid'].get('avg', 0):+.2f} / "
                      f"{l_['high'].get('avg', 0):+.2f}R (rank corr {l_['rank_corr']:+.2f})")
             L.append("✅ The learned score ranks trades better on unseen data." if recs["learned_score"]["adopt"]
-                     else "The learned score is not clearly better - keeping the current score.")
+                     else "Learned score ranking: not a clear-cut improvement on every measure.")
+        ls = recs.get("learned_score", {})
+        if ls.get("promote"):
+            L.append(f"✅ New weights promoted to live: {_fmt_st(ls.get('held_out'))} on held-out futures trades.")
+        else:
+            L.append(f"⏸ New weights NOT promoted (held-out {_fmt_st(ls.get('held_out'))}); live keeps the previous weights.")
         L.append("")
     if res.get("direction"):
         L.append("<b>Longs vs shorts (held-out, live plan)</b>")
@@ -344,12 +352,14 @@ def save(res, recs, model, rows):
     d.mkdir(parents=True, exist_ok=True)
     (d / "latest.json").write_text(json.dumps({"results": res, "recommendations": recs}, indent=1, default=str))
     if model:
-        (d / "score_weights.json").write_text(json.dumps(model, indent=1))
+        (d / "score_weights_candidate.json").write_text(json.dumps(model, indent=1))
+        if recs.get("learned_score", {}).get("promote"):
+            (d / "score_weights.json").write_text(json.dumps(model, indent=1))
     hist = d / "history.csv"
     new = not hist.exists()
     with open(hist, "a") as f:
         if new:
-            f.write("generated_utc,signals,live_profile,futures_best,futures_switch,swing_best,swing_switch,learned_adopt\n")
+            f.write("generated_utc,signals,live_profile,futures_best,futures_switch,swing_best,swing_switch,learned_adopt,learned_promoted\n")
         f.write(f"{res['generated_utc']},{res['signals']},{res['live_profile']},{recs['futures_profile']['best']},"
                 f"{recs['futures_profile']['switch']},{recs['swing_profile']['best']},{recs['swing_profile']['switch']},"
-                f"{recs['learned_score']['adopt']}\n")
+                f"{recs['learned_score']['adopt']},{recs['learned_score']['promote']}\n")

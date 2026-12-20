@@ -69,7 +69,10 @@ def format_signal(coin, tf, mode, sig, plan, st, verified, gate_msg, news_notes,
         rr = f"  {abs(v - sig.price) / risk:.1f}R" if show_r and risk else ""
         return f"{name:<6}{_f(v * mult):>12}  {pct:+5.1f}%{rr}"
 
-    verdict = "✅ <b>Verified</b> by this coin's backtest" if verified else f"⚠️ <b>Unverified</b> - {_e(gate_msg)}"
+    if verified and gate_msg == "learned":
+        verdict = "✅ <b>High-quality setup</b> - passes the score tested on held-out history"
+    else:
+        verdict = "✅ <b>Verified</b> by this coin's backtest" if verified else f"⚠️ <b>Unverified</b> - {_e(gate_msg)}"
     rr2 = abs(sig.tp2 - sig.price) / risk if risk else 0
     lines = [
         f"{head} · <b>{_e(pair)}</b> · {kind} {tf}" + ("  ⭐ preferred" if coin.get("focus") and mode == "futures" else ""),
@@ -305,7 +308,10 @@ class Scanner:
         prior = [x for x in sigs if x.setup == s.setup and x.direction == s.direction and x.idx < s.idx]
         bt = backtest_setups(prior, df, cfg, mode, tf, min_score=cfg["scan"]["min_confluence"])
         stt, trades = bt.get((s.setup, s.direction), ({"n": 0}, []))
-        ok, why = passes_gate(stt, cfg)
+        if cfg["backtest_gate"].get("enabled", True):
+            ok, why = passes_gate(stt, cfg)
+        else:
+            ok, why = True, "learned"          # quality comes from the held-out-tested learned score
         rel = news_for(coin["symbol"], news)
         adj, notes = news_adjust(s.direction, rel)
         funding = None
@@ -317,8 +323,11 @@ class Scanner:
                 if s.direction == "short" and funding < -0.0005:
                     adj -= 5; notes.append(f"Funding {funding:+.4%}: shorts are crowded - squeeze risk")
         s.score = int(max(0, min(100, s.score + adj)))
-        if s.score < cfg["scan"]["min_confluence"]:
+        below = s.score < cfg["scan"]["min_confluence"]
+        if below and cfg["backtest_gate"].get("enabled", True):
             return 0, 0
+        if below:
+            ok, why = False, f"score {s.score} below {cfg['scan']['min_confluence']}"
         tp1, tp2 = targets(s, self.live_prof)
         s.tp1, s.tp2 = tp1, (tp2 if tp2 is not None else tp1)
         if self.live_prof.get("tp2", "signal") != "signal":
@@ -334,7 +343,7 @@ class Scanner:
                 "symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf, "verified": int(ok),
                 "signal_id": sid, "detected_utc": str(pd.Timestamp.now(tz="UTC").tz_localize(None).floor("s"))})
         # shadow accounts: the same signal under every exit profile, to compare them on live data
-        for prof_name in cfg.get("exits", {}).get("profiles", {}):
+        for prof_name in ([] if below else cfg.get("exits", {}).get("profiles", {})):
             acc = shadow_account(mode, prof_name)
             if self.paper.can_open(acc, coin["symbol"])[0]:
                 self.paper.open(acc, s, {"symbol": coin["symbol"], "data_symbol": dsym, "source": src, "tf": tf,
