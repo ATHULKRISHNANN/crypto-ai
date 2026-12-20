@@ -1,0 +1,326 @@
+{
+ "um_monthly_klines": {
+  "BTCUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 75,
+   "first": "2020-09",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 77,
+   "first": "2020-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  }
+ },
+ "um_monthly_premiumIndexKlines": {
+  "BTCUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 75,
+   "first": "2020-09",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 77,
+   "first": "2020-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  }
+ },
+ "um_monthly_markPriceKlines": {
+  "BTCUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 75,
+   "first": "2020-09",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 77,
+   "first": "2020-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  }
+ },
+ "um_monthly_indexPriceKlines": {
+  "BTCUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 75,
+   "first": "2020-09",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 77,
+   "first": "2020-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  }
+ },
+ "um_monthly_fundingRate": {
+  "BTCUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 75,
+   "first": "2020-09",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 77,
+   "first": "2020-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  }
+ },
+ "um_daily_metrics": {
+  "BTCUSDT": {
+   "files": 2301,
+   "first": "2020-09-01",
+   "last": "2026-12-19"
+  },
+  "ETHUSDT": {
+   "files": 1845,
+   "first": "2021-12-01",
+   "last": "2026-12-19"
+  },
+  "SOLUSDT": {
+   "files": 1845,
+   "first": "2021-12-01",
+   "last": "2026-12-19"
+  },
+  "DOGEUSDT": {
+   "files": 1845,
+   "first": "2021-12-01",
+   "last": "2026-12-19"
+  },
+  "LINKUSDT": {
+   "files": 1845,
+   "first": "2021-12-01",
+   "last": "2026-12-19"
+  }
+ },
+ "um_daily_bookTicker": {
+  "BTCUSDT": {
+   "files": 320,
+   "first": "2023-05-16",
+   "last": "2024-03-30"
+  },
+  "ETHUSDT": {
+   "files": 320,
+   "first": "2023-05-16",
+   "last": "2024-03-30"
+  },
+  "SOLUSDT": {
+   "files": 320,
+   "first": "2023-05-16",
+   "last": "2024-03-30"
+  },
+  "DOGEUSDT": {
+   "files": 320,
+   "first": "2023-05-16",
+   "last": "2024-03-30"
+  },
+  "LINKUSDT": {
+   "files": 320,
+   "first": "2023-05-16",
+   "last": "2024-03-30"
+  }
+ },
+ "um_daily_bookDepth": {
+  "BTCUSDT": {
+   "files": 1445,
+   "first": "2023-01-01",
+   "last": "2026-12-19"
+  },
+  "ETHUSDT": {
+   "files": 1446,
+   "first": "2023-01-01",
+   "last": "2026-12-19"
+  },
+  "SOLUSDT": {
+   "files": 1443,
+   "first": "2023-01-01",
+   "last": "2026-12-19"
+  },
+  "DOGEUSDT": {
+   "files": 1445,
+   "first": "2023-01-01",
+   "last": "2026-12-19"
+  },
+  "LINKUSDT": {
+   "files": 1445,
+   "first": "2023-01-01",
+   "last": "2026-12-19"
+  }
+ },
+ "um_monthly_aggTrades": {
+  "BTCUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 75,
+   "first": "2020-09",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 77,
+   "first": "2020-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 83,
+   "first": "2020-01",
+   "last": "2026-11"
+  }
+ },
+ "um_daily_liquidationSnapshot": {
+  "BTCUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "ETHUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "SOLUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "DOGEUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "LINKUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  }
+ },
+ "spot_daily_bookTicker": {
+  "BTCUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "ETHUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "SOLUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "DOGEUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  },
+  "LINKUSDT": {
+   "files": 0,
+   "first": null,
+   "last": null
+  }
+ },
+ "spot_monthly_aggTrades": {
+  "BTCUSDT": {
+   "files": 112,
+   "first": "2017-08",
+   "last": "2026-11"
+  },
+  "ETHUSDT": {
+   "files": 112,
+   "first": "2017-08",
+   "last": "2026-11"
+  },
+  "SOLUSDT": {
+   "files": 76,
+   "first": "2020-08",
+   "last": "2026-11"
+  },
+  "DOGEUSDT": {
+   "files": 89,
+   "first": "2019-07",
+   "last": "2026-11"
+  },
+  "LINKUSDT": {
+   "files": 95,
+   "first": "2019-01",
+   "last": "2026-11"
+  }
+ }
+}
