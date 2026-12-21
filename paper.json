@@ -532,7 +532,7 @@
    "id": 1088,
    "account": "shadow_futures_current",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.77,
    "signal_bar": "2026-12-20 12:00:00",
    "detected_utc": "2026-12-20 16:59:19",
@@ -557,7 +557,7 @@
    "id": 1089,
    "account": "shadow_futures_tp2_1_5",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 48.89,
    "signal_bar": "2026-12-20 12:00:00",
    "detected_utc": "2026-12-20 16:59:19",
@@ -582,7 +582,7 @@
    "id": 1090,
    "account": "shadow_futures_late_be",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 48.43,
    "signal_bar": "2026-12-20 12:00:00",
    "detected_utc": "2026-12-20 16:59:19",
@@ -607,7 +607,7 @@
    "id": 1091,
    "account": "shadow_futures_trail",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.56,
    "signal_bar": "2026-12-20 12:00:00",
    "detected_utc": "2026-12-20 16:59:19",
@@ -2781,7 +2781,7 @@
   {
    "id": 1343,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.84,
    "signal_bar": "2026-12-21 17:00:00",
@@ -2799,7 +2799,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "SHIB-1h-futures-breakdown_retest-short-202612211700"
+   "signal_id": "SHIB-1h-futures-breakdown_retest-short-202612211700",
+   "entry": 3.1e-06,
+   "entry_time": "2026-12-21 19:00:00"
   }
  ],
  "next_id": 1344
