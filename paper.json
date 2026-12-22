@@ -31,8 +31,8 @@
    "equity": 9436.22,
    "start": 10000.0,
    "peak": 10517.81,
-   "day": "2026-12-21",
-   "day_start": 9324.83,
+   "day": "2026-12-22",
+   "day_start": 9436.22,
    "consec_losses": 2,
    "paused_until": 1797789546.4377427
   },
@@ -85,8 +85,8 @@
    "equity": 9534.92,
    "start": 10000.0,
    "peak": 10071.5,
-   "day": "2026-12-21",
-   "day_start": 9106.98,
+   "day": "2026-12-22",
+   "day_start": 9534.92,
    "consec_losses": 1,
    "paused_until": 1797890344.050889
   },
@@ -94,8 +94,8 @@
    "equity": 10035.1,
    "start": 10000.0,
    "peak": 10254.1,
-   "day": "2026-12-21",
-   "day_start": 9496.27,
+   "day": "2026-12-22",
+   "day_start": 10035.1,
    "consec_losses": 1,
    "paused_until": 1797890344.0513692
   },
@@ -103,8 +103,8 @@
    "equity": 9840.29,
    "start": 10000.0,
    "peak": 10271.66,
-   "day": "2026-12-21",
-   "day_start": 9544.11,
+   "day": "2026-12-22",
+   "day_start": 9840.29,
    "consec_losses": 1,
    "paused_until": 1797890344.1796372
   },
@@ -112,8 +112,8 @@
    "equity": 9400.77,
    "start": 10000.0,
    "peak": 10037.59,
-   "day": "2026-12-21",
-   "day_start": 9226.44,
+   "day": "2026-12-22",
+   "day_start": 9400.77,
    "consec_losses": 1,
    "paused_until": 1797879538.6976733
   },
@@ -121,8 +121,8 @@
    "equity": 10493.21,
    "start": 10000.0,
    "peak": 10565.87,
-   "day": "2026-12-21",
-   "day_start": 9726.55,
+   "day": "2026-12-22",
+   "day_start": 10493.21,
    "consec_losses": 1,
    "paused_until": 1797890344.1803434
   }
@@ -2381,7 +2381,7 @@
   {
    "id": 1350,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.0,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2399,12 +2399,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612212200",
+   "entry": 1487.46,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1351,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 52.47,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2422,12 +2424,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "ETH-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "ETH-1h-futures-resistance_reject-short-202612212200",
+   "entry": 1487.46,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1352,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.18,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2445,12 +2449,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200",
+   "entry": 7.696,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1353,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.67,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2468,12 +2474,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200",
+   "entry": 7.696,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1354,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 50.18,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2491,12 +2499,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200",
+   "entry": 7.696,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1355,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.2,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2514,12 +2524,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200",
+   "entry": 7.696,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1356,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.0,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2537,12 +2549,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200",
+   "entry": 7.696,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1357,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 52.47,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2560,12 +2574,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "LINK-1h-futures-resistance_reject-short-202612212200",
+   "entry": 7.696,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1358,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.67,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2583,12 +2599,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "AVAX-1h-futures-resistance_reject-short-202612212200",
+   "entry": 5.735,
+   "entry_time": "2026-12-22 00:00:00"
   },
   {
    "id": 1359,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.2,
    "signal_bar": "2026-12-21 22:00:00",
@@ -2606,7 +2624,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "AVAX-1h-futures-resistance_reject-short-202612212200"
+   "signal_id": "AVAX-1h-futures-resistance_reject-short-202612212200",
+   "entry": 5.735,
+   "entry_time": "2026-12-22 00:00:00"
   }
  ],
  "next_id": 1360
