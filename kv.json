@@ -1211,9 +1211,9 @@
  "last_run": {
   "coins": 100,
   "paper_opened": 0,
-  "seconds": 78,
+  "seconds": 56,
   "sent": 0,
-  "utc": "2026-12-22 02:20"
+  "utc": "2026-12-22 02:59"
  },
  "markets_binance_spot": [
   "0G/USDT",
