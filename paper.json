@@ -2231,7 +2231,7 @@
   {
    "id": 1476,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 49.25,
    "signal_bar": "2026-12-22 10:00:00",
@@ -2249,7 +2249,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "LTC-1h-futures-breakout-long-202612221000"
+   "signal_id": "LTC-1h-futures-breakout-long-202612221000",
+   "entry": 42.11,
+   "entry_time": "2026-12-22 12:00:00"
   }
  ],
  "next_id": 1477
