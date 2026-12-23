@@ -82,7 +82,7 @@
    "paused_until": 1797944338.0132267
   },
   "shadow_futures_current": {
-   "equity": 8671.18,
+   "equity": 8679.7,
    "start": 10000.0,
    "peak": 10071.5,
    "day": "2026-12-23",
@@ -91,7 +91,7 @@
    "paused_until": 1798124313.6214592
   },
   "shadow_futures_tp2_1_5": {
-   "equity": 9159.04,
+   "equity": 9168.04,
    "start": 10000.0,
    "peak": 10254.1,
    "day": "2026-12-23",
@@ -507,7 +507,7 @@
    "id": 1640,
    "account": "shadow_futures_tp2_1_5",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.78,
    "signal_bar": "2026-12-23 02:00:00",
    "detected_utc": "2026-12-23 04:00:10",
@@ -532,7 +532,7 @@
    "id": 1641,
    "account": "shadow_futures_late_be",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.53,
    "signal_bar": "2026-12-23 02:00:00",
    "detected_utc": "2026-12-23 04:00:10",
@@ -557,7 +557,7 @@
    "id": 1642,
    "account": "shadow_futures_trail",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 45.15,
    "signal_bar": "2026-12-23 02:00:00",
    "detected_utc": "2026-12-23 04:00:10",
@@ -1379,56 +1379,6 @@
    "entry_time": "2026-12-23 06:00:00"
   },
   {
-   "id": 1697,
-   "account": "shadow_futures_current",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 43.75,
-   "signal_bar": "2026-12-23 04:00:00",
-   "detected_utc": "2026-12-23 08:58:37",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.2841,
-   "stop": 0.2859026824176422,
-   "tp1": 0.2822973175823578,
-   "tp2": 0.27693225590661585,
-   "score": 75,
-   "profile": "current",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "TRX-4h-futures-resistance_reject-short-202612230400",
-   "entry": 0.2842,
-   "entry_time": "2026-12-23 09:00:00"
-  },
-  {
-   "id": 1698,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 46.22,
-   "signal_bar": "2026-12-23 04:00:00",
-   "detected_utc": "2026-12-23 08:58:37",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.2841,
-   "stop": 0.2859026824176422,
-   "tp1": 0.2822973175823578,
-   "tp2": 0.27693225590661585,
-   "score": 75,
-   "profile": "tp2_1_5",
-   "symbol": "TRX",
-   "data_symbol": "TRX/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 0,
-   "signal_id": "TRX-4h-futures-resistance_reject-short-202612230400",
-   "entry": 0.2842,
-   "entry_time": "2026-12-23 09:00:00"
-  },
-  {
    "id": 1699,
    "account": "shadow_futures_late_be",
    "status": "open",
@@ -1706,7 +1656,7 @@
   {
    "id": 1735,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 43.36,
    "signal_bar": "2026-12-23 16:00:00",
@@ -1724,12 +1674,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600"
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600",
+   "entry": 3.18e-06,
+   "entry_time": "2026-12-23 18:00:00"
   },
   {
    "id": 1736,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 45.8,
    "signal_bar": "2026-12-23 16:00:00",
@@ -1747,12 +1699,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600"
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600",
+   "entry": 3.18e-06,
+   "entry_time": "2026-12-23 18:00:00"
   },
   {
    "id": 1737,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 45.49,
    "signal_bar": "2026-12-23 16:00:00",
@@ -1770,12 +1724,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600"
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600",
+   "entry": 3.18e-06,
+   "entry_time": "2026-12-23 18:00:00"
   },
   {
    "id": 1738,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 44.41,
    "signal_bar": "2026-12-23 16:00:00",
@@ -1793,12 +1749,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600"
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600",
+   "entry": 3.18e-06,
+   "entry_time": "2026-12-23 18:00:00"
   },
   {
    "id": 1739,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.19,
    "signal_bar": "2026-12-23 16:00:00",
@@ -1816,7 +1774,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600"
+   "signal_id": "SHIB-1h-futures-resistance_reject-short-202612231600",
+   "entry": 3.18e-06,
+   "entry_time": "2026-12-23 18:00:00"
   }
  ],
  "next_id": 1740
