@@ -332,7 +332,7 @@
    "id": 1559,
    "account": "shadow_futures_current",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 44.28,
    "signal_bar": "2026-12-22 22:00:00",
    "detected_utc": "2026-12-22 23:59:08",
@@ -357,7 +357,7 @@
    "id": 1560,
    "account": "shadow_futures_tp2_1_5",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.78,
    "signal_bar": "2026-12-22 22:00:00",
    "detected_utc": "2026-12-22 23:59:08",
@@ -382,7 +382,7 @@
    "id": 1561,
    "account": "shadow_futures_late_be",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.53,
    "signal_bar": "2026-12-22 22:00:00",
    "detected_utc": "2026-12-22 23:59:08",
@@ -407,7 +407,7 @@
    "id": 1562,
    "account": "shadow_futures_trail",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 45.15,
    "signal_bar": "2026-12-22 22:00:00",
    "detected_utc": "2026-12-22 23:59:08",
@@ -606,7 +606,7 @@
   {
    "id": 1628,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.91,
    "signal_bar": "2026-12-23 00:00:00",
@@ -624,12 +624,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000"
+   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000",
+   "entry": 0.2837,
+   "entry_time": "2026-12-23 02:00:00"
   },
   {
    "id": 1629,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 44.28,
    "signal_bar": "2026-12-23 00:00:00",
@@ -647,12 +649,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000"
+   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000",
+   "entry": 0.2837,
+   "entry_time": "2026-12-23 02:00:00"
   },
   {
    "id": 1630,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.78,
    "signal_bar": "2026-12-23 00:00:00",
@@ -670,12 +674,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000"
+   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000",
+   "entry": 0.2837,
+   "entry_time": "2026-12-23 02:00:00"
   },
   {
    "id": 1631,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 46.53,
    "signal_bar": "2026-12-23 00:00:00",
@@ -693,12 +699,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000"
+   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000",
+   "entry": 0.2837,
+   "entry_time": "2026-12-23 02:00:00"
   },
   {
    "id": 1632,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 45.15,
    "signal_bar": "2026-12-23 00:00:00",
@@ -716,12 +724,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000"
+   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000",
+   "entry": 0.2837,
+   "entry_time": "2026-12-23 02:00:00"
   },
   {
    "id": 1633,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.88,
    "signal_bar": "2026-12-23 00:00:00",
@@ -739,7 +749,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000"
+   "signal_id": "TRX-1h-futures-bear_sweep-short-202612230000",
+   "entry": 0.2837,
+   "entry_time": "2026-12-23 02:00:00"
   }
  ],
  "next_id": 1634
