@@ -109,7 +109,7 @@
    "paused_until": 1798117143.1228056
   },
   "shadow_futures_trail": {
-   "equity": 8864.16,
+   "equity": 8891.62,
    "start": 10000.0,
    "peak": 10037.59,
    "day": "2026-12-23",
@@ -1407,7 +1407,7 @@
    "id": 1687,
    "account": "shadow_futures_current",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 43.95,
    "signal_bar": "2026-12-23 04:00:00",
    "detected_utc": "2026-12-23 05:59:13",
@@ -1432,7 +1432,7 @@
    "id": 1688,
    "account": "shadow_futures_tp2_1_5",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.42,
    "signal_bar": "2026-12-23 04:00:00",
    "detected_utc": "2026-12-23 05:59:13",
@@ -1457,7 +1457,7 @@
    "id": 1689,
    "account": "shadow_futures_late_be",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 46.18,
    "signal_bar": "2026-12-23 04:00:00",
    "detected_utc": "2026-12-23 05:59:13",
@@ -1482,7 +1482,7 @@
    "id": 1690,
    "account": "shadow_futures_trail",
    "status": "open",
-   "tp1_notified": false,
+   "tp1_notified": true,
    "risk_usd": 44.81,
    "signal_bar": "2026-12-23 04:00:00",
    "detected_utc": "2026-12-23 05:59:13",
@@ -1594,31 +1594,6 @@
    "tp2": 5.485389855583107,
    "score": 80,
    "profile": "late_be",
-   "symbol": "AVAX",
-   "data_symbol": "AVAX/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "AVAX-1h-futures-resistance_reject-short-202612230400",
-   "entry": 5.697,
-   "entry_time": "2026-12-23 06:00:00"
-  },
-  {
-   "id": 1695,
-   "account": "shadow_futures_trail",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 44.81,
-   "signal_bar": "2026-12-23 04:00:00",
-   "detected_utc": "2026-12-23 05:59:18",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 5.692,
-   "stop": 5.791264062211951,
-   "tp1": 5.592735937788049,
-   "tp2": 5.485389855583107,
-   "score": 80,
-   "profile": "trail",
    "symbol": "AVAX",
    "data_symbol": "AVAX/USDT",
    "source": "spot",
@@ -1931,7 +1906,7 @@
   {
    "id": 1731,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 43.42,
    "signal_bar": "2026-12-23 14:00:00",
@@ -1949,12 +1924,14 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400"
+   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400",
+   "entry": 80.85,
+   "entry_time": "2026-12-23 15:45:00"
   },
   {
    "id": 1732,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 45.87,
    "signal_bar": "2026-12-23 14:00:00",
@@ -1972,12 +1949,14 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400"
+   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400",
+   "entry": 80.85,
+   "entry_time": "2026-12-23 15:45:00"
   },
   {
    "id": 1733,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 44.32,
    "signal_bar": "2026-12-23 14:00:00",
@@ -1995,12 +1974,14 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400"
+   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400",
+   "entry": 80.85,
+   "entry_time": "2026-12-23 15:45:00"
   },
   {
    "id": 1734,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.22,
    "signal_bar": "2026-12-23 14:00:00",
@@ -2018,7 +1999,9 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400"
+   "signal_id": "OKB-1h-futures-support_bounce-long-202612231400",
+   "entry": 80.85,
+   "entry_time": "2026-12-23 15:45:00"
   }
  ],
  "next_id": 1735
