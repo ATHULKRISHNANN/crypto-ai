@@ -14,20 +14,20 @@
    "ZECUSDT": 0.0022487628927784545
   },
   "prices": {
-   "AAVEUSDT": 92.79,
-   "BNBUSDT": 461.2,
-   "BTCUSDT": 48033.77,
-   "ENAUSDT": 0.1219,
-   "LINKUSDT": 7.878,
-   "PEPEUSDT": 4.02e-06,
-   "SOLUSDT": 60.41,
-   "TAOUSDT": 167.7,
-   "UUSDT": 0.99999,
-   "ZECUSDT": 782.1
+   "AAVEUSDT": 92.42,
+   "BNBUSDT": 454.0,
+   "BTCUSDT": 47067.71,
+   "ENAUSDT": 0.1261,
+   "LINKUSDT": 7.716,
+   "PEPEUSDT": 3.88e-06,
+   "SOLUSDT": 59.24,
+   "TAOUSDT": 168.8,
+   "UUSDT": 1.00075,
+   "ZECUSDT": 712.8
   },
-  "equity": -0.008767379926670746,
+  "equity": -0.00152764222704487,
   "peak": 0.0,
-  "last_date": "2026-12-23",
+  "last_date": "2026-12-24",
   "pending": []
  },
  "H3-3_feature_combo": {
@@ -45,20 +45,20 @@
    "ZECUSDT": -0.058243958659718986
   },
   "prices": {
-   "ADAUSDT": 0.1304,
-   "DOGEUSDT": 0.05125,
-   "ENAUSDT": 0.1219,
-   "ETHUSDT": 1546.79,
-   "LINKUSDT": 7.878,
-   "LTCUSDT": 42.53,
-   "PEPEUSDT": 4.02e-06,
-   "SUIUSDT": 0.5779,
-   "TRXUSDT": 0.2833,
-   "ZECUSDT": 782.1
+   "ADAUSDT": 0.1275,
+   "DOGEUSDT": 0.0498,
+   "ENAUSDT": 0.1261,
+   "ETHUSDT": 1526.26,
+   "LINKUSDT": 7.716,
+   "LTCUSDT": 42.3,
+   "PEPEUSDT": 3.88e-06,
+   "SUIUSDT": 0.5735,
+   "TRXUSDT": 0.2846,
+   "ZECUSDT": 712.8
   },
-  "equity": -0.012118334247946186,
+  "equity": -0.009325830495020941,
   "peak": 0.0,
-  "last_date": "2026-12-23",
+  "last_date": "2026-12-24",
   "pending": []
  }
 }

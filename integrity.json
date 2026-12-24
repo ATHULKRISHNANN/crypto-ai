@@ -1,16 +1,16 @@
 {
  "ledgers": {
   "shadow_v2/daily.csv": {
-   "lines": 7,
-   "sha": "b786ae18e6fde52752b651ca56c47287682013bc3fa2b57c75b80fd1c57aec2f"
+   "lines": 9,
+   "sha": "b6ec7c6b3b83360385394e7bed44ad7c225095de01a1aaa2933ad31ca48cee54"
   },
   "shadow_v2/orders.csv": {
-   "lines": 34,
-   "sha": "494f06dbacf7f0098fd20f788352edf532d4d82d076bf52b64de373c3835f670"
+   "lines": 35,
+   "sha": "be94df224894c6367d5306912180ed0af9d2251d7cc3639de9607a5856a44021"
   },
   "portfolio_shadow.csv": {
-   "lines": 5,
-   "sha": "f7d184d1e2c56689954b28dd1a5b8f58cade2d2c9dcb978e765f7dbce0f90e05"
+   "lines": 9,
+   "sha": "207207e5025096ae6886e076dc2234a1569929b9815b25f7471a736596ab010a"
   }
  },
  "violations": []
