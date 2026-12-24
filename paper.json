@@ -1531,7 +1531,7 @@
   {
    "id": 1985,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.46,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1549,12 +1549,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.1174,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1986,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 38.07,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1572,12 +1574,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.1174,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1987,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.05,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1595,12 +1599,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.1174,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1988,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 40.13,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1618,12 +1624,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.1174,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1989,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 39.35,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1641,12 +1649,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.1174,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1990,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 42.28,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1664,12 +1674,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "XLM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "XLM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.1174,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1991,
    "account": "futures_research",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 45.92,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1687,12 +1699,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "GRAM-4h-futures-breakdown-short-202612241600"
+   "signal_id": "GRAM-4h-futures-breakdown-short-202612241600",
+   "entry": 0.726,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1992,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 48.46,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1710,12 +1724,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600"
+   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600",
+   "entry": 0.04674,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1993,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 38.07,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1733,12 +1749,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600"
+   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600",
+   "entry": 0.04674,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1994,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.05,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1756,12 +1774,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600"
+   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600",
+   "entry": 0.04674,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1995,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 40.13,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1779,12 +1799,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600"
+   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600",
+   "entry": 0.04674,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1996,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 39.35,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1802,12 +1824,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600"
+   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600",
+   "entry": 0.04674,
+   "entry_time": "2026-12-24 20:30:00"
   },
   {
    "id": 1997,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 42.28,
    "signal_bar": "2026-12-24 16:00:00",
@@ -1825,7 +1849,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 1,
-   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600"
+   "signal_id": "HBAR-4h-futures-breakdown-short-202612241600",
+   "entry": 0.04674,
+   "entry_time": "2026-12-24 20:30:00"
   }
  ],
  "next_id": 1998
