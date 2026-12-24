@@ -1456,7 +1456,7 @@
   {
    "id": 1895,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 39.48,
    "signal_bar": "2026-12-24 08:00:00",
@@ -1474,12 +1474,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800"
+   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800",
+   "entry": 0.05018,
+   "entry_time": "2026-12-24 13:00:00"
   },
   {
    "id": 1896,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.82,
    "signal_bar": "2026-12-24 08:00:00",
@@ -1497,12 +1499,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800"
+   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800",
+   "entry": 0.05018,
+   "entry_time": "2026-12-24 13:00:00"
   },
   {
    "id": 1897,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.41,
    "signal_bar": "2026-12-24 08:00:00",
@@ -1520,12 +1524,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800"
+   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800",
+   "entry": 0.05018,
+   "entry_time": "2026-12-24 13:00:00"
   },
   {
    "id": 1898,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 40.64,
    "signal_bar": "2026-12-24 08:00:00",
@@ -1543,12 +1549,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800"
+   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800",
+   "entry": 0.05018,
+   "entry_time": "2026-12-24 13:00:00"
   },
   {
    "id": 1899,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 43.11,
    "signal_bar": "2026-12-24 08:00:00",
@@ -1566,7 +1574,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800"
+   "signal_id": "DOGE-4h-futures-resistance_reject-short-202612240800",
+   "entry": 0.05018,
+   "entry_time": "2026-12-24 13:00:00"
   }
  ],
  "next_id": 1900
