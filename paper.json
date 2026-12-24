@@ -55,7 +55,7 @@
    "paused_until": 1797825576.943714
   },
   "shadow_swing_late_be": {
-   "equity": 8898.12,
+   "equity": 8965.09,
    "start": 10000.0,
    "peak": 10000.0,
    "day": "2026-12-24",
@@ -252,31 +252,6 @@
    "signal_id": "BFUSD-1d-swing-support_bounce-long-202612180000",
    "entry": 0.9995,
    "entry_time": "2026-12-19 02:00:00"
-  },
-  {
-   "id": 998,
-   "account": "shadow_swing_late_be",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 49.12,
-   "signal_bar": "2026-12-20 04:00:00",
-   "detected_utc": "2026-12-20 08:59:53",
-   "setup": "breakout",
-   "direction": "long",
-   "price": 0.05043,
-   "stop": 0.044920837246994354,
-   "tp1": 0.05593916275300565,
-   "tp2": 0.0718,
-   "score": 60,
-   "profile": "late_be",
-   "symbol": "STRK",
-   "data_symbol": "STRK/USDT",
-   "source": "spot",
-   "tf": "4h",
-   "verified": 1,
-   "signal_id": "STRK-4h-swing-breakout-long-202612200400",
-   "entry": 0.05103,
-   "entry_time": "2026-12-20 09:00:00"
   },
   {
    "id": 1130,
