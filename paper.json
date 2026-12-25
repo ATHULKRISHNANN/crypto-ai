@@ -100,12 +100,12 @@
    "paused_until": 1798279121.8381264
   },
   "shadow_futures_late_be": {
-   "equity": 7953.48,
+   "equity": 7998.87,
    "start": 10000.0,
    "peak": 10271.66,
    "day": "2026-12-25",
    "day_start": 7954.28,
-   "consec_losses": 2,
+   "consec_losses": 0,
    "paused_until": 1798214336.3615563
   },
   "shadow_futures_trail": {
@@ -1229,31 +1229,6 @@
    "entry_time": "2026-12-25 12:00:00"
   },
   {
-   "id": 2058,
-   "account": "shadow_futures_late_be",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 39.89,
-   "signal_bar": "2026-12-25 10:00:00",
-   "detected_utc": "2026-12-25 11:58:52",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 2.28,
-   "stop": 2.3093501393111615,
-   "tp1": 2.250649860688838,
-   "tp2": 2.168,
-   "score": 55,
-   "profile": "late_be",
-   "symbol": "NEAR",
-   "data_symbol": "NEAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "NEAR-1h-futures-resistance_reject-short-202612251000",
-   "entry": 2.274,
-   "entry_time": "2026-12-25 12:00:00"
-  },
-  {
    "id": 2059,
    "account": "shadow_futures_trail",
    "status": "open",
@@ -1681,7 +1656,7 @@
   {
    "id": 2089,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 40.36,
    "signal_bar": "2026-12-25 13:00:00",
@@ -1699,12 +1674,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "NEAR-1h-futures-breakdown-short-202612251300"
+   "signal_id": "NEAR-1h-futures-breakdown-short-202612251300",
+   "entry": 2.24,
+   "entry_time": "2026-12-25 14:30:00"
   },
   {
    "id": 2090,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.44,
    "signal_bar": "2026-12-25 13:00:00",
@@ -1722,7 +1699,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "NEAR-1h-futures-breakdown-short-202612251300"
+   "signal_id": "NEAR-1h-futures-breakdown-short-202612251300",
+   "entry": 2.24,
+   "entry_time": "2026-12-25 14:30:00"
   }
  ],
  "next_id": 2091
