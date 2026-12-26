@@ -28,12 +28,12 @@
    "paused_until": 1797939065.0704489
   },
   "futures_research": {
-   "equity": 9090.23,
+   "equity": 9040.51,
    "start": 10000.0,
    "peak": 10517.81,
    "day": "2026-12-26",
    "day_start": 9088.3,
-   "consec_losses": 0,
+   "consec_losses": 1,
    "paused_until": 1798293536.1646914
   },
   "shadow_swing_current": {
@@ -82,7 +82,7 @@
    "paused_until": 1797944338.0132267
   },
   "shadow_futures_current": {
-   "equity": 7817.93,
+   "equity": 7832.01,
    "start": 10000.0,
    "peak": 10071.5,
    "day": "2026-12-26",
@@ -91,7 +91,7 @@
    "paused_until": 1798282740.4820504
   },
   "shadow_futures_tp2_1_5": {
-   "equity": 8483.83,
+   "equity": 8557.27,
    "start": 10000.0,
    "peak": 10254.1,
    "day": "2026-12-26",
@@ -100,7 +100,7 @@
    "paused_until": 1798279121.8381264
   },
   "shadow_futures_late_be": {
-   "equity": 8355.64,
+   "equity": 8370.58,
    "start": 10000.0,
    "peak": 10271.66,
    "day": "2026-12-26",
@@ -109,7 +109,7 @@
    "paused_until": 1798214336.3615563
   },
   "shadow_futures_trail": {
-   "equity": 8265.12,
+   "equity": 8282.0,
    "start": 10000.0,
    "peak": 10037.59,
    "day": "2026-12-26",
@@ -1504,31 +1504,6 @@
    "entry_time": "2026-12-25 23:45:00"
   },
   {
-   "id": 2154,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 40.8,
-   "signal_bar": "2026-12-25 22:00:00",
-   "detected_utc": "2026-12-25 23:42:57",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 3.92e-06,
-   "stop": 3.981981615694565e-06,
-   "tp1": 3.858018384305434e-06,
-   "tp2": 3.7518996331697097e-06,
-   "score": 65,
-   "profile": "tp2_1_5",
-   "symbol": "PEPE",
-   "data_symbol": "PEPE/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "PEPE-1h-futures-resistance_reject-short-202612252200",
-   "entry": 3.94e-06,
-   "entry_time": "2026-12-25 23:45:00"
-  },
-  {
    "id": 2155,
    "account": "shadow_futures_late_be",
    "status": "open",
@@ -1904,81 +1879,6 @@
    "entry_time": "2026-12-26 05:00:00"
   },
   {
-   "id": 2191,
-   "account": "shadow_futures_current",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 38.69,
-   "signal_bar": "2026-12-26 04:00:00",
-   "detected_utc": "2026-12-26 05:58:47",
-   "setup": "support_bounce",
-   "direction": "long",
-   "price": 49087.78,
-   "stop": 48605.958160606504,
-   "tp1": 49569.601839393494,
-   "tp2": 51032.80621724741,
-   "score": 55,
-   "profile": "current",
-   "symbol": "BTC",
-   "data_symbol": "BTC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612260400",
-   "entry": 49002.79,
-   "entry_time": "2026-12-26 06:00:00"
-  },
-  {
-   "id": 2192,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 41.79,
-   "signal_bar": "2026-12-26 04:00:00",
-   "detected_utc": "2026-12-26 05:58:47",
-   "setup": "support_bounce",
-   "direction": "long",
-   "price": 49087.78,
-   "stop": 48605.958160606504,
-   "tp1": 49569.601839393494,
-   "tp2": 51032.80621724741,
-   "score": 55,
-   "profile": "tp2_1_5",
-   "symbol": "BTC",
-   "data_symbol": "BTC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612260400",
-   "entry": 49002.79,
-   "entry_time": "2026-12-26 06:00:00"
-  },
-  {
-   "id": 2193,
-   "account": "shadow_futures_late_be",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 41.06,
-   "signal_bar": "2026-12-26 04:00:00",
-   "detected_utc": "2026-12-26 05:58:47",
-   "setup": "support_bounce",
-   "direction": "long",
-   "price": 49087.78,
-   "stop": 48605.958160606504,
-   "tp1": 49569.601839393494,
-   "tp2": 51032.80621724741,
-   "score": 55,
-   "profile": "late_be",
-   "symbol": "BTC",
-   "data_symbol": "BTC/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BTC-1h-futures-support_bounce-long-202612260400",
-   "entry": 49002.79,
-   "entry_time": "2026-12-26 06:00:00"
-  },
-  {
    "id": 2204,
    "account": "shadow_futures_current",
    "status": "open",
@@ -2279,31 +2179,6 @@
    "entry_time": "2026-12-26 16:45:00"
   },
   {
-   "id": 2259,
-   "account": "futures_research",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 45.44,
-   "signal_bar": "2026-12-26 16:00:00",
-   "detected_utc": "2026-12-26 17:59:07",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 2.218,
-   "stop": 2.245142928578296,
-   "tp1": 2.190857071421704,
-   "tp2": 2.168,
-   "score": 70,
-   "profile": "current",
-   "symbol": "NEAR",
-   "data_symbol": "NEAR/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "NEAR-1h-futures-resistance_reject-short-202612261600",
-   "entry": 2.22,
-   "entry_time": "2026-12-26 18:00:00"
-  },
-  {
    "id": 2260,
    "account": "futures_research",
    "status": "open",
@@ -2504,31 +2379,6 @@
    "entry_time": "2026-12-26 20:30:00"
   },
   {
-   "id": 2269,
-   "account": "shadow_futures_trail",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 41.07,
-   "signal_bar": "2026-12-26 19:00:00",
-   "detected_utc": "2026-12-26 20:26:05",
-   "setup": "breakdown_retest",
-   "direction": "short",
-   "price": 0.5728,
-   "stop": 0.5777663551280928,
-   "tp1": 0.5678336448719071,
-   "tp2": 0.5641,
-   "score": 70,
-   "profile": "trail",
-   "symbol": "SUI",
-   "data_symbol": "SUI/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 1,
-   "signal_id": "SUI-1h-futures-breakdown_retest-short-202612261900",
-   "entry": 0.5717,
-   "entry_time": "2026-12-26 20:30:00"
-  },
-  {
    "id": 2271,
    "account": "shadow_futures_current",
    "status": "open",
@@ -2631,7 +2481,7 @@
   {
    "id": 2276,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 42.42,
    "signal_bar": "2026-12-26 20:00:00",
@@ -2649,12 +2499,14 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000"
+   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000",
+   "entry": 83.97,
+   "entry_time": "2026-12-26 22:00:00"
   },
   {
    "id": 2277,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.78,
    "signal_bar": "2026-12-26 20:00:00",
@@ -2672,12 +2524,14 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000"
+   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000",
+   "entry": 83.97,
+   "entry_time": "2026-12-26 22:00:00"
   },
   {
    "id": 2278,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 41.33,
    "signal_bar": "2026-12-26 20:00:00",
@@ -2695,12 +2549,14 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000"
+   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000",
+   "entry": 83.97,
+   "entry_time": "2026-12-26 22:00:00"
   },
   {
    "id": 2279,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 44.72,
    "signal_bar": "2026-12-26 20:00:00",
@@ -2718,7 +2574,9 @@
    "source": "spot2",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000"
+   "signal_id": "OKB-1h-futures-bear_sweep-short-202612262000",
+   "entry": 83.97,
+   "entry_time": "2026-12-26 22:00:00"
   }
  ],
  "next_id": 2280
