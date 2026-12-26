@@ -100,12 +100,12 @@
    "paused_until": 1798279121.8381264
   },
   "shadow_futures_late_be": {
-   "equity": 8254.11,
+   "equity": 8300.41,
    "start": 10000.0,
    "peak": 10271.66,
    "day": "2026-12-26",
    "day_start": 7974.87,
-   "consec_losses": 1,
+   "consec_losses": 0,
    "paused_until": 1798214336.3615563
   },
   "shadow_futures_trail": {
@@ -2276,31 +2276,6 @@
    "verified": 1,
    "signal_id": "SUI-4h-futures-resistance_reject-short-202612260800",
    "entry": 0.569,
-   "entry_time": "2026-12-26 13:00:00"
-  },
-  {
-   "id": 2242,
-   "account": "shadow_futures_late_be",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 41.3,
-   "signal_bar": "2026-12-26 11:00:00",
-   "detected_utc": "2026-12-26 12:58:55",
-   "setup": "breakout",
-   "direction": "long",
-   "price": 175.6,
-   "stop": 171.9926477676429,
-   "tp1": 179.2073522323571,
-   "tp2": 182.46284247026514,
-   "score": 70,
-   "profile": "late_be",
-   "symbol": "TAO",
-   "data_symbol": "TAO/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "TAO-1h-futures-breakout-long-202612261100",
-   "entry": 176.6,
    "entry_time": "2026-12-26 13:00:00"
   },
   {
