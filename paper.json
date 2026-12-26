@@ -2627,29 +2627,6 @@
    "signal_id": "TAO-1h-futures-breakout-long-202612261100",
    "entry": 176.6,
    "entry_time": "2026-12-26 13:00:00"
-  },
-  {
-   "id": 2245,
-   "account": "futures_research",
-   "status": "pending",
-   "tp1_notified": false,
-   "risk_usd": 45.44,
-   "signal_bar": "2026-12-26 12:00:00",
-   "detected_utc": "2026-12-26 13:59:08",
-   "setup": "breakout_retest",
-   "direction": "long",
-   "price": 185.1,
-   "stop": 183.51883516324807,
-   "tp1": 186.68116483675192,
-   "tp2": 188.1,
-   "score": 55,
-   "profile": "current",
-   "symbol": "BCH",
-   "data_symbol": "BCH/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BCH-1h-futures-breakout_retest-long-202612261200"
   }
  ],
  "next_id": 2246
