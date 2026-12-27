@@ -1,8 +1,8 @@
 {
  "window": 25,
- "mean_p01": -0.6155335211246817,
- "max_dd_p99": 16.378904216923225,
- "expected_avg": -0.11542499667784324,
- "based_on_trades": 525,
+ "mean_p01": -0.6496726258748159,
+ "max_dd_p99": 16.905311998284922,
+ "expected_avg": -0.17453294746996642,
+ "based_on_trades": 597,
  "strategy": "classic score + per-coin gate"
 }
