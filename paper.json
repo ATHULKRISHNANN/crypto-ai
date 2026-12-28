@@ -2377,7 +2377,30 @@
    "signal_id": "QNT-4h-futures-breakdown-short-202612280400",
    "entry": 113.63,
    "entry_time": "2026-12-28 09:00:00"
+  },
+  {
+   "id": 2671,
+   "account": "futures",
+   "status": "pending",
+   "tp1_notified": false,
+   "risk_usd": 47.62,
+   "signal_bar": "2026-12-28 10:00:00",
+   "detected_utc": "2026-12-28 11:59:36",
+   "setup": "breakdown_retest",
+   "direction": "short",
+   "price": 3.06e-06,
+   "stop": 3.088420167529763e-06,
+   "tp1": 3.0315798324702367e-06,
+   "tp2": 2.988949581175592e-06,
+   "score": 65,
+   "profile": "current",
+   "symbol": "SHIB",
+   "data_symbol": "SHIB/USDT",
+   "source": "spot",
+   "tf": "1h",
+   "verified": 1,
+   "signal_id": "SHIB-1h-futures-breakdown_retest-short-202612281000"
   }
  ],
- "next_id": 2671
+ "next_id": 2672
 }
