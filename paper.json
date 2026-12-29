@@ -91,7 +91,7 @@
    "paused_until": 1798603124.902002
   },
   "shadow_futures_tp2_1_5": {
-   "equity": 7564.14,
+   "equity": 7610.48,
    "start": 10000.0,
    "peak": 10254.1,
    "day": "2026-12-29",
@@ -118,7 +118,7 @@
    "paused_until": 1798603124.9031782
   },
   "shadow_futures_single_1_2": {
-   "equity": 7871.98,
+   "equity": 7917.7,
    "start": 10000.0,
    "peak": 10565.87,
    "day": "2026-12-29",
@@ -1329,31 +1329,6 @@
    "entry_time": "2026-12-29 04:00:00"
   },
   {
-   "id": 2738,
-   "account": "shadow_futures_tp2_1_5",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 37.82,
-   "signal_bar": "2026-12-29 02:00:00",
-   "detected_utc": "2026-12-29 03:58:57",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.1117,
-   "stop": 0.11304916923294844,
-   "tp1": 0.11035083076705154,
-   "tp2": 0.10893974734789785,
-   "score": 95,
-   "profile": "tp2_1_5",
-   "symbol": "XLM",
-   "data_symbol": "XLM/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "XLM-1h-futures-resistance_reject-short-202612290200",
-   "entry": 0.1119,
-   "entry_time": "2026-12-29 04:00:00"
-  },
-  {
    "id": 2739,
    "account": "shadow_futures_late_be",
    "status": "open",
@@ -1369,31 +1344,6 @@
    "tp2": 0.10893974734789785,
    "score": 95,
    "profile": "late_be",
-   "symbol": "XLM",
-   "data_symbol": "XLM/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "XLM-1h-futures-resistance_reject-short-202612290200",
-   "entry": 0.1119,
-   "entry_time": "2026-12-29 04:00:00"
-  },
-  {
-   "id": 2741,
-   "account": "shadow_futures_single_1_2",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 38.89,
-   "signal_bar": "2026-12-29 02:00:00",
-   "detected_utc": "2026-12-29 03:58:57",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 0.1117,
-   "stop": 0.11304916923294844,
-   "tp1": 0.11035083076705154,
-   "tp2": 0.10893974734789785,
-   "score": 95,
-   "profile": "single_1_2",
    "symbol": "XLM",
    "data_symbol": "XLM/USDT",
    "source": "spot",
@@ -2256,7 +2206,7 @@
   {
    "id": 2806,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 35.47,
    "signal_bar": "2026-12-29 09:00:00",
@@ -2274,12 +2224,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202612290900"
+   "signal_id": "BCH-1h-futures-breakdown-short-202612290900",
+   "entry": 182.0,
+   "entry_time": "2026-12-29 10:15:00"
   },
   {
    "id": 2807,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.82,
    "signal_bar": "2026-12-29 09:00:00",
@@ -2297,12 +2249,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202612290900"
+   "signal_id": "BCH-1h-futures-breakdown-short-202612290900",
+   "entry": 182.0,
+   "entry_time": "2026-12-29 10:15:00"
   },
   {
    "id": 2808,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.65,
    "signal_bar": "2026-12-29 09:00:00",
@@ -2320,12 +2274,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202612290900"
+   "signal_id": "BCH-1h-futures-breakdown-short-202612290900",
+   "entry": 182.0,
+   "entry_time": "2026-12-29 10:15:00"
   },
   {
    "id": 2809,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.46,
    "signal_bar": "2026-12-29 09:00:00",
@@ -2343,12 +2299,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202612290900"
+   "signal_id": "BCH-1h-futures-breakdown-short-202612290900",
+   "entry": 182.0,
+   "entry_time": "2026-12-29 10:15:00"
   },
   {
    "id": 2810,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 39.36,
    "signal_bar": "2026-12-29 09:00:00",
@@ -2366,7 +2324,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202612290900"
+   "signal_id": "BCH-1h-futures-breakdown-short-202612290900",
+   "entry": 182.0,
+   "entry_time": "2026-12-29 10:15:00"
   }
  ],
  "next_id": 2811
