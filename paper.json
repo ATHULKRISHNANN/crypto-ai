@@ -2381,7 +2381,7 @@
   {
    "id": 3050,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.46,
    "signal_bar": "2026-12-30 17:00:00",
@@ -2399,12 +2399,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SOL-1h-futures-breakdown-short-202612301700"
+   "signal_id": "SOL-1h-futures-breakdown-short-202612301700",
+   "entry": 58.83,
+   "entry_time": "2026-12-30 18:30:00"
   },
   {
    "id": 3051,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 38.89,
    "signal_bar": "2026-12-30 17:00:00",
@@ -2422,12 +2424,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SOL-1h-futures-breakdown-short-202612301700"
+   "signal_id": "SOL-1h-futures-breakdown-short-202612301700",
+   "entry": 58.83,
+   "entry_time": "2026-12-30 18:30:00"
   },
   {
    "id": 3052,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 38.0,
    "signal_bar": "2026-12-30 17:00:00",
@@ -2445,12 +2449,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SOL-1h-futures-breakdown-short-202612301700"
+   "signal_id": "SOL-1h-futures-breakdown-short-202612301700",
+   "entry": 58.83,
+   "entry_time": "2026-12-30 18:30:00"
   },
   {
    "id": 3053,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 39.82,
    "signal_bar": "2026-12-30 17:00:00",
@@ -2468,7 +2474,9 @@
    "source": "spot",
    "tf": "1h",
    "verified": 0,
-   "signal_id": "SOL-1h-futures-breakdown-short-202612301700"
+   "signal_id": "SOL-1h-futures-breakdown-short-202612301700",
+   "entry": 58.83,
+   "entry_time": "2026-12-30 18:30:00"
   }
  ],
  "next_id": 3054
