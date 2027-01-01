@@ -118,7 +118,7 @@
    "paused_until": 1798840710.796874
   },
   "shadow_futures_single_1_2": {
-   "equity": 7681.27,
+   "equity": 7745.2,
    "start": 10000.0,
    "peak": 10565.87,
    "day": "2027-01-01",
@@ -1904,31 +1904,6 @@
    "entry_time": "2026-12-31 23:00:00"
   },
   {
-   "id": 3297,
-   "account": "shadow_futures_single_1_2",
-   "status": "open",
-   "tp1_notified": false,
-   "risk_usd": 38.41,
-   "signal_bar": "2026-12-31 21:00:00",
-   "detected_utc": "2026-12-31 22:59:03",
-   "setup": "resistance_reject",
-   "direction": "short",
-   "price": 114.4,
-   "stop": 115.62696558415315,
-   "tp1": 113.17303441584686,
-   "tp2": 111.85,
-   "score": 65,
-   "profile": "single_1_2",
-   "symbol": "QNT",
-   "data_symbol": "QNT/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "QNT-1h-futures-resistance_reject-short-202612312100",
-   "entry": 115.21,
-   "entry_time": "2026-12-31 23:00:00"
-  },
-  {
    "id": 3304,
    "account": "shadow_futures_current",
    "status": "open",
@@ -2581,7 +2556,7 @@
   {
    "id": 3335,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.0,
    "signal_bar": "2027-01-01 00:00:00",
@@ -2599,12 +2574,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "ADA-4h-futures-breakdown_retest-short-202701010000"
+   "signal_id": "ADA-4h-futures-breakdown_retest-short-202701010000",
+   "entry": 0.1238,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3336,
    "account": "futures",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 47.07,
    "signal_bar": "2027-01-01 03:00:00",
@@ -2622,12 +2599,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300"
+   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300",
+   "entry": 4.788,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3337,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.2,
    "signal_bar": "2027-01-01 03:00:00",
@@ -2645,12 +2624,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300"
+   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300",
+   "entry": 4.788,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3338,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.5,
    "signal_bar": "2027-01-01 03:00:00",
@@ -2668,12 +2649,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300"
+   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300",
+   "entry": 4.788,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3339,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.3,
    "signal_bar": "2027-01-01 03:00:00",
@@ -2691,12 +2674,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300"
+   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300",
+   "entry": 4.788,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3340,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.0,
    "signal_bar": "2027-01-01 03:00:00",
@@ -2714,12 +2699,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300"
+   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300",
+   "entry": 4.788,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3341,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 38.41,
    "signal_bar": "2027-01-01 03:00:00",
@@ -2737,12 +2724,14 @@
    "source": "spot",
    "tf": "1h",
    "verified": 1,
-   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300"
+   "signal_id": "UNI-1h-futures-breakdown_retest-short-202701010300",
+   "entry": 4.788,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3342,
    "account": "shadow_futures_current",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.2,
    "signal_bar": "2027-01-01 00:00:00",
@@ -2760,12 +2749,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000"
+   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000",
+   "entry": 5.48,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3343,
    "account": "shadow_futures_tp2_1_5",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.5,
    "signal_bar": "2027-01-01 00:00:00",
@@ -2783,12 +2774,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000"
+   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000",
+   "entry": 5.48,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3344,
    "account": "shadow_futures_late_be",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.3,
    "signal_bar": "2027-01-01 00:00:00",
@@ -2806,12 +2799,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000"
+   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000",
+   "entry": 5.48,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3345,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 36.0,
    "signal_bar": "2027-01-01 00:00:00",
@@ -2829,12 +2824,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000"
+   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000",
+   "entry": 5.48,
+   "entry_time": "2027-01-01 05:00:00"
   },
   {
    "id": 3346,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 38.41,
    "signal_bar": "2027-01-01 00:00:00",
@@ -2852,7 +2849,9 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000"
+   "signal_id": "AVAX-4h-futures-resistance_reject-short-202701010000",
+   "entry": 5.48,
+   "entry_time": "2027-01-01 05:00:00"
   }
  ],
  "next_id": 3347
