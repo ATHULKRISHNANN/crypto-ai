@@ -81,3 +81,6 @@ H3-3_feature_combo,1,H3-3_feature_combo-2026-12-31-TRXUSDT,2026-12-31 00:00:00,2
 H3-3_feature_combo,1,H3-3_feature_combo-2027-01-01-ADAUSDT,2027-01-01 00:00:00,2027-01-01 00:00:57.359595,ADAUSDT,sell,market,-0.100185,-0.100139,0.1266,,,rejected,,,,,change below minimum size,
 H3-3_feature_combo,1,H3-3_feature_combo-2027-01-01-DOGEUSDT,2027-01-01 00:00:00,2027-01-01 00:00:57.359595,DOGEUSDT,sell,market,-0.079929,-0.079448,0.04704,,,rejected,,,,,change below minimum size,
 H3-3_feature_combo,1,H3-3_feature_combo-2027-01-01-TRXUSDT,2027-01-01 00:00:00,2027-01-01 00:00:57.359595,TRXUSDT,buy,market,0.174578,0.173737,0.2868,,,rejected,,,,,change below minimum size,
+H3-3_feature_combo,1,H3-3_feature_combo-2027-01-02-ADAUSDT,2027-01-02 00:00:00,2027-01-02 00:59:46.568746,ADAUSDT,sell,market,-0.100185,-0.100139,0.1225,,,rejected,,,,,change below minimum size,
+H3-3_feature_combo,1,H3-3_feature_combo-2027-01-02-DOGEUSDT,2027-01-02 00:00:00,2027-01-02 00:59:46.568746,DOGEUSDT,sell,market,-0.079929,-0.079448,0.04401,,,rejected,,,,,change below minimum size,
+H3-3_feature_combo,1,H3-3_feature_combo-2027-01-02-TRXUSDT,2027-01-02 00:00:00,2027-01-02 00:59:46.568746,TRXUSDT,buy,market,0.174578,0.173737,0.2852,,,rejected,,,,,change below minimum size,
