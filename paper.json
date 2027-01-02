@@ -109,7 +109,7 @@
    "paused_until": 1798912713.6669536
   },
   "shadow_futures_trail": {
-   "equity": 6865.16,
+   "equity": 6897.63,
    "start": 10000.0,
    "peak": 10037.59,
    "day": "2027-01-02",
@@ -1001,31 +1001,6 @@
    "verified": 0,
    "signal_id": "ADA-1h-futures-breakdown-short-202701012100",
    "entry": 0.1238,
-   "entry_time": "2027-01-01 22:15:00"
-  },
-  {
-   "id": 3540,
-   "account": "shadow_futures_trail",
-   "status": "open",
-   "tp1_notified": true,
-   "risk_usd": 32.03,
-   "signal_bar": "2027-01-01 21:00:00",
-   "detected_utc": "2027-01-01 22:13:54",
-   "setup": "breakdown",
-   "direction": "short",
-   "price": 181.3,
-   "stop": 184.21406441406208,
-   "tp1": 178.38593558593794,
-   "tp2": 175.4129525153473,
-   "score": 90,
-   "profile": "trail",
-   "symbol": "BCH",
-   "data_symbol": "BCH/USDT",
-   "source": "spot",
-   "tf": "1h",
-   "verified": 0,
-   "signal_id": "BCH-1h-futures-breakdown-short-202701012100",
-   "entry": 180.9,
    "entry_time": "2027-01-01 22:15:00"
   },
   {
@@ -1981,7 +1956,7 @@
   {
    "id": 3651,
    "account": "shadow_futures_trail",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 34.33,
    "signal_bar": "2027-01-02 04:00:00",
@@ -1999,12 +1974,14 @@
    "source": "spot",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "BTC-4h-futures-breakdown_retest-short-202701020400"
+   "signal_id": "BTC-4h-futures-breakdown_retest-short-202701020400",
+   "entry": 46950.5,
+   "entry_time": "2027-01-02 09:00:00"
   },
   {
    "id": 3652,
    "account": "shadow_futures_single_1_2",
-   "status": "pending",
+   "status": "open",
    "tp1_notified": false,
    "risk_usd": 37.79,
    "signal_bar": "2027-01-02 04:00:00",
@@ -2022,7 +1999,9 @@
    "source": "spot2",
    "tf": "4h",
    "verified": 0,
-   "signal_id": "CRO-4h-futures-breakdown-short-202701020400"
+   "signal_id": "CRO-4h-futures-breakdown-short-202701020400",
+   "entry": 0.03057,
+   "entry_time": "2027-01-02 09:00:00"
   }
  ],
  "next_id": 3653
